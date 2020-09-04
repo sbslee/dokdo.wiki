@@ -1,5 +1,12 @@
 This page describes things you can do with ``jejudo.py``.
 
+# Import jejudo.py
+```
+import sys
+sys.path.append("/path/to/dokdo")
+import jejudo
+```
+
 # Create a Jejudo Object
 ```
 import jejudo
