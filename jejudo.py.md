@@ -28,10 +28,14 @@ for rank in ranks:
 
 # Plot 2D PCA
 ```
-jjd.pca2d('Site')
+jjd.pca2d("Site")
 ```
+
+![pca2d](https://drive.google.com/file/d/1aoLLE7277LPbQPuubmqBAlikMVmW0iNn/view?usp=sharing)
 
 # Plot 3D PCA
 ```
-jjd.pca3d('Site')
+jjd.pca3d("Site")
 ```
+
+![pca3d](https://drive.google.com/file/d/1oQssGPLKBnTb8jz8zsWiSygbvjr4NjR8/view?usp=sharing)
