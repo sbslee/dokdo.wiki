@@ -31,11 +31,11 @@ for rank in ranks:
 jjd.pca2d("Site")
 ```
 
-![pca2d](https://drive.google.com/file/d/1aoLLE7277LPbQPuubmqBAlikMVmW0iNn/view?usp=sharing)
+![pca2d](https://drive.google.com/uc?export=view&id=1aoLLE7277LPbQPuubmqBAlikMVmW0iNn)
 
 # Plot 3D PCA
 ```
 jjd.pca3d("Site")
 ```
 
-![pca3d](https://drive.google.com/file/d/1oQssGPLKBnTb8jz8zsWiSygbvjr4NjR8/view?usp=sharing)
+![pca3d](https://drive.google.com/uc?export=view&id=1oQssGPLKBnTb8jz8zsWiSygbvjr4NjR8)
