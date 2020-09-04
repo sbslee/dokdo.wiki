@@ -1,5 +1,17 @@
 This page describes things you can do with ``jejudo.py``.
 
+# Create a Jejudo Object
+```
+import jejudo
+jjd = jejudo.Jejudo()
+jjd.read_files("asv_table.csv", "tax_table.csv", "sample_data.txt")
+```
+
+# Merge Two Jejudo Objects
+```
+jjd3 = jejudo.concat(jjd1, jjd2)
+```
+
 # Collapse ASV Counts by Taxonomic Rank
 ```
 ranks = ["Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"]
