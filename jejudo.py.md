@@ -1,4 +1,4 @@
-This page describes things you can do with ``Jejudo.py``.
+This page describes things you can do with ``jejudo.py``.
 
 # Collapse ASV Counts by Taxonomic Rank
 ```
