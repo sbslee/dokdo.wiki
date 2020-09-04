@@ -25,3 +25,13 @@ ranks = ["Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"]
 for rank in ranks:
     jjd.collapse(rank).to_csv(rank + ".csv")
 ```
+
+# Plot 2D PCA
+```
+jjd.pca2d('Site')
+```
+
+# Plot 3D PCA
+```
+jjd.pca3d('Site')
+```
