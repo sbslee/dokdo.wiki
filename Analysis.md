@@ -23,12 +23,12 @@ smp_table: [ 60 samples and 2 features ]
 seq_table: [ 1676 sequences ]
 ```
 
-# Merge Two Jejudo Objects
+# Subset a Jejudo Object
 ```
 vd = jjd.subset('Site', 'VD')
 ```
 
-# Subset a Jejudo Object 
+# Merge Two Jejudo Objects
 ```
 jjd3 = jejudo.concat(jjd1, jjd2)
 ```
