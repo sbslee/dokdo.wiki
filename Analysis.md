@@ -11,7 +11,16 @@ import jejudo
 ```
 import jejudo
 jjd = jejudo.Jejudo()
-jjd.read_files("asv_table.csv", "tax_table.csv", "sample_data.txt")
+jjd.read_files("asv_table.csv", "tax_table.csv", "smp_table.txt")
+```
+
+# Describe a Jejudo Object
+Running ```jjd.describe()``` will give:
+```
+asv_table: [ 1676 taxa and 60 samples ]
+tax_table: [ 1676 taxa and 7 ranks ]
+smp_table: [ 60 samples and 2 features ]
+seq_table: [ 1676 sequences ]
 ```
 
 # Merge Two Jejudo Objects
