@@ -25,6 +25,11 @@ seq_table: [ 1676 sequences ]
 
 # Merge Two Jejudo Objects
 ```
+vd = jjd.subset('Site', 'VD')
+```
+
+# Subset a Jejudo Object 
+```
 jjd3 = jejudo.concat(jjd1, jjd2)
 ```
 
