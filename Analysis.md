@@ -68,8 +68,10 @@ Finally, to get the identity of the most contributing ASVs for PC1, use ```displ
 For PC2, use use ```display(pca['loading2'])```.
 
 # Plot 3D PCA
+Everything is essentially the same as 2D PCA:
 ```
-jjd.pca3d("Site")
+pca = jjd.pca3d('Site')
+pca['plot1']
 ```
 
 ![pca3d](https://drive.google.com/uc?export=view&id=1oQssGPLKBnTb8jz8zsWiSygbvjr4NjR8)
