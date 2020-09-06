@@ -41,11 +41,31 @@ for rank in ranks:
 ```
 
 # Plot 2D PCA
+To create a PCA object:
 ```
-jjd.pca2d("Site")
+pca = jjd.pca2d("Site")
 ```
 
+Use ```print(pca['summary'])``` to print the percentage of variance explained by each PC:
+```
+Variance explained by PC 1: 0.53
+Variance explained by PC 2: 0.20
+Total variance explained: 0.73
+```
+
+Using ```pca['plot1']``` will give:
+
 ![pca2d](https://drive.google.com/uc?export=view&id=1aoLLE7277LPbQPuubmqBAlikMVmW0iNn)
+
+To show the most contributing ASVs, use ```pca['plot2']```:
+
+![pca2d](https://drive.google.com/uc?export=view&id=18gS0pPXLaZ1oUAxN1fDRTi9aMrwv17oW)
+
+Finally, to get the identity of the most contributing ASVs for PC1, use ```display(pca['loading1'])```:
+
+![pca2d](https://drive.google.com/uc?export=view&id=1bi4033vyvf2QT5J3XN9e9AxPDM98euB7)
+
+For PC2, use use ```display(pca['loading2'])```.
 
 # Plot 3D PCA
 ```
