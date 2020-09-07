@@ -22,6 +22,12 @@ smp_table: [ 60 samples and 2 features ]
 seq_table: [ 1676 sequences ]
 ```
 
+# Transform ASV Counts
+```
+jjd.z = jejudo.transform(jjd, 'z') # Z-score
+jjd.p = jejudo.transform(jjd, 'p') # Proportion
+```
+
 # Subset a Jejudo Object
 ```
 vd = jjd.subset('Site', 'VD')
