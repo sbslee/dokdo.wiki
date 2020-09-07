@@ -50,9 +50,9 @@ jjd3 = jejudo.concat(jjd1, jjd2)
 
 # Collapse ASV Counts by Taxonomic Rank
 ```
-ranks = ["Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"]
+ranks = ['Kingdom', 'Phylum', 'Class', 'Order', 'Family', 'Genus', 'Species']
 for rank in ranks:
-    jjd.collapse(rank).to_csv(rank + ".csv")
+    jejudo.collapse(jjd, rank).to_csv(rank + '.csv')
 ```
 
 # Perform Ordination
