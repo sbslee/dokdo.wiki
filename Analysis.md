@@ -56,7 +56,8 @@ ud.z = jejudo.ordinate(jjd.z, 'PCA')
 ```
 jejudo.plot_ordination(jjd.z, ud.z, feature='Site', figsize=(5,5))
 ```
-![pca2d](https://drive.google.com/uc?export=view&id=yJCYJj5RRmzEBlFruYIgaCcZCY)
+
+![pca2d](https://drive.google.com/uc?export=view&id=12dQE9-yJCYJj5RRmzEBlFruYIgaCcZCY)
 
 # Plot 2D PCA
 To create a PCA object:
