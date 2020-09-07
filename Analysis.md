@@ -45,6 +45,16 @@ for rank in ranks:
     jjd.collapse(rank).to_csv(rank + ".csv")
 ```
 
+# Ordination
+Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. Below, we will use ```PCA``` as an example.
+```
+jjd.z = jejudo.transform(jjd, 'z')
+ud.z = jejudo.ordinate(jjd.z, 'PCA')
+jejudo.plot_ordination(jjd.z, ud.z, feature='Site', figsize=(5,5))
+```
+
+![pca2d](https://drive.google.com/uc?export=view&id=yJCYJj5RRmzEBlFruYIgaCcZCY)
+
 # Plot 2D PCA
 To create a PCA object:
 ```
@@ -60,11 +70,9 @@ Total variance explained: 0.73
 
 Using ```pca['plot1']``` will give:
 
-![pca2d](https://drive.google.com/uc?export=view&id=1aoLLE7277LPbQPuubmqBAlikMVmW0iNn)
-
 To show the most contributing ASVs, use ```pca['plot2']```:
 
-![pca2d](https://drive.google.com/uc?export=view&id=18gS0pPXLaZ1oUAxN1fDRTi9aMrwv17oW)
+![pca2d](https://drive.google.com/uc?export=view&id=12dQE9-yJCYJj5RRmzEBlFruYIgaCcZCY)
 
 Finally, to get the identity of the most contributing ASVs for PC1, use ```display(pca['loading1'])```:
 
