@@ -6,8 +6,8 @@ pandas
 numpy
 scikit-learn
 matplotlib
-basemap
 matplotlib-venn
+basemap
 ```
 
 # Import jejudo.py
@@ -89,3 +89,11 @@ These methods also provide the percentage of variance explained by each dimensio
 ud.z.embedding.explained_variance_ratio_
 # array([0.25696505, 0.15500227])
 ```
+
+# Compare Two Jejudo Objects
+To compare two Jejudo objects created by, for example, two different pipelines, use:
+```
+jejudo.plot_comparison(jjd_A, jjd_B)
+```
+
+![comparison](https://drive.google.com/uc?export=view&id=14n_wsMEaJ_eveffx_azwfPBtjrP0glbG)
