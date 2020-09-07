@@ -46,18 +46,26 @@ for rank in ranks:
 ```
 
 # Perform Ordination
-Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. The resulting object is called "Udo".
+Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. The resulting object is called "Udo". Below, we will use ```PCA``` as an example.
 ```
 jjd.z = jejudo.transform(jjd, 'z')
 ud.z = jejudo.ordinate(jjd.z, 'PCA')
 ```
 
-# Plot Ordination
+Plotting ordination is simple:
 ```
 jejudo.plot_ordination(jjd.z, ud.z, feature='Site', figsize=(5,5))
 ```
 
 ![pca2d](https://drive.google.com/uc?export=view&id=12dQE9-yJCYJj5RRmzEBlFruYIgaCcZCY)
+
+You can also perform/plot 3D ordination:
+```
+ud.z = jejudo.ordinate(jjd.z, 'PCA', n_components=3)
+jejudo.plot_ordination(jjd.z, ud.z, feature='Site', figsize=(5,5), elev=10, azim=30)
+```
+
+![pca3d](https://drive.google.com/uc?export=view&id=1ScD8jJoPwj1s8YManDq8fCPams39gYcm)
 
 # Plot 2D PCA
 To create a PCA object:
