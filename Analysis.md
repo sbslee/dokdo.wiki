@@ -7,6 +7,7 @@ numpy
 scikit-learn
 matplotlib
 basemap
+matplotlib-venn
 ```
 
 # Import jejudo.py
