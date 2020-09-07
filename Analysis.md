@@ -59,7 +59,7 @@ jejudo.plot_ordination(jjd.z, ud.z, feature='Site', figsize=(5,5))
 
 ![pca2d](https://drive.google.com/uc?export=view&id=12dQE9-yJCYJj5RRmzEBlFruYIgaCcZCY)
 
-You can also perform/plot 3D ordination:
+You can also perform 3D ordination:
 ```
 ud.z = jejudo.ordinate(jjd.z, 'PCA', n_components=3)
 jejudo.plot_ordination(jjd.z, ud.z, feature='Site', figsize=(5,5), elev=10, azim=30)
@@ -67,36 +67,15 @@ jejudo.plot_ordination(jjd.z, ud.z, feature='Site', figsize=(5,5), elev=10, azim
 
 ![pca3d](https://drive.google.com/uc?export=view&id=1ScD8jJoPwj1s8YManDq8fCPams39gYcm)
 
-# Plot 2D PCA
-To create a PCA object:
+Some ordination methods, such as PCA, allow computation of feature importance:
 ```
-pca = jjd.pca2d("Site")
-```
-
-Use ```print(pca['summary'])``` to print the percentage of variance explained by each PC:
-```
-Variance explained by PC 1: 0.53
-Variance explained by PC 2: 0.20
-Total variance explained: 0.73
+jejudo.plot_importance(jjd.z, ud.z)
 ```
 
-Using ```pca['plot1']``` will give:
+![importance](https://drive.google.com/uc?export=view&id=14VrWiCjd3CemJZrqlOUbL5PtR2sippYr)
 
-To show the most contributing ASVs, use ```pca['plot2']```:
-
-![pca2d](https://drive.google.com/uc?export=view&id=12dQE9-yJCYJj5RRmzEBlFruYIgaCcZCY)
-
-Finally, to get the identity of the most contributing ASVs for PC1, use ```display(pca['loading1'])```:
-
-![pca2d](https://drive.google.com/uc?export=view&id=1bi4033vyvf2QT5J3XN9e9AxPDM98euB7)
-
-For PC2, use use ```display(pca['loading2'])```.
-
-# Plot 3D PCA
-Everything is essentially the same as 2D PCA:
+These methods also provide the percentage of variance explained by each dimension:
 ```
-pca = jjd.pca3d('Site')
-pca['plot1']
+ud.z.embedding.explained_variance_ratio_
+# array([0.25696505, 0.15500227])
 ```
-
-![pca3d](https://drive.google.com/uc?export=view&id=1oQssGPLKBnTb8jz8zsWiSygbvjr4NjR8)
