@@ -9,7 +9,6 @@ import jejudo
 
 # Create a Jejudo Object
 ```
-import jejudo
 jjd = jejudo.Jejudo()
 jjd.read_files("asv_table.csv", "tax_table.csv", "smp_table.txt")
 ```
