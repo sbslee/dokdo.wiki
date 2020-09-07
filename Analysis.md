@@ -1,5 +1,14 @@
 This page describes things you can do with ``jejudo.py``.
 
+# Dependencies
+```
+pandas
+numpy
+scikit-learn
+matplotlib
+basemap
+```
+
 # Import jejudo.py
 ```
 import sys
