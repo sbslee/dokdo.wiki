@@ -45,14 +45,17 @@ for rank in ranks:
     jjd.collapse(rank).to_csv(rank + ".csv")
 ```
 
-# Ordination
-Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. Below, we will use ```PCA``` as an example.
+# Perform Ordination
+Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. The resulting object is called "Udo".
 ```
 jjd.z = jejudo.transform(jjd, 'z')
 ud.z = jejudo.ordinate(jjd.z, 'PCA')
-jejudo.plot_ordination(jjd.z, ud.z, feature='Site', figsize=(5,5))
 ```
 
+# Plot Ordination
+```
+jejudo.plot_ordination(jjd.z, ud.z, feature='Site', figsize=(5,5))
+```
 ![pca2d](https://drive.google.com/uc?export=view&id=yJCYJj5RRmzEBlFruYIgaCcZCY)
 
 # Plot 2D PCA
