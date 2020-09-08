@@ -70,7 +70,7 @@ for rank in ranks:
 ```
 
 # Perform Ordination <a name="ordination"></a>
-Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. The resulting object is called "Udo". Below, we will use ```PCA``` as an example.
+Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. The resulting object is called "Udo". Below, we will apply ordination using ```PCA``` as an example.
 ```
 jjd.z = jejudo.transform(jjd, 'z')
 ud.z = jejudo.ordinate(jjd.z, 'PCA')
