@@ -4,3 +4,4 @@
 
 * [Analysis](Analysis)
   * [Diversity](Diversity)
+  * [Ordination](Ordination)
