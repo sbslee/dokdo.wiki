@@ -9,6 +9,7 @@
 * [Merge Two Jejudo Objects](#merge)
 * [Collapse ASV Counts by Taxonomic Rank](#collapse)
 * [Perform Ordination](#ordination)
+* [Compare Two Jejudo Objects](#compare)
 
 # Introduction <a name="introduction"></a>
 This page describes things you can do with ``jejudo.py``.
@@ -103,7 +104,7 @@ ud.z.embedding.explained_variance_ratio_
 # array([0.25696505, 0.15500227])
 ```
 
-# Compare Two Jejudo Objects
+# Compare Two Jejudo Objects <a name="compare"></a>
 To compare two Jejudo objects created by, for example, two different pipelines, use:
 ```
 jejudo.plot_comparison(jjd_A, jjd_B)
