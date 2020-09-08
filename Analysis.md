@@ -1,6 +1,19 @@
+# Table of Contents
+* [Introduction](#introduction)
+* [Dependencies](#dependencies)
+* [Import jejudo.py](#import)
+* [Create a Jejudo Object](#create)
+* [Describe a Jejudo Object](#describe)
+* [Transform ASV Counts](#transform)
+* [Subset a Jejudo Object](#subset)
+* [Merge Two Jejudo Objects](#merge)
+* [Collapse ASV Counts by Taxonomic Rank](#collapse)
+* [Perform Ordination](#ordination)
+
+# Introduction <a name="introduction"></a>
 This page describes things you can do with ``jejudo.py``.
 
-# Dependencies
+# Dependencies <a name="dependencies"></a>
 ```
 pandas
 numpy
@@ -10,20 +23,20 @@ matplotlib-venn
 basemap
 ```
 
-# Import jejudo.py
+# Import jejudo.py <a name="import"></a>
 ```
 import sys
 sys.path.append("/path/to/dokdo")
 import jejudo
 ```
 
-# Create a Jejudo Object
+# Create a Jejudo Object <a name="create"></a>
 ```
 jjd = jejudo.Jejudo()
 jjd.read_files("asv_table.csv", "tax_table.csv", "smp_table.txt")
 ```
 
-# Describe a Jejudo Object
+# Describe a Jejudo Object <a name="describe"></a>
 Running ```jjd.describe()``` will give:
 ```
 asv_table: [ 1676 taxa and 60 samples ]
@@ -32,30 +45,30 @@ smp_table: [ 60 samples and 2 features ]
 seq_table: [ 1676 sequences ]
 ```
 
-# Transform ASV Counts
+# Transform ASV Counts <a name="transform"></a>
 ```
 jjd.z = jejudo.transform(jjd, 'z') # Z-score
 jjd.p = jejudo.transform(jjd, 'p') # Proportion
 ```
 
-# Subset a Jejudo Object
+# Subset a Jejudo Object <a name="subset"></a>
 ```
 vd = jjd.subset('Site', 'VD')
 ```
 
-# Merge Two Jejudo Objects
+# Merge Two Jejudo Objects <a name="merge"></a>
 ```
 jjd3 = jejudo.concat(jjd1, jjd2)
 ```
 
-# Collapse ASV Counts by Taxonomic Rank
+# Collapse ASV Counts by Taxonomic Rank <a name="collapse"></a>
 ```
 ranks = ['Kingdom', 'Phylum', 'Class', 'Order', 'Family', 'Genus', 'Species']
 for rank in ranks:
     jejudo.collapse(jjd, rank).to_csv(rank + '.csv')
 ```
 
-# Perform Ordination
+# Perform Ordination <a name="ordination"></a>
 Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. The resulting object is called "Udo". Below, we will use ```PCA``` as an example.
 ```
 jjd.z = jejudo.transform(jjd, 'z')
