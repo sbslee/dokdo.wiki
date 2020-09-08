@@ -22,6 +22,7 @@ scikit-learn
 matplotlib
 matplotlib-venn
 basemap
+seaborn
 ```
 
 # Import jejudo.py <a name="import"></a>
