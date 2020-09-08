@@ -1,5 +1,6 @@
-[Home](Home)
+* [Home](Home)
 
-[Pipeline](Pipeline)
+* [Pipeline](Pipeline)
 
-[Analysis](Analysis)
+* [Analysis](Analysis)
+  * [Diversity](Diversity)
