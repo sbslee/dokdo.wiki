@@ -105,7 +105,7 @@ ud.z.embedding.explained_variance_ratio_
 ```
 
 # Compare Two Jejudo Objects <a name="compare"></a>
-To compare two Jejudo objects created by, for example, two different pipelines, use:
+To compare Jejudo objects created by, for example, two different pipelines, use:
 ```
 jejudo.plot_comparison(jjd_A, jjd_B)
 ```
