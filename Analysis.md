@@ -110,4 +110,4 @@ To compare two Jejudo objects created by, for example, two different pipelines, 
 jejudo.plot_comparison(jjd_A, jjd_B)
 ```
 
-![comparison](https://drive.google.com/uc?export=view&id=14n_wsMEaJ_eveffx_azwfPBtjrP0glbG)
+![comparison](https://drive.google.com/uc?export=view&id=1vgazrfM-r9M72RkRXq7MHpP-0k9zpoAv)
