@@ -8,4 +8,4 @@ jejudo.plot_richness(jjd, 'Site', measure='InverseSimpson', ax=ax3)
 plt.savefig('diversity.png')
 ```
 
-![diversity](https://drive.google.com/uc?export=view&id=1ZtIZtV1B7QbHy96NDdm8dujkbN3IfmF0)
+[[images/diversity.png]]
