@@ -3,10 +3,9 @@ Here is the list of supported ordination methods:
 * ```TSNE```: t-distributed stochastic neighbor embedding (t-SNE)
 * ```PCA```: Principal component analysis (PCA)
 * ```MDS```: Multidimensional scaling (MDS)
-* ```PCoA``` (=```MDS```): Principal coordinates analysis (PCoA) (=MDS)
-* ```NMDS```: Non-metric multidimensional scaling (nMDS)
+* ```NMDS```: Non-metric DMS (nMDS)
 
-Some of the methods can accept a distance metric as a parameter.
+Note that DMS is equivalent as principal coordinates analysis (PCoA). Some of the methods can accept a distance metric as a parameter. When the distance metric used is Euclidean, PCoA is equivalent to PCA.
 
 The resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting.
 
