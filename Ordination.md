@@ -5,7 +5,9 @@ Here is the list of supported ordination methods:
 * ```MDS```: Multidimensional scaling (MDS)
 * ```NMDS```: Non-metric DMS (nMDS)
 
-Note that DMS is equivalent as principal coordinates analysis (PCoA). Some of the methods can accept a distance metric as a parameter. When the distance metric used is Euclidean, PCoA is equivalent to PCA.
+Both ```MDS``` and ```NMDS``` can accept a distance metric as a parameter. The default is ```euclidean```, but you can use any of the distance metrics supported by the ```sklearn.metrics.pairwise_distances``` function, such as ```braycurtis```. Click [here](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise_distances.html) to see the full list of distance metrics.
+
+Note that DMS is equivalent to principal coordinates analysis (PCoA). When the distance metric used is Euclidean, PCoA is equivalent to PCA.
 
 The resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting.
 
