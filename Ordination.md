@@ -9,9 +9,9 @@ Both ```MDS``` and ```NMDS``` can accept a distance metric as a parameter. The d
 
 Note that DMS is equivalent to principal coordinates analysis (PCoA). When the distance metric used is Euclidean, PCoA and MDS are equivalent to PCA.
 
-The resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting.
+The resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting. Below, we will show an example of ordination analysis using PCA, chosen because of its simplicity. However, be aware that PCA is generally not the preferred ordination technique in microbial ecology because it assumes samples are linearly related.
 
-Below, we will show an example of ordination using ```PCA```. Let us assume we have a Jejudo object called ```jjd``` which has already gone through proper filtering and transformation. Then, ordination can be performed as follows:
+Let us assume we have a Jejudo object called ```jjd``` which has already gone through proper filtering and transformation. Then, ordination can be performed as follows:
 ```
 ud = jejudo.ordinate(jjd, 'PCA')
 ```
