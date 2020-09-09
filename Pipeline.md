@@ -9,3 +9,11 @@ Rscript fq2asv.R fastq_dir output_dir tirmF trimR
 ```
 Rscript asv2tax.R asv_file taxa_file species_file output_file
 ```
+
+# QIIME 2
+## Make a Manifest File
+```
+python3 wando.py --command MakeManifest \
+--input-path [FASTQ directory] \
+--output-path [manifest file]
+```
