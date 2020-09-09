@@ -19,11 +19,15 @@ python3 wando.py --command MakeManifest \
 --output-path [manifest file]
 ```
 
-## Import Data
+## Import and Visualize FASTQ files
 ```
 qiime tools import \
 --type 'SampleData[PairedEndSequencesWithQuality]' \
 --input-path manifest_file.tsv \
 --output-path paired-end-demux.qza \
 --input-format PairedEndFastqManifestPhred33V2
+
+qiime demux summarize \
+--i-data paired-end-demux.qza \
+--o-visualization demux.qzv
 ```
