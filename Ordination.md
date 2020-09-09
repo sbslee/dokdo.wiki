@@ -5,7 +5,7 @@ Here is the list of supported ordination methods:
 * ```MDS```: Multidimensional scaling (MDS)
 * ```NMDS```: Non-metric DMS (nMDS)
 
-Both ```MDS``` and ```NMDS``` can accept a distance metric as a parameter. The default is ```euclidean```, but you can use any of the distance metrics supported by the ```sklearn.metrics.pairwise_distances``` function, such as ```braycurtis```. Click [here](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise_distances.html) to see the full list of distance metrics.
+Both ```MDS``` and ```NMDS``` can accept a distance metric as a parameter. The default is ```euclidean```, but you can use any of the distance metrics supported by the ```sklearn.metrics.pairwise_distances``` function, such as ```braycurtis``` and ```jaccard```. Click [here](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise_distances.html) to see the full list of distance metrics.
 
 Note that DMS is equivalent to principal coordinates analysis (PCoA). Also, when the distance metric used is Euclidean, both PCoA and MDS are equivalent to PCA.
 
