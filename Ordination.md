@@ -1,6 +1,6 @@
 Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. The resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting.
 
-Below, we will show an example of ordination using ```PCA```. Let us assume we already have a Jejudo object ```jjd``` that has gone through proper filtering and transformation. Then, ordination can be performed as:
+Below, we will show an example of ordination using ```PCA```. Let us assume we have a Jejudo object called ```jjd``` which has already gone through proper filtering and transformation. Then, ordination can be performed as follows:
 ```
 ud = jejudo.ordinate(jjd, 'PCA')
 ```
