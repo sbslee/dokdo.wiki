@@ -1,33 +1,34 @@
-Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. The resulting object is called "Udo". Below, we will apply ordination using ```PCA``` as an example.
+Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. The resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting.
+
+Below, we will show an example of ordination using ```PCA```. Let us assume we already have a Jejudo object ```jjd``` that has gone through proper filtering and transformation. Then, ordination can be performed as:
 ```
-jjd.z = jejudo.transform(jjd, 'z')
-ud.z = jejudo.ordinate(jjd.z, 'PCA')
+ud = jejudo.ordinate(jjd, 'PCA')
 ```
 
 Plotting ordination is simple:
 ```
-jejudo.plot_ordination(jjd.z, ud.z, feature='Site', figsize=(5,5))
+jejudo.plot_ordination(jjd, ud, color='Site')
 ```
 
 [[images/pca_2d.png]]
 
 You can also perform 3D ordination:
 ```
-ud.z = jejudo.ordinate(jjd.z, 'PCA', n_components=3)
-jejudo.plot_ordination(jjd.z, ud.z, feature='Site', figsize=(5,5), elev=10, azim=30)
+ud_3d = jejudo.ordinate(jjd, 'PCA', n_components=3)
+jejudo.plot_ordination(jjd, ud_3d, color='Site')
 ```
 
 [[images/pca_3d.png]]
 
 Some ordination methods, such as PCA, allow computation of feature importance:
 ```
-jejudo.plot_importance(jjd.z, ud.z)
+jejudo.plot_importance(jjd, ud)
 ```
 
 [[images/importance.png]]
 
 These methods also provide the percentage of variance explained by each dimension:
 ```
-ud.z.embedding.explained_variance_ratio_
+ud.embedding.explained_variance_ratio_
 # array([0.25696505, 0.15500227])
 ```
