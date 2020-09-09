@@ -1,4 +1,13 @@
-Currently, four ordination methods are available: ```TSNE```, ```PCA```, ```MDS``` and ```NMDS```. The resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting.
+Here is the list of supported ordination methods:
+
+* ```TSNE```: t-distributed stochastic neighbor embedding (t-SNE)
+* ```PCA```: Principal component analysis (PCA)
+* ```MDS```: Multidimensional scaling (MDS)
+* ```NMDS```: Non-metric multidimensional scaling (nMDS)
+
+Some of the methods can accept a distance metric as a parameter.
+
+The resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting.
 
 Below, we will show an example of ordination using ```PCA```. Let us assume we have a Jejudo object called ```jjd``` which has already gone through proper filtering and transformation. Then, ordination can be performed as follows:
 ```
