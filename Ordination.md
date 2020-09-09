@@ -3,6 +3,7 @@ Here is the list of supported ordination methods:
 * ```TSNE```: t-distributed stochastic neighbor embedding (t-SNE)
 * ```PCA```: Principal component analysis (PCA)
 * ```MDS```: Multidimensional scaling (MDS)
+* ```PCoA``` (=```MDS```): Principal coordinates analysis (PCoA) (=MDS)
 * ```NMDS```: Non-metric multidimensional scaling (nMDS)
 
 Some of the methods can accept a distance metric as a parameter.
