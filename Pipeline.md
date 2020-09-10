@@ -15,8 +15,8 @@ Rscript asv2tax.R asv_file taxa_file species_file output_file
 ## Make a Manifest File
 ```
 python3 wando.py --command MakeManifest \
---input-path [FASTQ directory] \
---output-path [manifest file]
+--i-path [FASTQ directory] \
+--o-path [manifest file]
 ```
 
 ## Import and Visualize FASTQ files
