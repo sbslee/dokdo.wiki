@@ -21,5 +21,7 @@ python3 dokdo/wando.py --command plot-alpha-rarefaction \
 If your goal is to plot within Jupyter Notebook, then use the following:
 
 ```
-jejudo.plot_alpha_rarefaction('alpha-rarefaction.qzv', color='Site')
+jejudo.plot_alpha_rarefaction('alpha-rarefaction.qzv', color='Site', method='faith')
 ```
+
+[[images/rarefaction.png]]
