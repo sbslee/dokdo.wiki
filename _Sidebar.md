@@ -5,7 +5,6 @@
 * [Analysis](Analysis)
   * [Diversity](Diversity)
   * [Ordination](Ordination)
+  * [Rarefaction](Rarefaction)
 
 * [QIIME2](QIIME2)
-
-* [Rarefaction](Rarefaction)
