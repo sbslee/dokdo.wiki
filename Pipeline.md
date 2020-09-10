@@ -51,8 +51,14 @@ qiime feature-table merge \
   --i-tables table-1.qza \
   --i-tables table-2.qza \
   --o-merged-table table.qza
+
 qiime feature-table merge-seqs \
   --i-data rep-seqs-1.qza \
   --i-data rep-seqs-2.qza \
   --o-merged-data rep-seqs.qza
+
+python3 wando.py --command merge-metadata \
+--i-paths sample-metadata-1.tsv \
+--i-paths sample-metadata-2.tsv \
+--o-path sample-metadata.tsv
 ```
