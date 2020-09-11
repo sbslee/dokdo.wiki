@@ -62,3 +62,13 @@ python3 wando.py --command merge-metadata \
 --i-paths sample-metadata-2.tsv \
 --o-path sample-metadata.tsv
 ```
+
+```
+python3 /home/sbslee/dokdo/wando.py \
+--command fastq2asv \
+--i-path /home/sbslee/microbiome/wc300_project/fastq \
+--p-trunc-len-f 260 \
+--p-trunc-len-r 240 \
+--p-trim-left-f 17 \
+--p-trim-left-r 21
+```
