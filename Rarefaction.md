@@ -18,7 +18,7 @@ python3 dokdo/wando.py --command plot-alpha-rarefaction \
 --o-path [output png/pdf file]
 ```
 
-If your goal is to plot within Jupyter Notebook, then use the following:
+If you are a user of Jupyter Notebook, you can use ```Visualization.load('alpha-rarefaction.qzv')``` instead of QIIME2 View for plotting. As before, however, the plot cannot be downloaded or stored as a variable. If this is what you want, use the command below.
 
 ```
 jejudo.plot_alpha_rarefaction('alpha-rarefaction.qzv', color='Site', method='faith')
