@@ -63,6 +63,8 @@ python3 wando.py --command merge-metadata \
 --o-path sample-metadata.tsv
 ```
 
+# One-Shot Pipeline
+
 ```
 python3 /home/sbslee/dokdo/wando.py \
 --command fastq2asv \
