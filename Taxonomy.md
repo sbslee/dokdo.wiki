@@ -32,3 +32,5 @@ jejudo.plot_taxa_abundance('taxa-bar-plots.qzv',
                            figsize=(24,12),
                            legend=False)
 ```
+
+[[images/abundance.png]]
