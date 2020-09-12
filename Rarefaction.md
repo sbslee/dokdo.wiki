@@ -1,3 +1,5 @@
+# Alpha Rarefaction Curve
+
 Use the following command to create the ```alpha-rarefaction.qzv``` file.
 
 ```
