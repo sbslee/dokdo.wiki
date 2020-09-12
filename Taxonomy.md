@@ -1,3 +1,5 @@
+# Taxonomy Assignment
+
 ```
 qiime feature-classifier classify-sklearn \
 --i-classifier [classifier.qza] \
