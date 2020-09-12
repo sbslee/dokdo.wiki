@@ -23,7 +23,7 @@ qiime taxa barplot \
   --o-visualization taxa-bar-plots.qzv
 ```
 
-The output file can be used directly by QIIME2 View for plotting, as shown[here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2020.6%2Fdata%2Ftutorials%2Fmoving-pictures%2Ftaxa-bar-plots.qzv). You can download the plot in SVG and convert it to PNG/PDF, but it can be tedious. If you want to be able to create the plot directly, use the command below.
+The output file can be used directly by QIIME2 View for plotting, as shown [here](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2020.6%2Fdata%2Ftutorials%2Fmoving-pictures%2Ftaxa-bar-plots.qzv). You can download the plot in SVG and convert it to PNG/PDF, but it can be tedious. If you want to be able to create the plot directly, use the command below.
 
 Similarly, if you are a user of Jupyter Notebook, you can use ```Visualization.load('taxa-bar-plots.qzv')``` instead of QIIME2 View for plotting. As before, however, the plot cannot be downloaded easily or stored as a variable. If this is what you want, use the command below.
 ```
