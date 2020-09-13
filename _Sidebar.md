@@ -3,7 +3,7 @@
 * [Pipeline](Pipeline)
 
 * [Analysis](Analysis)
-  * [Diversity](Diversity)
+  * [Alpha Diversity](https://github.com/sbslee/dokdo/wiki/Alpha-Diversity)
   * [Ordination](Ordination)
   * [Rarefaction](Rarefaction)
   * [Taxonomy](Taxonomy)
