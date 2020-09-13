@@ -11,7 +11,7 @@ qiime metadata tabulate \
   --o-visualization taxonomy.qzv
 ```
 
-# Relative Taxonomic Abundance Plot
+# Relative Taxonomic Abundance
 
 Use the following command to create the ```taxa-bar-plots.qzv``` file.
 
