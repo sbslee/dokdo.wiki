@@ -4,6 +4,6 @@
 
 * [Analysis](Analysis)
   * [Alpha Diversity](Alpha-Diversity)
+  * [Alpha Rarefaction](Alpha-Rarefaction)
   * [Beta Diversity](Beta-Diversity)
-  * [Rarefaction](Rarefaction)
   * [Taxonomy](Taxonomy)
