@@ -2,18 +2,16 @@ This sections describes how to create an alpha diversity plot, like the one show
 
 [[images/shannon_group-significance.png]]
 
-First, compute the diversity metrics.
+First, compute the diversity metrics. Note that ```--p-sampling-depth``` should be based on the alpha-rarefaction analysis.
 
 ```
 qiime diversity core-metrics-phylogenetic \
   --i-phylogeny rooted-tree.qza \
   --i-table table.qza \
-  --p-sampling-depth [sampling depth] \
+  --p-sampling-depth [sampling-depth] \
   --m-metadata-file sample-metadata.tsv \
   --output-dir core-metrics-results
 ```
-
-Note: ```[sampling depth]``` should be based on the alpha-rarefaction analysis
 
 Next, perform the significance tests.
 
