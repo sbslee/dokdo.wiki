@@ -1,4 +1,4 @@
-# Alpha Diversity Plot
+This sections describes how to create an alpha diversity plot. First, compute the diversity metrics.
 
 ```
 qiime diversity core-metrics-phylogenetic \
@@ -7,7 +7,9 @@ qiime diversity core-metrics-phylogenetic \
   --p-sampling-depth 1109 \
   --m-metadata-file sample-metadata.tsv \
   --output-dir core-metrics-results
+```
 
+```
 qiime diversity alpha-group-significance \
   --i-alpha-diversity core-metrics-results/faith_pd_vector.qza \
   --m-metadata-file sample-metadata.tsv \
