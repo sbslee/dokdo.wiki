@@ -41,11 +41,11 @@ https://view.qiime2.org/
 # Method 2: Jupyter Notebook with QIIME2
 Visualization.load('core-metrics-results/shannon_group-significance.qzv')
 
-# Method 3: Jupyter Notebook with Dokdo
+# Method 3: Jupyter Notebook with dokdo
 jejudo.plot_alpha_diversity(qzv_file='core-metrics-results/shannon_group-significance.qzv',
                             color='Site')
 
-# Method 4: Command Line with Dokdo
+# Method 4: Command Line with dokdo
 python3 dokdo/wando.py \
 --command plot-alpha-diversity \
 --i-path core-metrics-results/shannon_group-significance.qzv \
