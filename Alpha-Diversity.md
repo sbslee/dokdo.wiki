@@ -1,4 +1,8 @@
-This sections describes how to create an alpha diversity plot. First, compute the diversity metrics.
+This sections describes how to create an alpha diversity plot, like the one shown below.
+
+[[images/shannon_group-significance.png]]
+
+First, compute the diversity metrics.
 
 ```
 qiime diversity core-metrics-phylogenetic \
