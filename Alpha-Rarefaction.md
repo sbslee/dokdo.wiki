@@ -1,4 +1,6 @@
-# Alpha Rarefaction Curve
+This sections describes how to create plot an alpha rarefaction curve, like the one shown below.
+
+[[images/alpha-rarefaction-observed.png]]
 
 Use the following command to create the ```alpha-rarefaction.qzv``` file.
 
@@ -25,5 +27,3 @@ If you are a user of Jupyter Notebook, you can use ```Visualization.load('alpha-
 ```
 jejudo.plot_alpha_rarefaction('alpha-rarefaction.qzv', color='Site', method='faith')
 ```
-
-[[images/rarefaction.png]]

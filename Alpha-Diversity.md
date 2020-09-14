@@ -8,7 +8,7 @@ First, compute the diversity metrics. Note that ```--p-sampling-depth``` should 
 qiime diversity core-metrics-phylogenetic \
   --i-phylogeny rooted-tree.qza \
   --i-table table.qza \
-  --p-sampling-depth [sampling-depth] \
+  --p-sampling-depth [sampling depth] \
   --m-metadata-file sample-metadata.tsv \
   --output-dir core-metrics-results
 ```
