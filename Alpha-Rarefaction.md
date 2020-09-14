@@ -2,7 +2,7 @@ This sections describes how to plot an alpha rarefaction curve, like the one sho
 
 [[images/alpha-rarefaction-observed.png]]
 
-Use the following command to create the ```alpha-rarefaction.qzv``` file. Note that ```--p-max-depth``` should be based on ```table.qzv```.
+Apply the alpha rarefaction. Note that ```--p-max-depth``` should be based on ```table.qzv```.
 
 ```
 qiime diversity alpha-rarefaction \
