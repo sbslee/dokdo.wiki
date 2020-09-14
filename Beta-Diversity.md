@@ -4,6 +4,38 @@ This sections describes how to create a beta diversity plot, like the ones shown
 
 [[images/bray_curtis_pcoa_results_3d.png]]
 
+First, compute the diversity metrics. Note that ```--p-sampling-depth``` should be based on the alpha-rarefaction analysis.
+
+```
+qiime emperor plot \
+  --i-pcoa core-metrics-results/bray_curtis_pcoa_results.qza \
+  --m-metadata-file sample-metadata.tsv \
+  --o-visualization core-metrics-results/bray_curtis_emperor.qzv
+```
+
+Finally, make the alpha diversity plot with your choice of method.
+
+```
+# Method 1: Online with QIIME2 View
+https://view.qiime2.org/
+
+# Method 2: Jupyter Notebook with QIIME2
+Visualization.load('core-metrics-results/bray_curtis_emperor.qzv')
+
+# Method 3: Jupyter Notebook with dokdo
+jejudo.plot_alpha_diversity(qzv_file='core-metrics-results/bray_curtis_pcoa_results.qza',
+                            color='Site',
+                            p_dim=2)
+
+# Method 4: Command Line with dokdo
+python3 dokdo/wando.py \
+--command plot-alpha-diversity \
+--i-path core-metrics-results/bray_curtis_pcoa_results.qza \
+--p-color Site \
+--o-path [output PNG/PDF file]
+```
+
+
 Here is the list of supported ordination methods:
 
 * ```TSNE```: t-distributed stochastic neighbor embedding (t-SNE)
