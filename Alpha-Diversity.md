@@ -44,6 +44,7 @@ Visualization.load('core-metrics-results/shannon_group-significance.qzv')
 # Method 3: Jupyter Notebook with Dokdo
 jejudo.plot_alpha_diversity(qzv_file='core-metrics-results/shannon_group-significance.qzv',
                             color='Site')
+
 # Method 4: Command Line with Dokdo
 python3 dokdo/wando.py \
 --command plot-alpha-diversity \
