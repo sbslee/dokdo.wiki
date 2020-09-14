@@ -1,3 +1,9 @@
+This sections describes how to create a beta diversity plot, like the ones shown below.
+
+[[images/bray_curtis_pcoa_results_2d.png]]
+
+[[images/bray_curtis_pcoa_results_3d.png]]
+
 Here is the list of supported ordination methods:
 
 * ```TSNE```: t-distributed stochastic neighbor embedding (t-SNE)
