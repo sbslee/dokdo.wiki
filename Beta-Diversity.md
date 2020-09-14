@@ -1,4 +1,4 @@
-This sections describes how to create a beta diversity plot, like the ones shown below.
+This sections describes how to create a 2D or 3D beta diversity plot, like the ones shown below.
 
 [[images/bray_curtis_pcoa_results_2d.png]]
 
