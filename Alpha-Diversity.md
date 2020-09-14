@@ -9,3 +9,8 @@ plt.savefig('diversity.png')
 ```
 
 [[images/diversity.png]]
+
+```
+jejudo.plot_alpha_diversity(qzv_file='core-metrics-results/shannon_group-significance.qzv',
+                            color='Site')
+```
