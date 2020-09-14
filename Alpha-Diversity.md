@@ -13,6 +13,8 @@ qiime diversity core-metrics-phylogenetic \
   --output-dir core-metrics-results
 ```
 
+Next, perform the significance tests.
+
 ```
 qiime diversity alpha-group-significance \
   --i-alpha-diversity core-metrics-results/faith_pd_vector.qza \
@@ -30,15 +32,22 @@ qiime diversity alpha-group-significance \
   --o-visualization core-metrics-results/shannon_group-significance.qzv
 ```
 
-```
-jejudo.plot_alpha_diversity(qzv_file='core-metrics-results/shannon_group-significance.qzv',
-                            color='Site')
-```
+Finally, make the alpha diversity plot with your choice of method.
 
 ```
-python3 /Users/seungbeenlee/Desktop/dokdo/wando.py \
+# Method 1: Online with QIIME2 View
+https://view.qiime2.org/
+
+# Method 2: Jupyter Notebook with QIIME2
+Visualization.load('core-metrics-results/shannon_group-significance.qzv')
+
+# Method 3: Jupyter Notebook with Dokdo
+jejudo.plot_alpha_diversity(qzv_file='core-metrics-results/shannon_group-significance.qzv',
+                            color='Site')
+# Method 4: Command Line with Dokdo
+python3 dokdo/wando.py \
 --command plot-alpha-diversity \
---i-path /Users/seungbeenlee/Desktop/merged/core-metrics-results/shannon_group-significance.qzv \
+--i-path core-metrics-results/shannon_group-significance.qzv \
 --p-color Site \
 --o-path [output PNG/PDF file]
 ```
