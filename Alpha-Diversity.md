@@ -38,3 +38,11 @@ qiime diversity alpha-group-significance \
 jejudo.plot_alpha_diversity(qzv_file='core-metrics-results/shannon_group-significance.qzv',
                             color='Site')
 ```
+
+```
+python3 /Users/seungbeenlee/Desktop/dokdo/wando.py \
+--command plot-alpha-diversity \
+--i-path /Users/seungbeenlee/Desktop/merged/core-metrics-results/shannon_group-significance.qzv \
+--p-color Site \
+--o-path [output PNG/PDF file]
+```
