@@ -1,3 +1,7 @@
+This sections describes how to plot relative taxonomic abundance, like the one shown below.
+
+[[images/abundance.png]]
+
 # Taxonomy Assignment
 
 ```
@@ -30,8 +34,6 @@ python3 dokdo/wando.py --command plot-taxa-abundance \
 --i-path taxa-bar-plots.qzv \
 --o-path [output png/pdf file]
 ```
-
-[[images/abundance.png]]
 
 Similarly, if you are a user of Jupyter Notebook, you can use ```Visualization.load('taxa-bar-plots.qzv')``` instead of QIIME2 View for plotting. As before, however, the plot cannot be downloaded easily or stored as a variable. If this is what you want, use the command below.
 

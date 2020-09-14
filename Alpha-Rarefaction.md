@@ -1,4 +1,4 @@
-This sections describes how to create plot an alpha rarefaction curve, like the one shown below.
+This sections describes how to plot an alpha rarefaction curve, like the one shown below.
 
 [[images/alpha-rarefaction-observed.png]]
 
