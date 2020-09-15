@@ -9,5 +9,4 @@
   * [Beta Diversity](Beta-Diversity)
   * [Taxonomy](Taxonomy)
   * [Differential Abundance](Differential-Abundance)
-
-* [Read Quality](Read-Quality)
+  * [Read Quality](Read-Quality)
