@@ -8,9 +8,9 @@ First, compute the diversity metrics. Note that ```--p-sampling-depth``` should 
 
 ```
 qiime emperor plot \
-  --i-pcoa core-metrics-results/bray_curtis_pcoa_results.qza \
-  --m-metadata-file sample-metadata.tsv \
-  --o-visualization core-metrics-results/bray_curtis_emperor.qzv
+--i-pcoa core-metrics-results/bray_curtis_pcoa_results.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/bray_curtis_emperor.qzv
 ```
 
 Finally, make the alpha diversity plot with your choice of method.
