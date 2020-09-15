@@ -11,18 +11,18 @@ qiime feature-classifier classify-sklearn \
 --o-classification taxonomy.qza
 
 qiime metadata tabulate \
-  --m-input-file taxonomy.qza \
-  --o-visualization taxonomy.qzv
+--m-input-file taxonomy.qza \
+--o-visualization taxonomy.qzv
 ```
 
 Next, create the visualization file.
 
 ```
 qiime taxa barplot \
-  --i-table table.qza \
-  --i-taxonomy taxonomy.qza \
-  --m-metadata-file sample-metadata.tsv \
-  --o-visualization taxa-bar-plots.qzv
+--i-table table.qza \
+--i-taxonomy taxonomy.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization taxa-bar-plots.qzv
 ```
 
 Finally, make the alpha diversity plot with your choice of method.
