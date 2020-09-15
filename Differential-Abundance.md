@@ -15,3 +15,12 @@ qiime composition ancom \
   --m-metadata-column Site \
   --o-visualization ancom.qzv
 ```
+
+If filtering for multiple categories for a column:
+```
+qiime feature-table filter-samples \
+--i-table table.qza \
+--m-metadata-file sample-metadata.tsv \
+--p-where "[Site] IN ('N', 'T')" \
+--o-filtered-table tissue-table.qza
+```
