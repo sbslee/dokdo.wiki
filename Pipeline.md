@@ -11,6 +11,8 @@ The output of the command is a bash script, which then can be used for qsub as s
 qsub [options] qsubme-analyze.sh
 ```
 
+You probably want to include some of the common qusb options such as ```-V``` and ```-q```.
+
 # DADA2
 ## fq2asv
 
