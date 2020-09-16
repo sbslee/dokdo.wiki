@@ -5,6 +5,12 @@ python3 dokdo/wando.py \
 --p-classifier [pre-trained classifier]
 ```
 
+The output of the command is a bash script, which then can be used for qsub as shown below.
+
+```
+qsub [options] qsubme-analyze.sh
+```
+
 # DADA2
 ## fq2asv
 
