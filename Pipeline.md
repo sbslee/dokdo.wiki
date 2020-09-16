@@ -1,3 +1,10 @@
+The following command will run all of the core analyses. Note that ```--p-classifier``` is required (e.g. ```silva-138-99-nb-classifier.qza```). I will update to include an option to build a new classifier using the input dataset.
+```
+python3 dokdo/wando.py \
+--command pipeline-analyze \
+--p-classifier [pre-trained classifier]
+```
+
 # DADA2
 ## fq2asv
 
