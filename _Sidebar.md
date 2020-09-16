@@ -1,6 +1,6 @@
 * [Home](Home)
 
-* [Pipelines](Pipelines)
+* [Pipeline](Pipeline)
   * [Read Quality](Read-Quality)
 
 * [Analysis](Analysis)
