@@ -1,5 +1,6 @@
 ```
-python3 dokdo/wando.py --command pipeline-init \
+python3 dokdo/wando.py \
+--command pipeline-init \
 --i-fastq [FASTQ directory]
 ```
 
