@@ -1,7 +1,6 @@
 ```
-python3 dokdo/wando.py \
---command pipeline-init \
---i-fastq [FASTQ directory]
+python3 dokdo/wando.py --command pipeline-init \
+--i-fastq [FASTQ directory, required]
 ```
 
 The following command will run all of the core analyses. Note that ```--p-classifier``` is required (e.g. ```silva-138-99-nb-classifier.qza```). I will update to include an option to build a new classifier using the input dataset.
