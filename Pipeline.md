@@ -1,7 +1,22 @@
 ```
 python3 dokdo/wando.py --command pipeline-init \
---i-fastq [FASTQ directory, required]
+--i-fastq TEXT [FASTQ directory, required]
+
+qsub [options] qsubme-pipeline-init.sh
 ```
+
+```
+python3 dokdo/wando.py --command pipeline-fastq2asv \
+--p-trunc-len-f INTEGER [DADA2 parameter, default: 0] \
+--p-trunc-len-r INTEGER [DADA2 parameter, default: 0] \
+--p-trim-left-f INTEGER [DADA2 parameter, default: 0] \
+--p-trim-left-r INTEGER [DADA2 parameter, default: 0] \
+--p-n-threads INTEGER [DADA2 parameter, default: 1]
+
+qsub [options] qsubme-pipeline-fastq2asv.sh
+```
+
+You can find the detailed explanation of the above arguments in the documentation for ```qiime dada2 denoise-paired``` (click [here](https://docs.qiime2.org/2019.10/plugins/available/dada2/denoise-paired/)).
 
 The following command will run all of the core analyses. Note that ```--p-classifier``` is required (e.g. ```silva-138-99-nb-classifier.qza```). I will update to include an option to build a new classifier using the input dataset.
 ```
