@@ -15,7 +15,7 @@ python3 dokdo/wando.py --command action-collapse \
 
 # action-tax2seq <a name="action-tax2seq"></a>
 
-This command returns the observed sequences of taxon of interest.
+This command returns all of the observed sequences specifically for the taxon of interest.
 
 ```
 python3 dokdo/wando.py --command action-tax2seq \
