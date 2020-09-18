@@ -12,3 +12,5 @@
   * [Differential Abundance](Differential-Abundance)
 
 * [Information](Information)
+
+* [Commands](Commands)
