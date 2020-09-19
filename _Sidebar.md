@@ -13,6 +13,6 @@
 
 * [Information](Information)
 
-* [Command Line Interface (CLI)](Command-Line-Interface-(CLI))
+* [Command Line Interface](Command-Line-Interface)
 
 * [QIIME2 API](QIIME2-API)
