@@ -16,6 +16,15 @@ qiime emperor plot \
 Finally, make the alpha diversity plot with your choice of method.
 
 ```
+
+```
+qiime diversity beta-group-significance \
+    --i-distance-matrix distance.qza \
+    --m-metadata-file sample-metadata.tsv \
+    --m-metadata-column BodySite \
+    --p-method permanova \
+    --o-visualization BodySite_significance.qzv
+```
 # Method 1: Online with QIIME2 View
 https://view.qiime2.org/
 
