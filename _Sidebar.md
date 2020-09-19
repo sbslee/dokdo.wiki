@@ -14,3 +14,5 @@
 * [Information](Information)
 
 * [Commands](Commands)
+
+* [QIIME2 API](QIIME2-API)
