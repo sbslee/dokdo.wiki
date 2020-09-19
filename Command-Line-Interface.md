@@ -1,7 +1,7 @@
 # Table of Contents
 * [Usage](#usage)
-* [action-collapse](#action-collapse)
-* [action-tax2seq](#action-tax2seq)
+* [collapse](#collapse)
+* [tax2seq](#tax2seq)
 
 # Usage <a name="usage"></a>
 
