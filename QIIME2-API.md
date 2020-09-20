@@ -4,11 +4,8 @@
 from qiime2 import Metadata
 from qiime2 import Artifact
 
-metadata = Metadata.load('sample-metadata-kmeans.tsv')
-table = Artifact.load('table.qza')
-
-filter_result = feature_table.methods.filter_samples(table=table,
-                                                     metadata=metadata,
+filter_result = feature_table.methods.filter_samples(table=Artifact.load('table.qza'),
+                                                     metadata=Metadata.load('sample-metadata.tsv'),
                                                      where="Site='VD'")
 
 filtered_table = filter_result.filtered_table
