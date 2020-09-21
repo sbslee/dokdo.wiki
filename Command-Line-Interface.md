@@ -4,6 +4,7 @@
 * [tax2seq](#tax2seq)
 * [make_manifest](#make_manifest)
 * [add_metadata](#add_metadata)
+* [merge_metadata](#merge_metadata)
 
 # Command List <a name="Command-List"></a>
 
@@ -97,7 +98,24 @@ positional arguments:
   metadata    Path to the input sample-metadata.tsv file.
   columns     Path to a file containing the new columns to be added (.tsv).
               The first row should be column names.
-  output      Path to the output sample-metadata.tsv (.tsv).
+  output      Path to the output sample-metadata.tsv file.
+
+optional arguments:
+  -h, --help  show this help message and exit
+```
+
+# merge_metadata <a name="merge_metadata"></a>
+
+```
+$ python3 /path/to/dokdo/cli.py merge_metadata -h
+usage: cli.py merge_metadata [-h] metadata [metadata ...] output
+
+This command merges two or more sample-metadata.tsv files vertically. All
+files are assumed to have the same column names.
+
+positional arguments:
+  metadata    Paths to the sample-metadata.tsv files to be merged.
+  output      Path to the output sample-metadata.tsv file.
 
 optional arguments:
   -h, --help  show this help message and exit
