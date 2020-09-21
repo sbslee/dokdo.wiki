@@ -1,34 +1,46 @@
 # Table of Contents
-* [Usage](#usage)
+* [Command List](#Command-List)
 * [collapse](#collapse)
 * [tax2seq](#tax2seq)
+* [make_manifest](#make_manifest)
+* [add_metadata](#add_metadata)
 
-# Usage <a name="usage"></a>
+# Command List <a name="Command-List"></a>
 
 ```
-(qiime2-2020.8) SEUNGs-MacBook-Pro-2:dokdo seungbeenlee$ python3 cli.py -h
+$ python3 /path/to/dokdo/cli.py -h
 usage: cli.py [-h] command ...
 
 positional arguments:
-  command     name of command
-    collapse  create 7 collapsed ASV tables, one for each taxonomic level
-    tax2seq   return mapping between ASVs and taxonomic classifications
+  command        Name of the command.
+    collapse     This command creates seven collapsed ASV tables, one for each
+                 taxonomic level.
+    tax2seq      This command returns the mapping between observed ASVs and
+                 taxonomic classifications.
+    make_manifest
+                 This command creates a manifest file from a directory
+                 containing FASTQ files.
+    add_metadata
+                 This command adds new columns to an existing sample-metadata
+                 file.
 
 optional arguments:
-  -h, --help  show this help message and exit
+  -h, --help     show this help message and exit
 ```
 
 # collapse <a name="collapse"></a>
 
-This convenience command wraps the ```qiime taxa collapse``` command from QIIME2 ([ref](https://docs.qiime2.org/2020.8/plugins/available/taxa/collapse/)) and produces seven collapsed tables, one for each taxonomic level.
-
 ```
-(qiime2-2020.8) SEUNGs-MacBook-Pro-2:dokdo seungbeenlee$ python3 cli.py collapse -h
+$ python3 /path/to/dokdo/cli.py collapse -h
 usage: cli.py collapse [-h] table taxonomy
 
+This command creates seven collapsed ASV tables, one for each taxonomic level.
+The ouput files (level-1.csv through level-7.csv) will be created in the
+current directory.
+
 positional arguments:
-  table       path to input table.qza file
-  taxonomy    path to input taxonomy.qza file
+  table       Path to the input table.qza file.
+  taxonomy    Path to the input taxonomy.qza file.
 
 optional arguments:
   -h, --help  show this help message and exit
@@ -36,16 +48,56 @@ optional arguments:
 
 # tax2seq <a name="tax2seq"></a>
 
-This command returns the observed sequences aligned to the taxon of interest.
-
 ```
-(qiime2-2020.8) SEUNGs-MacBook-Pro-2:dokdo seungbeenlee$ python3 cli.py tax2seq -h
+$ python3 /path/to/dokdo/cli.py tax2seq -h
 usage: cli.py tax2seq [-h] taxonomy rep_seqs output
 
+This command returns the mapping between observed ASVs and taxonomic
+classifications.
+
 positional arguments:
-  taxonomy    path to input taxonomy.qza file
-  rep_seqs    path to input rep-seqs.qza file
-  output      path to output csv file
+  taxonomy    Path to the input taxonomy.qza file.
+  rep_seqs    Path to the input rep-seqs.qza file.
+  output      Path to the output mapping file (.csv).
+
+optional arguments:
+  -h, --help  show this help message and exit
+```
+
+# make_manifest <a name="make_manifest"></a>
+
+```
+$ python3 /path/to/dokdo/cli.py make_manifest -h
+usage: cli.py make_manifest [-h] fastq_dir output
+
+This command creates a manifest file from a directory containing FASTQ files.
+The file names must include either '_R1_001.fastq' or '_R1_002.fastq'. The
+word before the first underscore will be set as the sample ID (e.g. 'EXAMPLE'
+in EXAMPLE_S1_R1_001.fastq.gz).
+
+positional arguments:
+  fastq_dir   Path to the directory containing input FASTQ files (.fastq.gz).
+  output      Path to the output manifest file (.tsv).
+
+optional arguments:
+  -h, --help  show this help message and exit
+```
+
+# add_metadata <a name="add_metadata"></a>
+
+```
+$ python3 /path/to/dokdo/cli.py add_metadata -h
+usage: cli.py add_metadata [-h] metadata columns output
+
+This command adds new columns to an existing sample-metadata file. The
+'metadata' file and the 'columns' file must have at least one overlapping
+column.
+
+positional arguments:
+  metadata    Path to the input sample-metadata.tsv file.
+  columns     Path to a file containing the new columns to be added (.tsv).
+              The first row should be column names.
+  output      Path to the output sample-metadata.tsv (.tsv).
 
 optional arguments:
   -h, --help  show this help message and exit
