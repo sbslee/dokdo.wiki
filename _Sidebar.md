@@ -13,6 +13,6 @@
 
 * [Information](Information)
 
-* [Command Line Interface](Command-Line-Interface)
+* [Dokdo CLI](Dokdo-CLI)
 
 * [QIIME2 API](QIIME2-API)
