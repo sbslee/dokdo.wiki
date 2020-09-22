@@ -15,4 +15,6 @@
 
 * [Dokdo CLI](Dokdo-CLI)
 
+* [Dokdo API](Dokdo-API)
+
 * [QIIME2 API](QIIME2-API)
