@@ -10,6 +10,13 @@ sys.path.append("/path/to/dokdo")
 import api
 ```
 
+If you are planning to make plots with Dokdo API, add:
+
+```
+import matplotlib.pyplot as plt
+%matplotlib inline
+```
+
 # Dokdo API
 
 ```
