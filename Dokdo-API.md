@@ -1,3 +1,17 @@
+# Introduction
+This section describes Dokdo API, which is designed to be used with Jupyter Notebook.
+
+# Setup
+At the beginning of your Jupyter Notebook, enter the following:
+
+```
+import sys
+sys.path.append("/path/to/dokdo")
+import api
+```
+
+# Dokdo API
+
 ```
 Help on module api:
 
