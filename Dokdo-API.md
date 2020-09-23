@@ -19,6 +19,8 @@ import matplotlib.pyplot as plt
 
 # Dokdo API
 
+The following documentation can be created by entering ```help(api)``` within Jupyter Notebook.
+
 ```
 Help on module api:
 
@@ -43,6 +45,27 @@ FUNCTIONS
         -------
         api.alpha_diversity_plot('shannon_group-significance.qzv', 'Site')
     
+    alpha_rarefaction_plot(rarefaction, where, metric='shannon', ax=None)
+        This method creates an alpha rarefaction plot.
+        
+        Parameters
+        ----------
+        rarefaction : str
+            Path to the visualization file from the 'qiime diversity 
+            alpha-rarefaction' command.
+        where : str
+            Column name of the sample metadata.
+        metric : str, optional [default: 'shannon']
+            Desired diversity metric to be displayed (either 'observed_features', 
+            'faith_pd' or 'shannon').
+        ax : matplotlib Axes, optional
+            Axes object to draw the plot onto, otherwise uses the current Axes.
+        
+        Example
+        -------
+        api.alpha_rarefaction_plot('alpha-rarefaction.qzv', 'Site', 
+                                   metric='observed_features')
+    
     ancom_volcano_plot(ancom, ax=None)
         This method creates an ANCOM volcano plot.
         
@@ -58,7 +81,7 @@ FUNCTIONS
         -------
         api.ancom_volcano_plot('ancom-Site.qzv')
     
-    read_quality_plot(demux, strand, ax=None)
+    read_quality_plot(demux, strand='forward', ax=None)
         This method creates a read quality plot.
         
         Parameters
@@ -66,7 +89,7 @@ FUNCTIONS
         demux : str
             Path to the visualization file from the 'qiime demux summarize' 
             command.
-        strand : str
+        strand : str, optional [default: 'forward']
             Read strand to be displayed (either 'forward' or 'reverse').
         ax : matplotlib Axes, optional
             Axes object to draw the plot onto, otherwise uses the current Axes.
