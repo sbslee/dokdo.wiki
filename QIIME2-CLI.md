@@ -1,15 +1,24 @@
-# Table of Contents
+# QIIME2 CLI
+
+## Table of Contents
 
 * [Introduction](#intro)
 * [Remove Adapters and Primers](#cutadapt)
 
-# Introduction <a name="intro"></a>
+## Introduction <a name="intro"></a>
 
-This page contains information on the QIIME command line interface (CLI) which I find useful. For the full description, you should visit the QIIME2 doc page.
+This page documents select information and resources on the QIIME command line interface (CLI) that are useful to me. That said, things that are written here may not be always applicable or even appropriate for your specific case. For the full description, you should visit the QIIME2 doc page.
 
-# Remove Adapters and Primers <a name="cutadapt"></a>
+## Remove Adapters and Primers <a name="cutadapt"></a>
 
-The following command will remove the 341F (17bp) and 805R (21bp) primers. Link to the QIIME doc. Link to 
+We can easily remove adapters and primers from raw data with the `qiime cutadapt` command. However, I almost never use it for two reasons:
+
+First, I usually don't have to deal with adapters at all because the raw data in my case are FASTQ files that have been already demultiplexed with adapters removed in the process.
+
+Second, since the primers we use isn’t of variable length, using the `trim-left` option in DADA2 is much easier and it also helps me avoid sequencing error slipping through ([ref](https://forum.qiime2.org/t/cutadapt-trim-paired-vs-dada2-option-p-trim-left-help-with-interpretation-of-cutadapt-output/10101/2)).
+
+
+The following command will remove the 341F (17bp) and 805R (21bp) primers. Here, it's assumed that the raw data are already demultiplexed and 
 
 ```
 qiime cutadapt trim-paired \
