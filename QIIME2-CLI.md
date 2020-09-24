@@ -18,5 +18,6 @@ qiime cutadapt trim-paired \
 --i-demultiplexed-sequences paired-end-demux.qza \
 --o-trimmed-sequences paired-end-demux-trimmed.qza \
 --p-front-f CCTACGGGNGGCWGCAG \
---p-front-r GACTACHVGGGTATCTAATCC
+--p-front-r GACTACHVGGGTATCTAATCC \
+--verbose
 ```
