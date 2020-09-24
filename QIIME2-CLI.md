@@ -1,15 +1,13 @@
-# QIIME2 CLI
-
-## Table of Contents
+# Table of Contents
 
 * [Introduction](#intro)
 * [Remove Adapters and Primers](#cutadapt)
 
-## Introduction <a name="intro"></a>
+# Introduction <a name="intro"></a>
 
 This page documents select information and resources on the QIIME command line interface (CLI) that are useful to me. That said, things that are written here may not be always applicable or even appropriate for your specific case. For the full description, you should visit the QIIME2 doc page.
 
-## Remove Adapters and Primers <a name="cutadapt"></a>
+# Remove Adapters and Primers <a name="cutadapt"></a>
 
 We can easily remove adapters and primers from raw data with the `qiime cutadapt` command. However, I almost never use it for two reasons:
 
