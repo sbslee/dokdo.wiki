@@ -16,7 +16,7 @@ This page documents select information and resources pertaining to the QIIME2 co
 
 
 [2] is the sequencing primer binding sites. They also initially "serve as transposase recognition sequences, namely 19-bp Mosaic Ends (ME). These sequences are there in order for the oligos to bind efficiently with the transposase."
-[3] is the locus-specific primer sequences. For instance, the 341F/805R pair amplifies the 16S V3-V4 region.
+[3] is the locus-specific primer binding sites. For instance, the 341F/805R pair amplifies the 16S V3-V4 region.
 ```
 
 Removal of adapters and primers from raw sequence data is important for downstream analyses, such as amplicon sequence variant (ASV) identification and taxonomy classification. We can easily achieve this with the `qiime cutadapt` [command](https://docs.qiime2.org/2020.8/plugins/available/cutadapt/). 
