@@ -31,6 +31,10 @@ qiime cutadapt trim-paired \
 --p-front-r GACTACHVGGGTATCTAATCC \
 --verbose
 ```
+```
+References:
+https://www.researchgate.net/post/Can_someone_explain_me_the_purpose_of_the_3_part_of_the_nextera_adaptor_sequence_AGATGTGTATAAGAGACAG
+```
 
 # ASV Identification
 
