@@ -23,3 +23,17 @@ qiime cutadapt trim-paired \
 --p-front-r GACTACHVGGGTATCTAATCC \
 --verbose
 ```
+
+# ASV Identification
+
+```
+qiime dada2 denoise-paired \
+--i-demultiplexed-seqs paired-end-demux.qza \
+--p-trunc-len-f 245 \
+--p-trunc-len-r 240 \
+--p-trim-left-f 17 \
+--p-trim-left-r 21 \
+--o-table table.qza \
+--o-representative-sequences rep-seqs.qza \
+--o-denoising-stats denoising-stats.qza
+```
