@@ -1,10 +1,20 @@
 # Table of Contents
+
+* [Introduction](#intro)
 * [Command List](#Command-List)
 * [collapse](#collapse)
 * [tax2seq](#tax2seq)
 * [make_manifest](#make_manifest)
 * [add_metadata](#add_metadata)
 * [merge_metadata](#merge_metadata)
+
+# Introduction <a name="intro"></a>
+
+Before using the Dokdo command line interface (CLI), you need to activate a conda environment with QIIME2:
+
+```
+conda activate qiime2-2020.8
+```
 
 # Command List <a name="Command-List"></a>
 
