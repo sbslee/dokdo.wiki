@@ -9,7 +9,7 @@ This page documents select information and resources pertaining to the QIIME2 co
 
 # Remove Adapters and Primers <a name="Remove-Adapters-and-Primers"></a>
 
-Removal of adapters and primers from raw sequence data is important for downstream analyses, such as amplicon sequence variation (ASV) identification and taxonomy classification. We can easily achieve this with the `qiime cutadapt` [command](https://docs.qiime2.org/2020.8/plugins/available/cutadapt/). 
+Removal of adapters and primers from raw sequence data is important for downstream analyses, such as amplicon sequence variant (ASV) identification and taxonomy classification. We can easily achieve this with the `qiime cutadapt` [command](https://docs.qiime2.org/2020.8/plugins/available/cutadapt/). 
 
 However, I almost never use it for two reasons. First, I usually don't have to deal with adapters at all because the raw data in my case are FASTQ files that have been already demultiplexed with adapters removed in the process. Second, since the primers we use isn’t of variable length, using the `--p-trim-left-f` and `--p-trim-left-r` options when running DADA2 is much easier and also helps avoid sequencing error slipping through ([ref](https://forum.qiime2.org/t/cutadapt-trim-paired-vs-dada2-option-p-trim-left-help-with-interpretation-of-cutadapt-output/10101/2)).
 
