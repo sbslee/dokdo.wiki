@@ -5,7 +5,7 @@
 
 # Introduction <a name="intro"></a>
 
-This page documents select information and resources on the QIIME command line interface (CLI) that are useful to me. That said, things that are written here may not be always applicable or even appropriate for your specific case. For full description, you should visit the QIIME2 docs [page](https://docs.qiime2.org/2020.8/).
+This page documents select information and resources pertaining the QIIME command line interface (CLI) that are useful to me. That said, things written on this page may not be always applicable or even appropriate for your specific case. For full description, you should visit the QIIME2 docs [page](https://docs.qiime2.org/2020.8/).
 
 # Remove Adapters and Primers <a name="cutadapt"></a>
 
