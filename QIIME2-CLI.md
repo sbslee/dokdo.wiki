@@ -1,13 +1,13 @@
 # Table of Contents
 
-* [Introduction](#intro)
-* [Remove Adapters and Primers](#cutadapt)
+* [Introduction](#Introduction)
+* [Remove Adapters and Primers](#Remove-Adapters-and-Primers)
 
-# Introduction <a name="intro"></a>
+# Introduction <a name="Introduction"></a>
 
 This page documents select information and resources pertaining to the QIIME2 command line interface (CLI) that I find particularly useful. That said, any materials on this page may not be always applicable, or even appropriate, for your specific case. You've been warned! For full description and details on the QIIME2 CLI, I highly recommend that you visit the QIIME2 Docs and/or Forum. Click [here](https://qiime2.org/) to visit the QIIME2 official webpage.
 
-# Remove Adapters and Primers <a name="cutadapt"></a>
+# Remove Adapters and Primers <a name="Remove-Adapters-and-Primers"></a>
 
 Removal of adapters and primers from raw sequence data is important for downstream analyses, such as amplicon sequence variation (ASV) identification and taxonomy classification. We can easily achieve this with the `qiime cutadapt` [command](https://docs.qiime2.org/2020.8/plugins/available/cutadapt/). 
 
