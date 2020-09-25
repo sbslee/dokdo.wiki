@@ -5,24 +5,16 @@
 
 # Introduction <a name="Introduction"></a>
 
-This page documents select information and resources pertaining to the QIIME2 command line interface (CLI) that I find particularly useful. That said, any materials on this page may not be applicable, or even appropriate, for your specific case (you've been warned). For full description and details on the QIIME2 CLI, I highly recommend that you visit the QIIME2 Docs and/or Forum. Click [here](https://qiime2.org/) to visit the QIIME2 official webpage.
+This page documents select information and resources pertaining to the QIIME2 command line interface (CLI) that I find particularly useful. That said, any materials on this page may not be applicable, or even appropriate, for your specific case (you've been warned!). For full description and details on the QIIME2 CLI, I highly recommend that you visit the QIIME2 Docs and/or Forum [1].
+
+```
+References
+[1] https://qiime2.org/
+```
 
 # Removal of Adapters and Primers <a name="Removal-of-Adapters-and-Primers"></a>
 
-```
-             [1]               [2]                [3]
-341F 5'-TCGTCGGCAGCGTC AGATGTGTATAAGAGACAG CCTACGGGNGGCWGCAG-3'
-805R 5'-GTCTCGTGGGCTCGG AGATGTGTATAAGAGACAG GACTACHVGGGTATCTAATCC-3'
-
-
-[1] is the Nextera N/S5xx or N7xx primer entry point.
-[2] is part of the sequencing primer binding sites. [1 + 2] forms the complete sequencing primer binding sites. They also initially "serve as transposase recognition sequences, namely 19-bp Mosaic Ends (ME). These sequences are there in order for the oligos to bind efficiently with the transposase."
-[3] is the locus-specific primer binding sites. For instance, the 341F/805R pair amplifies the 16S V3-V4 region.
-```
-
-Removal of adapters and primers from raw sequence data is important for downstream analyses, such as amplicon sequence variant (ASV) identification and taxonomy classification. We can easily achieve this with the `qiime cutadapt` [command](https://docs.qiime2.org/2020.8/plugins/available/cutadapt/). 
-
-However, I almost never use it for two reasons. First, I usually don't have to deal with adapters at all because the raw data in my case are FASTQ files that have been already demultiplexed with adapters removed in the process. Second, since the primers we use isn’t of variable length, using the `--p-trim-left-f` and `--p-trim-left-r` options when running DADA2 is much easier and also helps avoid sequencing error slipping through ([ref](https://forum.qiime2.org/t/cutadapt-trim-paired-vs-dada2-option-p-trim-left-help-with-interpretation-of-cutadapt-output/10101/2)).
+Removal of adapters and primers from raw sequence data is important for downstream analyses, such as amplicon sequence variant (ASV) identification and taxonomy classification. We can easily achieve this with the `qiime cutadapt` command.  However, I almost never use it for two reasons. First, I usually don't have to deal with adapters at all because the raw data in my case are FASTQ files that have been already demultiplexed with adapters removed in the process. Second, since the primers we use isn’t of variable length, using the `--p-trim-left-f` and `--p-trim-left-r` options when running DADA2 is much easier and also helps avoid sequencing error slipping through ([ref](https://forum.qiime2.org/t/cutadapt-trim-paired-vs-dada2-option-p-trim-left-help-with-interpretation-of-cutadapt-output/10101/2)).
 
 In case I ever need to use the `qiime cutadapt` command, here is how I would do: The following command will remove the 341F (17bp) and 805R (21bp) primers.
 
@@ -36,6 +28,7 @@ qiime cutadapt trim-paired \
 ```
 ```
 References:
+https://docs.qiime2.org/2020.8/plugins/available/cutadapt/
 https://www.researchgate.net/post/Can_someone_explain_me_the_purpose_of_the_3_part_of_the_nextera_adaptor_sequence_AGATGTGTATAAGAGACAG
 https://www.eurofinsgenomics.eu/media/1610545/illumina-adapter-sequences.pdf
 https://teichlab.github.io/scg_lib_structs/methods_html/SMART-seq_family.html
