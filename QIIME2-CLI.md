@@ -59,12 +59,12 @@ Click [here](https://docs.qiime2.org/2020.8/plugins/available/feature-classifier
 qiime feature-classifier classify-sklearn \
 --i-classifier [classifier.qza] \
 --i-reads rep-seqs.qza \
+--p-n-jobs 1 \
+--p-confidence 0.7 \
 --o-classification taxonomy.qza
 
 qiime metadata tabulate \
 --m-input-file taxonomy.qza \
---p-n-jobs 1 \
---p-confidence 0.7 \
 --o-visualization taxonomy.qzv
 ```
 
