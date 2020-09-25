@@ -21,8 +21,8 @@ Take the primer pair shown below as an example. The top one is called 341F and t
 For better display, I divided each primer into three segments. The last segment is the locus-specific sequence (i.e. the 16S V3-V4 region in this case). The second segment is the Nextera Tn5 binding site; it serves as the transposase recognition sequence, namely 19-bp Mosaic End (ME). Lastly, the first segment is the Nextera N/S5xx or N7xx primer entry point. It's essentially an overhang adapter sequence, which is used as the binding site for Nextera (XT) N/S5xx and N7xx Index primers, as shown below.
 
 ```
-5'- AATGATACGGCGACCACCGAGATCTACAC [8-bp i5 index] TCGTCGGCAGCGTC -3'
-5'- CAAGCAGAAGACGGCATACGAGAT [8-bp i7 index] GTCTCGTGGGCTCGG -3'
+5'-AATGATACGGCGACCACCGAGATCTACAC [8-bp i5 index] TCGTCGGCAGCGTC-3'
+5'-CAAGCAGAAGACGGCATACGAGAT [8-bp i7 index] GTCTCGTGGGCTCGG-3'
 ```
 
 
