@@ -37,6 +37,7 @@ qiime cutadapt trim-paired \
 References:
 https://www.researchgate.net/post/Can_someone_explain_me_the_purpose_of_the_3_part_of_the_nextera_adaptor_sequence_AGATGTGTATAAGAGACAG
 https://www.eurofinsgenomics.eu/media/1610545/illumina-adapter-sequences.pdf
+https://teichlab.github.io/scg_lib_structs/methods_html/SMART-seq_family.html
 ```
 
 # ASV Identification
