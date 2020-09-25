@@ -55,7 +55,7 @@ qiime dada2 denoise-paired \
 
 I perform taxonomy classification with the `qiime feature-classifier classify-sklearn` command (click [here](https://docs.qiime2.org/2020.8/plugins/available/feature-classifier/classify-sklearn/) to see the official docs).
 
-Each classification comes with a confidence value. 
+Each classification comes with a confidence value. You can click [here](https://forum.qiime2.org/t/question-about-asvs-that-are-taxonomically-classified-as-unassigned-despite-of-having-a-high-confidence-value-e-g-0-7/16671) to see my extensive discussion with the QIIME2 team about how confidence values are computed. I think the post is worthwhile to read because they marked it with the `best-of-the-forum` tag!
 
 Below is the most minimal command one can run.
 
@@ -66,9 +66,8 @@ qiime feature-classifier classify-sklearn \
 --o-classification taxonomy.qza
 ```
 
-Often times, I end up adding the `--p-n-jobs` parameter because it takes a long time to classify thousands of sequences.
+Often times, I end up adding the `--p-n-jobs` parameter because it takes a long time to classify thousands of sequences. I also frequently use the `--p-confidence` parameter to study the identity of "Unassigned" classifications.
 
---p-confidence 0.7 \
 
 ```
 qiime metadata tabulate \
