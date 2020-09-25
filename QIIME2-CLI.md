@@ -53,6 +53,8 @@ qiime dada2 denoise-paired \
 
 # Taxonomy Classification <a name="Taxonomy-Classification"></a>
 
+Click [here](https://docs.qiime2.org/2020.8/plugins/available/feature-classifier/classify-sklearn/) to see the official docs for the `qiime feature-classifier classify-sklearn` command.
+
 ```
 qiime feature-classifier classify-sklearn \
 --i-classifier [classifier.qza] \
@@ -61,8 +63,12 @@ qiime feature-classifier classify-sklearn \
 
 qiime metadata tabulate \
 --m-input-file taxonomy.qza \
+--p-n-jobs 1 \
+--p-confidence 0.7 \
 --o-visualization taxonomy.qzv
+```
 
+```
 qiime taxa barplot \
 --i-table table.qza \
 --i-taxonomy taxonomy.qza \
