@@ -53,7 +53,7 @@ qiime dada2 denoise-paired \
 
 # Taxonomy Classification <a name="Taxonomy-Classification"></a>
 
-I perform taxonomy classification with the `qiime feature-classifier classify-sklearn` command. Click [here](https://docs.qiime2.org/2020.8/plugins/available/feature-classifier/classify-sklearn/) to see the official docs.
+I perform taxonomy classification with the `qiime feature-classifier classify-sklearn` command (click [here](https://docs.qiime2.org/2020.8/plugins/available/feature-classifier/classify-sklearn/) to see the official docs).
 
 Each classification comes with a confidence value. 
 
@@ -61,7 +61,7 @@ Below is the most minimal command one can run.
 
 ```
 qiime feature-classifier classify-sklearn \
---i-classifier [classifier.qza] \
+--i-classifier silva-138-99-nb-classifier.qza \
 --i-reads rep-seqs.qza \
 --o-classification taxonomy.qza
 ```
