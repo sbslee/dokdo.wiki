@@ -26,11 +26,6 @@ For better display, I divided each primer into three segments. The last segment 
 ```
 
 
-[1] is the Nextera N/S5xx or N7xx primer entry point.
-[2] is part of the sequencing primer binding sites. [1 + 2] forms the complete sequencing primer binding sites. They also initially "serve as transposase recognition sequences, namely 19-bp Mosaic Ends (ME). These sequences are there in order for the oligos to bind efficiently with the transposase."
-
-
-
 # Bray-Curtis Dissimilarity <a name="braycurtis"></a>
 The Bray-Curtis dissimilarity is one of the most popular techniques for quantifying the difference between samples. As much tempting as it sounds, it is not a distance metrics, hence the word "dissimilarity" in the name. This is because it does not satisfy the triangle inequality axiom.
 
