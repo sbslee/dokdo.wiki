@@ -53,16 +53,24 @@ qiime dada2 denoise-paired \
 
 # Taxonomy Classification <a name="Taxonomy-Classification"></a>
 
-Click [here](https://docs.qiime2.org/2020.8/plugins/available/feature-classifier/classify-sklearn/) to see the official docs for the `qiime feature-classifier classify-sklearn` command.
+I perform taxonomy classification with the `qiime feature-classifier classify-sklearn` command. Click [here](https://docs.qiime2.org/2020.8/plugins/available/feature-classifier/classify-sklearn/) to see the official docs.
+
+Each classification comes with a confidence value. 
+
+Below is the most minimal command one can run.
 
 ```
 qiime feature-classifier classify-sklearn \
 --i-classifier [classifier.qza] \
 --i-reads rep-seqs.qza \
---p-n-jobs 1 \
---p-confidence 0.7 \
 --o-classification taxonomy.qza
+```
 
+Often times, I end up adding the `--p-n-jobs` parameter because it takes a long time to classify thousands of sequences.
+
+--p-confidence 0.7 \
+
+```
 qiime metadata tabulate \
 --m-input-file taxonomy.qza \
 --o-visualization taxonomy.qzv
