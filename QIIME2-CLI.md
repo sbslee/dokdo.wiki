@@ -5,7 +5,7 @@
 
 # Introduction <a name="Introduction"></a>
 
-This page documents select information and resources pertaining to the QIIME2 command line interface (CLI) that I find particularly useful. That said, any materials on this page may not be always applicable, or even appropriate, for your specific case. You've been warned! For full description and details on the QIIME2 CLI, I highly recommend that you visit the QIIME2 Docs and/or Forum. Click [here](https://qiime2.org/) to visit the QIIME2 official webpage.
+This page documents select information and resources pertaining to the QIIME2 command line interface (CLI) that I find particularly useful. That said, any materials on this page may not be applicable, or even appropriate, for your specific case (you've been warned). For full description and details on the QIIME2 CLI, I highly recommend that you visit the QIIME2 Docs and/or Forum. Click [here](https://qiime2.org/) to visit the QIIME2 official webpage.
 
 # Removal of Adapters and Primers <a name="Removal-of-Adapters-and-Primers"></a>
 
