@@ -15,6 +15,7 @@ This page documents select information and resources pertaining to the QIIME2 co
 805R 5'-GTCTCGTGGGCTCGG AGATGTGTATAAGAGACAG GACTACHVGGGTATCTAATCC-3'
 
 
+[1] is the Nextera N/S5xx or N7xx primer entry point.
 [2] is part of the sequencing primer binding sites. [1 + 2] forms the complete sequencing primer binding sites. They also initially "serve as transposase recognition sequences, namely 19-bp Mosaic Ends (ME). These sequences are there in order for the oligos to bind efficiently with the transposase."
 [3] is the locus-specific primer binding sites. For instance, the 341F/805R pair amplifies the 16S V3-V4 region.
 ```
