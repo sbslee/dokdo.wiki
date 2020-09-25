@@ -2,6 +2,9 @@
 
 * [Introduction](#Introduction)
 * [Removal of Adapters and Primers](#Removal-of-Adapters-and-Primers)
+* [Identification of ASVs](#Identification-of-ASVs)
+* [Taxonomy Classification](#Taxonomy-Classification)
+
 
 # Introduction <a name="Introduction"></a>
 
@@ -34,7 +37,7 @@ https://www.eurofinsgenomics.eu/media/1610545/illumina-adapter-sequences.pdf
 https://teichlab.github.io/scg_lib_structs/methods_html/SMART-seq_family.html
 ```
 
-# ASV Identification
+# Identification of ASVs <a name="Identification-of-ASVs"></a>
 
 ```
 qiime dada2 denoise-paired \
@@ -46,4 +49,23 @@ qiime dada2 denoise-paired \
 --o-table table.qza \
 --o-representative-sequences rep-seqs.qza \
 --o-denoising-stats denoising-stats.qza
+```
+
+# Taxonomy Classification <a name="Taxonomy-Classification"></a>
+
+```
+qiime feature-classifier classify-sklearn \
+--i-classifier [classifier.qza] \
+--i-reads rep-seqs.qza \
+--o-classification taxonomy.qza
+
+qiime metadata tabulate \
+--m-input-file taxonomy.qza \
+--o-visualization taxonomy.qzv
+
+qiime taxa barplot \
+--i-table table.qza \
+--i-taxonomy taxonomy.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization taxa-bar-plots.qzv
 ```
