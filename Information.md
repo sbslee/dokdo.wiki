@@ -25,6 +25,7 @@ For better display, I divided each primer into three segments. The last segment 
 5'-CAAGCAGAAGACGGCATACGAGAT [8-bp i7 index] GTCTCGTGGGCTCGG-3'
 ```
 
+For each primer, the first segment is Illumina P5 or P7 adapter that binds to the flowcell. The middle segment is sample-specific index. The last segment was already explained above.
 
 # Bray-Curtis Dissimilarity <a name="braycurtis"></a>
 The Bray-Curtis dissimilarity is one of the most popular techniques for quantifying the difference between samples. As much tempting as it sounds, it is not a distance metrics, hence the word "dissimilarity" in the name. This is because it does not satisfy the triangle inequality axiom.
