@@ -7,6 +7,8 @@
 * [ancom_volcano_plot](#ancom_volcano_plot)
 * [beta_2d_plot](#beta_2d_plot)
 * [beta_3d_plot](#beta_3d_plot)
+* [read_quality_plot](#read_quality_plot)
+* [taxa_abundance_plot](#taxa_abundance_plot)
 
 # Introduction
 
@@ -133,4 +135,51 @@ beta_3d_plot(ordination, metadata, where, ax=None, azim=-60, elev=30)
         Elevation viewing angle.
     elev : int, default: 30
         Azimuthal viewing angle.
+```
+
+# read_quality_plot <a name="read_quality_plot"></a>
+
+```
+read_quality_plot(demux, strand='forward', ax=None)
+    This method creates a read quality plot.
+    
+    Parameters
+    ----------
+    demux : str
+        Path to the visualization file from the 'qiime demux summarize' 
+        command.
+    strand : str, default: 'forward'
+        Read strand to be displayed (either 'forward' or 'reverse').
+    ax : matplotlib Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+    
+    Example
+    -------
+    api.read_quality_plot('demux.qzv', 'reverse')
+```
+
+# taxa_abundance_plot <a name="taxa_abundance_plot"></a>
+
+```
+taxa_abundance_plot(taxa, level=1, by=[], ax=None)
+    This method creates a taxa abundance plot.
+    
+    Parameters
+    ----------
+    taxa : str
+        Path to the visualization file from the 'qiime taxa barplot'.
+    level : int
+        Taxonomic level at which the features should be collapsed.
+    by : list of str
+        Column name(s) to be used for sorting the samples. Using 'index' will 
+        sort the samples by their name, in addition to other column name(s) 
+        that may have been provided. If multiple items are provided, sorting 
+        will occur by the order of the items.
+    ax : matplotlib Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+    
+    Example
+    -------
+    api.taxa_abundance_plot('taxa-bar-plots.qzv', level=3,
+                            by=['Site', 'index'])
 ```
