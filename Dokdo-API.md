@@ -3,6 +3,7 @@
 * [Introduction](#Introduction)
 * [Setup](#Setup)
 * [alpha_diversity_plot](#alpha_diversity_plot)
+* [alpha_rarefaction_plot](#alpha_rarefaction_plot)
 
 # Introduction
 
@@ -43,4 +44,29 @@ alpha_diversity_plot(significance, where, ax=None)
     Example
     -------
     api.alpha_diversity_plot('shannon_group-significance.qzv', 'Site')
+```
+
+# alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
+
+```
+alpha_rarefaction_plot(rarefaction, where, metric='shannon', ax=None)
+    This method creates an alpha rarefaction plot.
+        
+    Parameters
+    ----------
+    rarefaction : str
+        Path to the visualization file from the 'qiime diversity 
+        alpha-rarefaction' command.
+    where : str
+        Column name of the sample metadata.
+    metric : str, default: 'shannon'
+        Desired diversity metric to be displayed (either 'observed_features', 
+        'faith_pd' or 'shannon').
+    ax : matplotlib Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+        
+    Example
+    -------
+    api.alpha_rarefaction_plot('alpha-rarefaction.qzv', 'Site', 
+                                metric='observed_features')
 ```
