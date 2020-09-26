@@ -4,6 +4,7 @@
 * [Setup](#Setup)
 * [alpha_diversity_plot](#alpha_diversity_plot)
 * [alpha_rarefaction_plot](#alpha_rarefaction_plot)
+* [ancom_volcano_plot](#ancom_volcano_plot)
 
 # Introduction
 
@@ -69,4 +70,23 @@ alpha_rarefaction_plot(rarefaction, where, metric='shannon', ax=None)
     -------
     api.alpha_rarefaction_plot('alpha-rarefaction.qzv', 'Site', 
                                 metric='observed_features')
+```
+
+# ancom_volcano_plot <a name="ancom_volcano_plot"></a>
+
+```
+ancom_volcano_plot(ancom, ax=None)
+    This method creates an ANCOM volcano plot.
+        
+    Parameters
+    ----------
+    ancom : str
+        Path to the visualization file from the 'qiime composition ancom' 
+        command.
+    ax : matplotlib Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+        
+    Example
+    -------
+    api.ancom_volcano_plot('ancom-Site.qzv')
 ```
