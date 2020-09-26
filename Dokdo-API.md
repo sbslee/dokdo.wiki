@@ -5,6 +5,7 @@
 * [alpha_diversity_plot](#alpha_diversity_plot)
 * [alpha_rarefaction_plot](#alpha_rarefaction_plot)
 * [ancom_volcano_plot](#ancom_volcano_plot)
+* [beta_2d_plot](#beta_2d_plot)
 
 # Introduction
 
@@ -89,4 +90,23 @@ ancom_volcano_plot(ancom, ax=None)
     Example
     -------
     api.ancom_volcano_plot('ancom-Site.qzv')
+```
+
+# beta_2d_plot <a name="beta_2d_plot"></a>
+
+```
+beta_2d_plot(ordination, metadata, where, ax=None)
+    This method creates a 2D beta diversity plot.
+    
+    Parameters
+    ----------
+    ordination : str
+        Path to the artifact file from ordination (e.g. 
+        bray_curtis_pcoa_results.qza).
+    metadata : str
+        Path to the sample-metadata.tsv file.
+    where : str
+        Column name of the sample metadata.
+    ax : matplotlib Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
 ```
