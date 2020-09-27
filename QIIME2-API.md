@@ -44,9 +44,10 @@ rarefied_table = rarefy_result.rarefied_table
 # Compute Distance Matrix <a name="Compute-Distance-Matrix"><a/>
 
 ```
-jaccard_result = diversity_lib.methods.jaccard(rarefied_table)
+distance_matrix_result = diversity_lib.methods.jaccard(rarefied_table)
+# distance_matrix_result = diversity_lib.methods.bray_curtis(rarefied_table)
 t = TemporaryDirectory()
-jaccard_result.distance_matrix.export_data(t.name)
+distance_matrix_result.distance_matrix.export_data(t.name)
 df = pd.read_table(f'{t.name}/distance-matrix.tsv', index_col=0)
 dist = sb.stats.distance.DistanceMatrix(df, ids=df.columns)
 ```
