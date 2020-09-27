@@ -30,8 +30,6 @@ filtered_table = filter_result.filtered_table
 # Rarefy ASV Table <a name="Rarefy-ASV-Table"><a/>
 
 ```
-from qiime2.plugins import feature_table
-
 rarefy_result = feature_table.methods.rarefy(table=unrarefied_table, sampling_depth=100)
 rarefied_table = rarefy_result.rarefied_table
 ```
