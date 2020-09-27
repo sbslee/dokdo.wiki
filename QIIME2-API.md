@@ -4,6 +4,7 @@
 * [Setup](#Setup)
 * [Filter Samples from ASV Table](#Filter-Samples-from-ASV-Table)
 * [Rarefy ASV Table](#Rarefy-ASV-Table)
+* [Compute Distance Matrix](#Compute-Distance-Matrix)
 
 # Introduction <a name="Introduction"></a>
 
@@ -32,4 +33,9 @@ filtered_table = filter_result.filtered_table
 ```
 rarefy_result = feature_table.methods.rarefy(table=unrarefied_table, sampling_depth=100)
 rarefied_table = rarefy_result.rarefied_table
+```
+
+# Compute Distance Matrix <a name="Compute-Distance-Matrix"><a/>
+
+```
 ```
