@@ -66,7 +66,7 @@ qiime feature-classifier classify-sklearn \
 --o-classification taxonomy.qza
 ```
 
-Often times, I end up adding the `--p-n-jobs` parameter because it takes a long time to classify thousands of sequences. I also frequently use the `--p-confidence` parameter to study the identity of "Unassigned" classifications.
+I often add the `--p-n-jobs` parameter because it takes a long time to classify thousands of sequences. I also frequently use the `--p-confidence` parameter to study the identity of "Unassigned" classifications.
 
 
 ```
