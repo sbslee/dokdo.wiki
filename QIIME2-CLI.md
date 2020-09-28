@@ -85,3 +85,29 @@ qiime taxa barplot \
 --m-metadata-file sample-metadata.tsv \
 --o-visualization taxa-bar-plots.qzv
 ```
+
+```
+qiime diversity core-metrics-phylogenetic \
+--i-phylogeny rooted-tree.qza \
+--i-table table.qza \
+--p-sampling-depth 7318 \
+--m-metadata-file sample-metadata-updated.tsv \
+--output-dir core-metrics-results-updated
+```
+
+```
+qiime diversity alpha-group-significance \
+  --i-alpha-diversity core-metrics-results-updated/faith_pd_vector.qza \
+  --m-metadata-file sample-metadata-updated.tsv \
+  --o-visualization core-metrics-results-updated/faith_pd_group-significance.qzv
+
+qiime diversity alpha-group-significance \
+  --i-alpha-diversity core-metrics-results-updated/evenness_vector.qza \
+  --m-metadata-file sample-metadata-updated.tsv \
+  --o-visualization core-metrics-results-updated/evenness_group-significance.qzv
+
+qiime diversity alpha-group-significance \
+  --i-alpha-diversity core-metrics-results-updated/shannon_vector.qza \
+  --m-metadata-file sample-metadata-updated.tsv \
+  --o-visualization core-metrics-results-updated/shannon_group-significance.qzv
+```
