@@ -136,6 +136,11 @@ beta_3d_plot(ordination, metadata, where, ax=None, azim=-60, elev=30)
         Elevation viewing angle.
     elev : int, default: 30
         Azimuthal viewing angle.
+    
+    Example
+    -------
+    api.beta_3d_plot('bray_curtis_pcoa_results.qza', 'sample-metadata.tsv', 
+                     'Site')
 ```
 
 # read_quality_plot <a name="read_quality_plot"></a>
