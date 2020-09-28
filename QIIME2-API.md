@@ -5,6 +5,7 @@
 * [Filter Samples from ASV Table](#Filter-Samples-from-ASV-Table)
 * [Rarefy ASV Table](#Rarefy-ASV-Table)
 * [Compute Distance Matrix](#Compute-Distance-Matrix)
+* [Visualize Ordination](#Visualize-Ordination)
 
 # Introduction <a name="Introduction"></a>
 
@@ -20,7 +21,9 @@ import skbio as sb
 from qiime2 import Metadata
 from qiime2 import Artifact
 from qiime2.plugins import feature_table
+from qiime2.plugins import diversity
 from qiime2.plugins import diversity_lib
+from qiime2.plugins import emperor
 from tempfile import TemporaryDirectory
 ```
 
@@ -50,4 +53,12 @@ t = TemporaryDirectory()
 distance_matrix_result.distance_matrix.export_data(t.name)
 df = pd.read_table(f'{t.name}/distance-matrix.tsv', index_col=0)
 dist = sb.stats.distance.DistanceMatrix(df, ids=df.columns)
+```
+
+# Visualize Ordination <a name="Visualize-Ordination"><a/>
+
+```
+pcoa_result = diversity.methods.pcoa(distance_matrix=distance_matrix_result.distance_matrix)
+emperor_result = emperor.visualizers.plot(pcoa=pcoa_result.pcoa, metadata=metadata)
+emperor_result.visualization
 ```
