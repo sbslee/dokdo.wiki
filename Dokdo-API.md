@@ -9,6 +9,7 @@
 * [beta_3d_plot](#beta_3d_plot)
 * [read_quality_plot](#read_quality_plot)
 * [taxa_abundance_plot](#taxa_abundance_plot)
+* [distance_matrix_plot](#distance_matrix_plot)
 
 # Introduction
 
@@ -182,4 +183,29 @@ taxa_abundance_plot(taxa, level=1, by=[], ax=None)
     -------
     api.taxa_abundance_plot('taxa-bar-plots.qzv', level=3,
                             by=['Site', 'index'])
+```
+
+# distance_matrix_plot <a name="distance_matrix_plot"></a>
+
+```
+distance_matrix_plot(distance_matrix, bins=100, pairs={}, ax=None)
+    This method creates a histogram from a distance matrix.
+    
+    Parameters
+    ----------
+    distance_matrix : str
+         Path to the artifact file from distance matrix computation. For 
+         example, it could be an artifact from the 'qiime diversity-lib 
+         jaccard' command.
+    bins : int, optional
+        Number of bins to be displayed.
+    pairs : dict of str to list of str, optional
+        Dictionary of sample pairs to be shown in red vertical lines. Keys 
+        do not matter, but values have to be a list of two sample IDs.
+    ax : matplotlib Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+    
+    Example
+    -------
+    api.distance_matrix_plot('distance_matrix.qza')
 ```
