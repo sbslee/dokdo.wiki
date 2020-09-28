@@ -49,6 +49,10 @@ rarefied_table = rarefy_result.rarefied_table
 ```
 distance_matrix_result = diversity_lib.methods.jaccard(rarefied_table)
 # distance_matrix_result = diversity_lib.methods.bray_curtis(rarefied_table)
+# distance_matrix_result = diversity_lib.methods.unweighted_unifrac(rarefied_table,
+                                                                    phylogeny=phylogeny)
+# distance_matrix_result = diversity_lib.methods.weighted_unifrac(rarefied_table,
+                                                                  phylogeny=phylogeny)
 t = TemporaryDirectory()
 distance_matrix_result.distance_matrix.export_data(t.name)
 df = pd.read_table(f'{t.name}/distance-matrix.tsv', index_col=0)
