@@ -99,7 +99,7 @@ ancom_volcano_plot(ancom, ax=None)
 # beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata, where, ax=None)
+beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], ax=None)
     This method creates a 2D beta diversity plot.
     
     Parameters
@@ -111,8 +111,17 @@ beta_2d_plot(ordination, metadata, where, ax=None)
         Path to the sample-metadata.tsv file.
     where : str
         Column name of the sample metadata.
+    remove : list of str
+        Values in the column which should not be drawn when matached.
+    small : dict of str
+        Values in the column which should be drawn smaller when matached.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
+    
+    Example
+    -------
+    api.beta_2d_plot('bray_curtis_pcoa_results.qza', 'sample-metadata.tsv', 
+                     'Site')
 ```
 
 # beta_3d_plot <a name="beta_3d_plot"></a>
