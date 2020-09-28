@@ -55,7 +55,7 @@ qiime dada2 denoise-paired \
 
 I perform taxonomy classification with the `qiime feature-classifier classify-sklearn` command (click [here](https://docs.qiime2.org/2020.8/plugins/available/feature-classifier/classify-sklearn/) to see the official docs).
 
-Each classification comes with a confidence value. You can click [here](https://forum.qiime2.org/t/question-about-asvs-that-are-taxonomically-classified-as-unassigned-despite-of-having-a-high-confidence-value-e-g-0-7/16671) to see my extensive discussion with the QIIME2 team about how confidence values are computed. I think the post is worthwhile to read even if you think you understand the concept well because they marked it with the `best-of-the-forum` tag!
+Each classification comes with a confidence value. You can click [here](https://forum.qiime2.org/t/question-about-asvs-that-are-taxonomically-classified-as-unassigned-despite-of-having-a-high-confidence-value-e-g-0-7/16671) to see my extensive discussion with the QIIME2 team about how confidence values are computed. I highly recommend you to read the post since they marked it with the `best-of-the-forum` tag!
 
 Below is the most minimal command one can run.
 
