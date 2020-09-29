@@ -4,7 +4,7 @@
 * [Removal of Adapters and Primers](#Removal-of-Adapters-and-Primers)
 * [Identification of ASVs](#Identification-of-ASVs)
 * [Taxonomy Classification](#Taxonomy-Classification)
-
+* [Alpha Diversity](#Alpha-Diversity)
 
 # Introduction <a name="Introduction"></a>
 
@@ -94,6 +94,8 @@ qiime diversity core-metrics-phylogenetic \
 --m-metadata-file sample-metadata-updated.tsv \
 --output-dir core-metrics-results-updated
 ```
+
+# Alpha Diversity <a name="Alpha-Diversity"></a>
 
 ```
 qiime diversity alpha-group-significance \
