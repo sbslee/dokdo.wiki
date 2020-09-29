@@ -130,7 +130,7 @@ qiime diversity beta-rarefaction \
 --o-visualization beta-rarefaction.qza
 ```
 
-# Difference Abundance <a name="Difference-Abundance"></a>
+# Differential Abundance <a name="Differential-Abundance"></a>
 
 ```
 qiime feature-table filter-samples \
