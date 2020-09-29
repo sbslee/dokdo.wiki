@@ -5,6 +5,7 @@
 * [Identification of ASVs](#Identification-of-ASVs)
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Alpha Diversity](#Alpha-Diversity)
+* [Beta Rarefaction](#Beta-Rarefaction)
 
 # Introduction <a name="Introduction"></a>
 
