@@ -240,12 +240,15 @@ qiime metadata tabulate \
 
 # Phylogenetic Tree <a name="Phylogenetic-Tree"></a>
 
+First, I carry out multiple sequence alignment using Mafft.
+
 ```
-#carry out a multiple seqeunce alignment using Mafft
 qiime alignment mafft \
 --i-sequences rep-seqs.qza \
 --o-alignment aligned-rep-seqs.qza
+```
 
+```
 #mask (or filter) the alignment to remove positions that are highly variable. These positions are generally considered to add noise to a resulting phylogenetic tree.
 qiime alignment mask \
 --i-alignment aligned-rep-seqs.qza \
