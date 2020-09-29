@@ -4,7 +4,6 @@
   * [Read Quality](Read-Quality)
 
 * [Analysis](Analysis)
-  * [Phylogenetic Tree](Phylogenetic-Tree)
   * [Alpha Rarefaction](Alpha-Rarefaction)
   * [Alpha Diversity](Alpha-Diversity)
   * [Beta Diversity](Beta-Diversity)
