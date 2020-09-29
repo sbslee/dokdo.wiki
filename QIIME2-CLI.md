@@ -172,3 +172,19 @@ qiime diversity core-metrics-phylogenetic \
 --m-metadata-file sample-metadata.tsv \
 --output-dir core-metrics-results
 ```
+
+# Merge Multiple Sequencing Runs <a name="Merge-Multiple-Sequencing-Runs"></a>
+
+```
+qiime feature-table merge \
+--i-tables table-1.qza \
+--i-tables table-2.qza \
+--i-tables table-3.qza \
+--o-merged-table table.qza
+
+qiime feature-table merge-seqs \
+--i-data rep-seqs-1.qza \
+--i-data rep-seqs-2.qza \
+--i-data rep-seqs-3.qza \
+--o-merged-data rep-seqs.qza
+```
