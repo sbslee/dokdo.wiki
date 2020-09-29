@@ -12,6 +12,7 @@
 * [Merge Multiple Sequencing Runs](#Merge-Multiple-Sequencing-Runs)
 * [FASTQ to ASV](#FASTQ-to-ASV)
 * [Phylogenetic Tree](#Phylogenetic-Tree)
+* [Filtering Data](#Filtering-Data)
 
 # Introduction <a name="Introduction"></a>
 
@@ -259,4 +260,13 @@ qiime phylogeny fasttree \
 qiime phylogeny midpoint-root \
 --i-tree unrooted-tree.qza \
 --o-rooted-tree rooted-tree.qza
+```
+
+# Filtering Data <a name="Filtering-Data"></a>
+
+```
+qiime feature-table filter-features \
+  --i-table table.qza \
+  --p-min-samples 2 \
+  --o-filtered-table sample-contingency-filtered-table.qza
 ```
