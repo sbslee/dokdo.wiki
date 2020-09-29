@@ -9,6 +9,7 @@
 * [Beta Rarefaction](#Beta-Rarefaction)
 * [Differential Abundance](#Differential-Abundance)
 * [Compute Core Metrics](#Compute-Core-Metrics)
+* [Merge Multiple Sequencing Runs](#Merge-Multiple-Sequencing-Runs)
 
 # Introduction <a name="Introduction"></a>
 
