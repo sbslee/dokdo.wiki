@@ -6,6 +6,8 @@
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Alpha Diversity](#Alpha-Diversity)
 * [Beta Rarefaction](#Beta-Rarefaction)
+* [Differential Abundance](#Differential-Abundance)
+
 
 # Introduction <a name="Introduction"></a>
 
@@ -126,4 +128,24 @@ qiime diversity beta-rarefaction \
 --m-metadata-file sample-metadata-updated.tsv \
 --p-sampling-depth 7318 \
 --o-visualization beta-rarefaction.qza
+```
+
+# Difference Abundance <a name="Difference-Abundance"></a>
+
+```
+qiime feature-table filter-samples \
+--i-table table.qza \
+--m-metadata-file sample-metadata-2.tsv \
+--p-where "[Site] IN ('N', 'T')" \
+--o-filtered-table tissue-table.qza
+
+qiime composition add-pseudocount \
+--i-table tissue-table.qza \
+--o-composition-table comp-tissue-table.qza
+
+qiime composition ancom \
+--i-table comp-tissue-table.qza \
+--m-metadata-file sample-metadata-3.tsv \
+--m-metadata-column SelfCluster \
+--o-visualization ancom-SelfCluster.qzv
 ```
