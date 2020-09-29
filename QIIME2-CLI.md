@@ -99,17 +99,17 @@ qiime diversity core-metrics-phylogenetic \
 
 ```
 qiime diversity alpha-group-significance \
-  --i-alpha-diversity core-metrics-results-updated/faith_pd_vector.qza \
-  --m-metadata-file sample-metadata-updated.tsv \
-  --o-visualization core-metrics-results-updated/faith_pd_group-significance.qzv
+--i-alpha-diversity core-metrics-results-updated/faith_pd_vector.qza \
+--m-metadata-file sample-metadata-updated.tsv \
+--o-visualization core-metrics-results-updated/faith_pd_group-significance.qzv
 
 qiime diversity alpha-group-significance \
-  --i-alpha-diversity core-metrics-results-updated/evenness_vector.qza \
-  --m-metadata-file sample-metadata-updated.tsv \
-  --o-visualization core-metrics-results-updated/evenness_group-significance.qzv
+--i-alpha-diversity core-metrics-results-updated/evenness_vector.qza \
+--m-metadata-file sample-metadata-updated.tsv \
+--o-visualization core-metrics-results-updated/evenness_group-significance.qzv
 
 qiime diversity alpha-group-significance \
-  --i-alpha-diversity core-metrics-results-updated/shannon_vector.qza \
-  --m-metadata-file sample-metadata-updated.tsv \
-  --o-visualization core-metrics-results-updated/shannon_group-significance.qzv
+--i-alpha-diversity core-metrics-results-updated/shannon_vector.qza \
+--m-metadata-file sample-metadata-updated.tsv \
+--o-visualization core-metrics-results-updated/shannon_group-significance.qzv
 ```
