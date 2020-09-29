@@ -113,3 +113,16 @@ qiime diversity alpha-group-significance \
 --m-metadata-file sample-metadata-updated.tsv \
 --o-visualization core-metrics-results-updated/shannon_group-significance.qzv
 ```
+
+# Beta Rarefaction <a name="Beta-Rarefaction"></a>
+
+```
+qiime diversity beta-rarefaction \
+--i-table table.qza \
+--i-phylogeny rooted-tree.qza \
+--p-metric weighted_unifrac \
+--p-clustering-method upgma \
+--m-metadata-file sample-metadata-updated.tsv \
+--p-sampling-depth 7318 \
+--o-visualization beta-rarefaction.qza
+```
