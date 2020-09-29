@@ -240,6 +240,8 @@ qiime metadata tabulate \
 
 # Phylogenetic Tree <a name="Phylogenetic-Tree"></a>
 
+Phylogenetic trees are important for many downstream analyses. We can construct a phylogenetic tree by following the four steps described below.
+
 Step 1: Carry out multiple sequence alignment using the Mafft program.
 
 ```
