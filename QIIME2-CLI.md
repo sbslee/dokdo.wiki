@@ -193,6 +193,12 @@ qiime feature-table merge-seqs \
 
 # FASTQ to ASV <a name="FASTQ-to-ASV"></a>
 
+This step often takes a long time. I highly recommend you to use a computing cluster if you have one. For example, I use the below command to submit my job.
+
+```
+qsub -S /bin/sh -cwd -l h=cm476 -V -pe pePAC 20 dada2-n20.sh
+```
+
 ```
 qiime tools import \
 --type 'SampleData[PairedEndSequencesWithQuality]' \
