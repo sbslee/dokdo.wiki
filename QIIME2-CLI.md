@@ -240,7 +240,7 @@ qiime metadata tabulate \
 
 # Phylogenetic Tree <a name="Phylogenetic-Tree"></a>
 
-First, I carry out multiple sequence alignment using Mafft.
+Step 1: Carry out multiple sequence alignment using the Mafft program.
 
 ```
 qiime alignment mafft \
@@ -248,18 +248,25 @@ qiime alignment mafft \
 --o-alignment aligned-rep-seqs.qza
 ```
 
+Step 2: Mask unconserved and highly gapped positions from an alignment. These positions are generally considered to add noise to a resulting phylogenetic tree.
+
 ```
-#mask (or filter) the alignment to remove positions that are highly variable. These positions are generally considered to add noise to a resulting phylogenetic tree.
 qiime alignment mask \
 --i-alignment aligned-rep-seqs.qza \
 --o-masked-alignment masked-aligned-rep-seqs.qza
+```
 
-#create the tree using the Fasttree program
+Step 3: Create the tree using the Fasttree program
+
+```
 qiime phylogeny fasttree \
 --i-alignment masked-aligned-rep-seqs.qza \
 --o-tree unrooted-tree.qza
+```
 
-#root the tree using the longest root
+Step 4: Root the tree using the longest root
+
+```
 qiime phylogeny midpoint-root \
 --i-tree unrooted-tree.qza \
 --o-rooted-tree rooted-tree.qza
