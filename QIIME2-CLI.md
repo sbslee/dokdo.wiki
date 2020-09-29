@@ -263,7 +263,7 @@ qiime phylogeny midpoint-root \
 ```
 
 # Filtering Data <a name="Filtering-Data"></a>
-Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see the official docs related to filtering data.
+Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a QIIME2 tutorial related to filtering data.
 
 ```
 qiime feature-table filter-features \
