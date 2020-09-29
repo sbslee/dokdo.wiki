@@ -8,7 +8,7 @@
 * [Alpha Rarefaction](#Alpha-Rarefaction)
 * [Beta Rarefaction](#Beta-Rarefaction)
 * [Differential Abundance](#Differential-Abundance)
-
+* [Compute Core Metrics](#Compute-Core-Metrics)
 
 # Introduction <a name="Introduction"></a>
 
@@ -160,4 +160,15 @@ qiime composition ancom \
 --m-metadata-file sample-metadata-3.tsv \
 --m-metadata-column SelfCluster \
 --o-visualization ancom-SelfCluster.qzv
+```
+
+# Compute Core Metrics <a name="Compute-Core-Metrics"></a>
+
+```
+qiime diversity core-metrics-phylogenetic \
+--i-phylogeny rooted-tree.qza \
+--i-table table.qza \
+--p-sampling-depth 7318 \
+--m-metadata-file sample-metadata.tsv \
+--output-dir core-metrics-results
 ```
