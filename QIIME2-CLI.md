@@ -263,10 +263,11 @@ qiime phylogeny midpoint-root \
 ```
 
 # Filtering Data <a name="Filtering-Data"></a>
+Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see the official docs related to filtering data.
 
 ```
 qiime feature-table filter-features \
-  --i-table table.qza \
-  --p-min-samples 2 \
-  --o-filtered-table sample-contingency-filtered-table.qza
+--i-table table.qza \
+--p-min-samples 2 \
+--o-filtered-table filtered-table.qza
 ```
