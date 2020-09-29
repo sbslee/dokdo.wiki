@@ -5,6 +5,7 @@
 * [Identification of ASVs](#Identification-of-ASVs)
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Alpha Diversity](#Alpha-Diversity)
+* [Alpha Rarefaction](#Alpha-Rarefaction)
 * [Beta Rarefaction](#Beta-Rarefaction)
 * [Differential Abundance](#Differential-Abundance)
 
@@ -115,6 +116,17 @@ qiime diversity alpha-group-significance \
 --i-alpha-diversity core-metrics-results-updated/shannon_vector.qza \
 --m-metadata-file sample-metadata-updated.tsv \
 --o-visualization core-metrics-results-updated/shannon_group-significance.qzv
+```
+
+# Alpha Rarefaction <a name="Alpha-Rarefaction"></a>
+
+```
+qiime diversity alpha-rarefaction \
+--i-table table.qza \
+--i-phylogeny rooted-tree.qza \
+--p-max-depth 57349 \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization alpha-rarefaction.qzv
 ```
 
 # Beta Rarefaction <a name="Beta-Rarefaction"></a>
