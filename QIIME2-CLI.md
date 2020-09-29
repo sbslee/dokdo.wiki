@@ -224,8 +224,8 @@ qiime dada2 denoise-paired \
 
 qiime feature-table summarize \
 --i-table table.qza \
---o-visualization table.qzv \
---m-sample-metadata-file sample-metadata.tsv
+--m-sample-metadata-file sample-metadata.tsv \
+--o-visualization table.qzv
 
 qiime feature-table tabulate-seqs \
 --i-data rep-seqs.qza \
