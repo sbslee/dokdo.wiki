@@ -225,6 +225,8 @@ distance_matrix_plot(distance_matrix, bins=100, pairs={}, ax=None)
     api.distance_matrix_plot('distance_matrix.qza')
 ```
 
+[[images/jaccard_distance.png]]
+
 # denoising_stats_plot <a name="denoising_stats_plot"></a>
 
 ```
