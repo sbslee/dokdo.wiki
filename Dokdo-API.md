@@ -174,6 +174,8 @@ read_quality_plot(demux, strand='forward', ax=None)
     api.read_quality_plot('demux.qzv', 'reverse')
 ```
 
+[[images/read_quality.png]]
+
 # taxa_abundance_plot <a name="taxa_abundance_plot"></a>
 
 ```
