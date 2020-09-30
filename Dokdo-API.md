@@ -10,6 +10,7 @@
 * [read_quality_plot](#read_quality_plot)
 * [taxa_abundance_plot](#taxa_abundance_plot)
 * [distance_matrix_plot](#distance_matrix_plot)
+* [denoising_stats_plot](#denoising_stats_plot)
 
 # Introduction
 
@@ -222,4 +223,30 @@ distance_matrix_plot(distance_matrix, bins=100, pairs={}, ax=None)
     Example
     -------
     api.distance_matrix_plot('distance_matrix.qza')
+```
+
+# denoising_stats_plot <a name="denoising_stats_plot"></a>
+
+```
+denoising_stats_plot(stats, metadata, where, figsize=None, ax=None)
+    This method creates a grouped box plot using denoising statistics from 
+    DADA2.
+    
+    Parameters
+    ----------
+    stats : str
+        Path to the denoising-stats.qza file.
+    metadata : str
+        Path to the sample-metadata.tsv file.
+    where : str
+        Column name of the sample metadata.
+    figsize : tuple of float, optional
+        Width, height in inches.
+    ax : matplotlib Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+    
+    Example
+    -------
+    api.denoising_stats_plot("denoising-stats.qza", "sample-metadata.tsv",
+                             "Site")
 ```
