@@ -250,3 +250,6 @@ denoising_stats_plot(stats, metadata, where, figsize=None, ax=None)
     api.denoising_stats_plot("denoising-stats.qza", "sample-metadata.tsv",
                              "Site")
 ```
+
+[[images/denoising-stats.png]]
+
