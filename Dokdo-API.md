@@ -53,6 +53,8 @@ alpha_diversity_plot(significance, where, ax=None)
     api.alpha_diversity_plot('shannon_group-significance.qzv', 'Site')
 ```
 
+[[images/alpha-diversity.png]]
+
 # alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
