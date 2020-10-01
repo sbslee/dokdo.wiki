@@ -131,6 +131,8 @@ beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], ax=None)
                      'Site')
 ```
 
+[[images/beta-diversity-2d.png]]
+
 # beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
@@ -158,6 +160,8 @@ beta_3d_plot(ordination, metadata, where, ax=None, azim=-60, elev=30)
     api.beta_3d_plot('bray_curtis_pcoa_results.qza', 'sample-metadata.tsv', 
                      'Site')
 ```
+
+[[images/beta-diversity-3d.png]]
 
 # read_quality_plot <a name="read_quality_plot"></a>
 
