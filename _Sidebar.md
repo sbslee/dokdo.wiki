@@ -6,7 +6,6 @@
   * [Alpha Rarefaction](Alpha-Rarefaction)
   * [Alpha Diversity](Alpha-Diversity)
   * [Beta Diversity](Beta-Diversity)
-  * [Differential Abundance](Differential-Abundance)
 
 * [Information](Information)
 
