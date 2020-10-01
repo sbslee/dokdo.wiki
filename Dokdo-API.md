@@ -78,6 +78,8 @@ alpha_rarefaction_plot(rarefaction, where, metric='shannon', ax=None)
                                 metric='observed_features')
 ```
 
+[[images/alpha-rarefaction.png]]
+
 # ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
