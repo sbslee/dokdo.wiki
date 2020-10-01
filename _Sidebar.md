@@ -3,7 +3,6 @@
 * [Pipeline](Pipeline)
 
 * [Analysis](Analysis)
-  * [Alpha Diversity](Alpha-Diversity)
   * [Beta Diversity](Beta-Diversity)
 
 * [Information](Information)
