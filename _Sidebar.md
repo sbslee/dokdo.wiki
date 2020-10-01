@@ -1,7 +1,6 @@
 * [Home](Home)
 
 * [Pipeline](Pipeline)
-  * [Read Quality](Read-Quality)
 
 * [Analysis](Analysis)
   * [Alpha Rarefaction](Alpha-Rarefaction)
