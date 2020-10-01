@@ -202,6 +202,8 @@ taxa_abundance_plot(taxa, level=1, by=[], ax=None)
                             by=['Site', 'index'])
 ```
 
+[[images/taxa-bar-plots.png]]
+
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
