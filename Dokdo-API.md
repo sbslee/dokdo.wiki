@@ -97,6 +97,8 @@ ancom_volcano_plot(ancom, ax=None)
     api.ancom_volcano_plot('ancom-Site.qzv')
 ```
 
+[[images/ancom.png]]
+
 # beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
