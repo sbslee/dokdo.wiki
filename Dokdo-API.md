@@ -1,7 +1,6 @@
 # Table of Contents
 
 * [Introduction](#Introduction)
-* [Setup](#Setup)
 * [alpha_diversity_plot](#alpha_diversity_plot)
 * [alpha_rarefaction_plot](#alpha_rarefaction_plot)
 * [ancom_volcano_plot](#ancom_volcano_plot)
@@ -14,10 +13,11 @@
 
 # Introduction
 
-This section describes Dokdo API, which is designed to be used with Jupyter Notebook.
+This section describes Dokdo API, which is designed to be used within Jupyter Notebook.
 
-# Setup <a name="Setup"></a>
-At the beginning of your Jupyter Notebook, enter the following:
+Make sure your notebook is open within a conda environment with QIIME2.
+
+Then, at the beginning of your Jupyter Notebook, enter the following:
 
 ```
 import sys
