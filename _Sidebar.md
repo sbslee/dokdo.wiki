@@ -13,3 +13,5 @@
 [QIIME CLI](QIIME-CLI)
 
 [QIIME API](QIIME-API)
+
+[Common Issues](Common-Issues)
