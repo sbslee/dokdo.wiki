@@ -58,9 +58,9 @@ alpha_diversity_plot(significance, where, ax=None)
 # alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
-alpha_rarefaction_plot(rarefaction, where, metric='shannon', ax=None)
+alpha_rarefaction_plot(rarefaction, where, metric='shannon', figsize=None, ax=None)
     This method creates an alpha rarefaction plot.
-        
+    
     Parameters
     ----------
     rarefaction : str
@@ -71,16 +71,18 @@ alpha_rarefaction_plot(rarefaction, where, metric='shannon', ax=None)
     metric : str, default: 'shannon'
         Desired diversity metric to be displayed (either 'observed_features', 
         'faith_pd' or 'shannon').
+    figsize : tuple of float, optional
+        Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-        
+    
     Example
     -------
     api.alpha_rarefaction_plot('alpha-rarefaction.qzv', 'Site', 
-                                metric='observed_features')
+                               metric='observed_features')
 ```
 
-[[images/alpha-rarefaction.png]]
+[[images/alpha-rarefaction-2.png]]
 
 # ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
