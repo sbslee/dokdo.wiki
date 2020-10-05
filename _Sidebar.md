@@ -1,7 +1,5 @@
 [Home](Home)
 
-[Pipeline](Pipeline)
-
 [Analysis](Analysis)
 
 [Information](Information)

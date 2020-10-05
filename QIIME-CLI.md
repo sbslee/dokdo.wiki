@@ -46,12 +46,6 @@ https://teichlab.github.io/scg_lib_structs/methods_html/SMART-seq_family.html
 
 # Identification of ASVs <a name="Identification-of-ASVs"></a>
 
-This step often takes a long time. I highly recommend you to use a computing cluster if you have one. For example, I use the below command to submit my job.
-
-```
-qsub -S /bin/sh -cwd -l h=cm476 -V -pe pePAC 20 dada2-n20.sh
-```
-
 ```
 qiime tools import \
 --type 'SampleData[PairedEndSequencesWithQuality]' \
@@ -59,6 +53,18 @@ qiime tools import \
 --input-format PairedEndFastqManifestPhred33V2 \
 --output-path paired-end-demux.qza
 
+qiime demux summarize \
+--i-data paired-end-demux.qza \
+--o-visualization demux.qzv
+```
+
+This step often takes a long time. I highly recommend you to use a computing cluster if you have one. For example, I use the below command to submit my job.
+
+```
+qsub -S /bin/sh -cwd -l h=cm476 -V -pe pePAC 20 dada2-n20.sh
+```
+
+```
 qiime dada2 denoise-paired \
 --i-demultiplexed-seqs paired-end-demux.qza \
 --p-trunc-len-f 245 \
