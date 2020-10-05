@@ -35,7 +35,7 @@ import matplotlib.pyplot as plt
 # alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
-alpha_diversity_plot(significance, where, ax=None)
+alpha_diversity_plot(significance, where, figsize=None, ax=None)
     This method creates an alpha diversity plot.
         
     Parameters
@@ -45,6 +45,8 @@ alpha_diversity_plot(significance, where, ax=None)
         alpha-group-significance' command.
     where : str
         Column name to be used for the x-axis.
+    figsize : tuple of float, optional
+        Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
         
@@ -87,7 +89,7 @@ alpha_rarefaction_plot(rarefaction, where, metric='shannon', figsize=None, ax=No
 # ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
-ancom_volcano_plot(ancom, ax=None)
+ancom_volcano_plot(ancom, figsize=None, ax=None)
     This method creates an ANCOM volcano plot.
         
     Parameters
@@ -95,6 +97,8 @@ ancom_volcano_plot(ancom, ax=None)
     ancom : str
         Path to the visualization file from the 'qiime composition ancom' 
         command.
+    figsize : tuple of float, optional
+        Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
         
@@ -108,7 +112,7 @@ ancom_volcano_plot(ancom, ax=None)
 # beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], ax=None)
+beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], figsize=None, ax=None)
     This method creates a 2D beta diversity plot.
     
     Parameters
@@ -120,10 +124,14 @@ beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], ax=None)
         Path to the sample-metadata.tsv file.
     where : str
         Column name of the sample metadata.
+    s : int, default: 80
+        Marker size.
     remove : list of str
         Values in the column which should not be drawn when matached.
     small : dict of str
         Values in the column which should be drawn smaller when matached.
+    figsize : tuple of float, optional
+        Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     
@@ -138,7 +146,7 @@ beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], ax=None)
 # beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
-beta_3d_plot(ordination, metadata, where, ax=None, azim=-60, elev=30)
+beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, figsize=None, ax=None)
     This method creates a 3D beta diversity plot.
     
     Parameters
@@ -150,12 +158,16 @@ beta_3d_plot(ordination, metadata, where, ax=None, azim=-60, elev=30)
         Path to the sample-metadata.tsv file.
     where : str
         Column name of the sample metadata.
-    ax : matplotlib Axes, optional
-        Axes object to draw the plot onto, otherwise uses the current Axes.
     azim : int, default: -60
         Elevation viewing angle.
     elev : int, default: 30
         Azimuthal viewing angle.
+    s : int, default: 80
+        Marker size.
+    figsize : tuple of float, optional
+        Width, height in inches.
+    ax : matplotlib Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
     
     Example
     -------
@@ -168,7 +180,7 @@ beta_3d_plot(ordination, metadata, where, ax=None, azim=-60, elev=30)
 # read_quality_plot <a name="read_quality_plot"></a>
 
 ```
-read_quality_plot(demux, strand='forward', ax=None)
+read_quality_plot(demux, strand='forward', figsize=None, ax=None)
     This method creates a read quality plot.
     
     Parameters
@@ -178,6 +190,8 @@ read_quality_plot(demux, strand='forward', ax=None)
         command.
     strand : str, default: 'forward'
         Read strand to be displayed (either 'forward' or 'reverse').
+    figsize : tuple of float, optional
+        Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     
@@ -191,7 +205,7 @@ read_quality_plot(demux, strand='forward', ax=None)
 # taxa_abundance_plot <a name="taxa_abundance_plot"></a>
 
 ```
-taxa_abundance_plot(taxa, level=1, by=[], ax=None)
+taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None)
     This method creates a taxa abundance plot.
     
     Parameters
@@ -205,6 +219,8 @@ taxa_abundance_plot(taxa, level=1, by=[], ax=None)
         sort the samples by their name, in addition to other column name(s) 
         that may have been provided. If multiple items are provided, sorting 
         will occur by the order of the items.
+    figsize : tuple of float, optional
+        Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     
@@ -219,7 +235,7 @@ taxa_abundance_plot(taxa, level=1, by=[], ax=None)
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
-distance_matrix_plot(distance_matrix, bins=100, pairs={}, ax=None)
+distance_matrix_plot(distance_matrix, bins=100, pairs={}, figsize=None, ax=None)
     This method creates a histogram from a distance matrix.
     
     Parameters
@@ -233,6 +249,8 @@ distance_matrix_plot(distance_matrix, bins=100, pairs={}, ax=None)
     pairs : dict of str to list of str, optional
         Dictionary of sample pairs to be shown in red vertical lines. Keys 
         do not matter, but values have to be a list of two sample IDs.
+    figsize : tuple of float, optional
+        Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     
