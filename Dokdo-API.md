@@ -205,7 +205,7 @@ read_quality_plot(demux, strand='forward', figsize=None, ax=None)
 # taxa_abundance_plot <a name="taxa_abundance_plot"></a>
 
 ```
-taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None)
+taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, exclude={}, width=0.8)
     This method creates a taxa abundance plot.
     
     Parameters
@@ -223,11 +223,21 @@ taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None)
         Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
+    exclude : dict of str to list of str
+        Dictionary of column name(s) to list(s) of column value(s) to use to 
+        exclude samples.
+    width : float
+        The width of the bars.
     
     Example
     -------
+    # Typical cases
     api.taxa_abundance_plot('taxa-bar-plots.qzv', level=3,
                             by=['Site', 'index'])
+    
+    # Exclude samples
+    api.taxa_abundance_plot('taxa-bar-plots.qzv', level=3,
+                            by=['Site'], exclude={'Site': ['G', 'S']})
 ```
 
 [[images/taxa-bar-plots.png]]
