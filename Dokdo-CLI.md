@@ -1,7 +1,6 @@
 # Table of Contents
 
 * [Introduction](#intro)
-* [Command List](#Command-List)
 * [collapse](#collapse)
 * [tax2seq](#tax2seq)
 * [make_manifest](#make_manifest)
@@ -16,7 +15,7 @@ Before using the Dokdo command line interface (CLI), you need to activate the co
 conda activate qiime2-2020.8
 ```
 
-# Command List <a name="Command-List"></a>
+For getting help:
 
 ```
 $ python3 /path/to/dokdo/cli.py -h
@@ -37,6 +36,24 @@ positional arguments:
 
 optional arguments:
   -h, --help     show this help message and exit
+```
+
+For getting command-specific help:
+
+```
+$ python3 cli.py collapse -h
+usage: cli.py collapse [-h] table taxonomy
+
+This command creates seven collapsed ASV tables, one for each taxonomic level.
+The ouput files (level-1.csv through level-7.csv) will be created in the
+current directory.
+
+positional arguments:
+  table       Path to the input table.qza file.
+  taxonomy    Path to the input taxonomy.qza file.
+
+optional arguments:
+  -h, --help  show this help message and exit
 ```
 
 # collapse <a name="collapse"></a>
