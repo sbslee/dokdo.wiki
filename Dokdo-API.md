@@ -267,5 +267,5 @@ denoising_stats_plot(stats, metadata, where, figsize=None, ax=None)
                              "Site")
 ```
 
-[[images/denoising-stats.png]]
+[[images/denoising-stats-2.png]]
 
