@@ -295,7 +295,7 @@ qiime feature-table filter-features \
 --p-min-samples 2 \
 --o-filtered-table filtered-table.qza
 
-# Filter sequences based on a filtered ASV table.
+# Filter sequences based on an already filtered ASV table.
 
 qiime feature-table filter-seqs \
 --i-data rep-seqs.qza \
