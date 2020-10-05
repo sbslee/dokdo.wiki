@@ -284,11 +284,23 @@ qiime phylogeny midpoint-root \
 ```
 
 # Filtering Data <a name="Filtering-Data"></a>
-Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a QIIME2 tutorial related to filtering data.
+
+In QIIME 2, we can perform filtering on ASV tables, sequences, and even distance matrices.
 
 ```
+# Filter a ASV table
+
 qiime feature-table filter-features \
 --i-table table.qza \
 --p-min-samples 2 \
 --o-filtered-table filtered-table.qza
+
+# Filter sequences based on a filtered ASV table.
+
+qiime feature-table filter-seqs \
+--i-data rep-seqs.qza \
+--i-table filtered-table.qza \
+--o-filtered-data filtered-rep-seqs.qza
 ```
+
+Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a comprehensive QIIME2 tutorial related to filtering data.
