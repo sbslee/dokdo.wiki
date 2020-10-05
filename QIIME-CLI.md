@@ -124,15 +124,6 @@ qiime taxa barplot \
 --o-visualization taxa-bar-plots.qzv
 ```
 
-```
-qiime diversity core-metrics-phylogenetic \
---i-phylogeny rooted-tree.qza \
---i-table table.qza \
---p-sampling-depth 7318 \
---m-metadata-file sample-metadata-updated.tsv \
---output-dir core-metrics-results-updated
-```
-
 # Alpha Diversity <a name="Alpha-Diversity"></a>
 
 ```
