@@ -3,7 +3,7 @@
 
 # RuntimeError by Click Only in SGE <a name="RuntimeError-by-Click-Only-in-SGE"></a>
 
-If you run QIIME 2 in a non-USA server -- like I do in South Korea -- there is a high chance you will encounter `RuntimeError` by the [Click](https://click.palletsprojects.com/en/7.x/) package when you try to submit a job to the SGE with `qsub`. This can be overcome by adding `export LC_ALL=en_US.utf-8` and `export LANG=en_US.utf-8` in your script.
+If you run QIIME 2 in a non-USA server -- like I do in South Korea -- there is a high chance you will encounter `RuntimeError` by the [Click](https://click.palletsprojects.com/en/7.x/) package when you try to submit a job to the SGE with `qsub`. Note that the issue only appears if you are running QIIME 2 commands in SGE instead of the interactive shell. The issue can be overcome by adding `export LC_ALL=en_US.utf-8` and `export LANG=en_US.utf-8` in your script.
 
 ```
 $ cat classify.sh
