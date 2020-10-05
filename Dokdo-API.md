@@ -246,7 +246,7 @@ distance_matrix_plot(distance_matrix, bins=100, pairs={}, ax=None)
 ```
 denoising_stats_plot(stats, metadata, where, figsize=None, ax=None)
     This method creates a grouped box plot using denoising statistics from 
-    DADA2.
+    DADA2 (i.e. the 'qiime dada2 denoise-paired' command).
     
     Parameters
     ----------
