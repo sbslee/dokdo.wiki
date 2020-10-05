@@ -10,7 +10,6 @@
 * [Differential Abundance](#Differential-Abundance)
 * [Compute Core Metrics](#Compute-Core-Metrics)
 * [Merge Multiple Sequencing Runs](#Merge-Multiple-Sequencing-Runs)
-* [FASTQ to ASV](#FASTQ-to-ASV)
 * [Phylogenetic Tree](#Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
 
@@ -47,7 +46,19 @@ https://teichlab.github.io/scg_lib_structs/methods_html/SMART-seq_family.html
 
 # Identification of ASVs <a name="Identification-of-ASVs"></a>
 
+This step often takes a long time. I highly recommend you to use a computing cluster if you have one. For example, I use the below command to submit my job.
+
 ```
+qsub -S /bin/sh -cwd -l h=cm476 -V -pe pePAC 20 dada2-n20.sh
+```
+
+```
+qiime tools import \
+--type 'SampleData[PairedEndSequencesWithQuality]' \
+--input-path manifest_file.tsv \
+--input-format PairedEndFastqManifestPhred33V2 \
+--output-path paired-end-demux.qza
+
 qiime dada2 denoise-paired \
 --i-demultiplexed-seqs paired-end-demux.qza \
 --p-trunc-len-f 245 \
@@ -57,6 +68,19 @@ qiime dada2 denoise-paired \
 --o-table table.qza \
 --o-representative-sequences rep-seqs.qza \
 --o-denoising-stats denoising-stats.qza
+
+qiime feature-table summarize \
+--i-table table.qza \
+--m-sample-metadata-file sample-metadata.tsv \
+--o-visualization table.qzv
+
+qiime feature-table tabulate-seqs \
+--i-data rep-seqs.qza \
+--o-visualization rep-seqs.qzv
+
+qiime metadata tabulate \
+--m-input-file denoising-stats.qza \
+--o-visualization denoising-stats.qzv
 ```
 
 # Taxonomy Classification <a name="Taxonomy-Classification"></a>
@@ -197,45 +221,6 @@ qiime feature-table merge-seqs \
 --i-data rep-seqs-2.qza \
 --i-data rep-seqs-3.qza \
 --o-merged-data rep-seqs.qza
-```
-
-# FASTQ to ASV <a name="FASTQ-to-ASV"></a>
-
-This step often takes a long time. I highly recommend you to use a computing cluster if you have one. For example, I use the below command to submit my job.
-
-```
-qsub -S /bin/sh -cwd -l h=cm476 -V -pe pePAC 20 dada2-n20.sh
-```
-
-```
-qiime tools import \
---type 'SampleData[PairedEndSequencesWithQuality]' \
---input-path manifest_file.tsv \
---input-format PairedEndFastqManifestPhred33V2 \
---output-path paired-end-demux.qza
-
-qiime dada2 denoise-paired \
---i-demultiplexed-seqs paired-end-demux.qza \
---p-trunc-len-f 245 \
---p-trunc-len-r 240 \
---p-trim-left-f 17 \
---p-trim-left-r 21 \
---o-table table.qza \
---o-representative-sequences rep-seqs.qza \
---o-denoising-stats denoising-stats.qza
-
-qiime feature-table summarize \
---i-table table.qza \
---m-sample-metadata-file sample-metadata.tsv \
---o-visualization table.qzv
-
-qiime feature-table tabulate-seqs \
---i-data rep-seqs.qza \
---o-visualization rep-seqs.qzv
-
-qiime metadata tabulate \
---m-input-file denoising-stats.qza \
---o-visualization denoising-stats.qzv
 ```
 
 # Phylogenetic Tree <a name="Phylogenetic-Tree"></a>
