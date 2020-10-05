@@ -205,7 +205,7 @@ read_quality_plot(demux, strand='forward', figsize=None, ax=None)
 # taxa_abundance_plot <a name="taxa_abundance_plot"></a>
 
 ```
-taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, exclude={}, width=0.8)
+taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, exclude={}, width=0.8, count=0)
     This method creates a taxa abundance plot.
     
     Parameters
@@ -228,15 +228,21 @@ taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, exclude={}, wid
         exclude samples.
     width : float
         The width of the bars.
+    count : int
+        Number of taxa to display. When 0, display all.
     
     Example
     -------
-    # Typical cases
+    # Typical cases.
     api.taxa_abundance_plot('taxa-bar-plots.qzv', level=3,
                             by=['Site', 'index'])
     
-    # Exclude samples
+    # Exclude samples.
     api.taxa_abundance_plot('taxa-bar-plots.qzv', level=3,
+                            by=['Site'], exclude={'Site': ['G', 'S']})
+    
+    # Display the top five taxa only.
+    api.taxa_abundance_plot('taxa-bar-plots.qzv', level=3, count=5,
                             by=['Site'], exclude={'Site': ['G', 'S']})
 ```
 
