@@ -285,11 +285,18 @@ qiime phylogeny midpoint-root \
 In QIIME 2, we can perform filtering on ASV tables, sequences, and even distance matrices.
 
 ```
-# Filter a ASV table
+# Filter out the ASVs that show up in only one sample.
 
 qiime feature-table filter-features \
 --i-table table.qza \
 --p-min-samples 2 \
+--o-filtered-table filtered-table.qza
+
+# Filter out the ASVs with a total abundance of less than 10.
+
+qiime feature-table filter-features \
+--i-table table.qza \
+--p-min-frequency 10 \
 --o-filtered-table filtered-table.qza
 
 # Filter sequences based on an already filtered ASV table.
