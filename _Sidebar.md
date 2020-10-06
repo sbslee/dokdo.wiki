@@ -1,7 +1,5 @@
 [Home](Home)
 
-[Analysis](Analysis)
-
 [Information](Information)
 
 [Dokdo CLI](Dokdo-CLI)
