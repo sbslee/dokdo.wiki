@@ -205,7 +205,7 @@ read_quality_plot(demux, strand='forward', figsize=None, ax=None)
 # taxa_abundance_plot <a name="taxa_abundance_plot"></a>
 
 ```
-taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], legend_show=False, legend_short=False)
+taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], legend_show=False, legend_short=False, legend_loc='best', csv_file=None)
     This method creates a taxa abundance plot.
     
     Parameters
@@ -236,6 +236,12 @@ taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, coun
         If true, display the legend.
     legend_short : bool
         If true, only display the smallest taxa rank in the legend.
+    legend_loc : str
+        The location of the legend. Valid options include 'upper right', 
+        'upper left', etc. See the 'matplotlib.pyplot.legend' method for 
+        the complete list of options.
+    csv_file : str, optional
+        The path to the csv file.
     
     Example
     -------
