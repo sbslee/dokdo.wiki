@@ -10,6 +10,7 @@
 * [taxa_abundance_plot](#taxa_abundance_plot)
 * [distance_matrix_plot](#distance_matrix_plot)
 * [denoising_stats_plot](#denoising_stats_plot)
+* [taxa_abundance_plot](#taxa_abundance_plot)
 
 # Introduction
 
@@ -317,3 +318,38 @@ denoising_stats_plot(stats, metadata, where, figsize=None, ax=None)
 
 [[images/denoising-stats-2.png]]
 
+# taxa_abundance_plot <a name="taxa_abundance_plot"></a>
+
+```
+paired_abundance_plot(taxa, x, y, hue, level=1, by=[], exclude_samples={}, ax=None, figsize=None)
+    This method creates a line plot showing relative frequency of a specific 
+    taxon for paired samples.
+    
+    Parameters
+    ----------
+    taxa : str
+        Path to the visualization file from the 'qiime taxa barplot'.
+    x : str
+        The column to be used for the x-axis.
+    y : str
+        The column to be used for the y-axis (i.e. the taxon name).
+    hue : str
+        The column to be used for distinguishing the individual samples
+    level : int
+        Taxonomic level at which the features should be collapsed.
+        within a pair.
+    by : list of str
+        Column name(s) to be used for sorting the samples. Using 'index' will 
+        sort the samples by their name, in addition to other column name(s) 
+        that may have been provided. If multiple items are provided, sorting 
+        will occur by the order of the items.
+    exclude_samples : dict of str to list of str
+        Dictionary of column name(s) to list(s) of column value(s) to use to 
+        exclude samples.
+    ax : matplotlib Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple of float, optional
+        Width, height in inches.
+```
+
+[[images/paired_abundance_plot.png]]
