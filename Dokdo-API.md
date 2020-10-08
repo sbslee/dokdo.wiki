@@ -10,7 +10,7 @@
 * [taxa_abundance_plot](#taxa_abundance_plot)
 * [distance_matrix_plot](#distance_matrix_plot)
 * [denoising_stats_plot](#denoising_stats_plot)
-* [taxa_abundance_plot](#taxa_abundance_plot)
+* [paired_abundance_plot](#paired_abundance_plot)
 
 # Introduction
 
@@ -318,7 +318,7 @@ denoising_stats_plot(stats, metadata, where, figsize=None, ax=None)
 
 [[images/denoising-stats-2.png]]
 
-# taxa_abundance_plot <a name="taxa_abundance_plot"></a>
+# paired_abundance_plot <a name="paired_abundance_plot"></a>
 
 ```
 paired_abundance_plot(taxa, x, y, hue, level=1, by=[], exclude_samples={}, ax=None, figsize=None)
