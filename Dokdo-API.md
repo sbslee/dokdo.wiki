@@ -280,6 +280,16 @@ plt.savefig('taxa-bar-plots-level7.png')
 
 [[images/taxa-bar-plots-level7.png]]
 
+We can only display the top eight most abundant species with `count=8`.
+
+```
+api.taxa_abundance_plot('taxa-bar-plots.qzv', figsize=(14, 7), level=7, count=8, show_legend=True, legend_loc='upper right', legend_short=True)
+plt.tight_layout()
+plt.savefig('taxa-bar-plots-level7-count8.png')
+```
+
+[[images/taxa-bar-plots-level7-count8.png]]
+
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
