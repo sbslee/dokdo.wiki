@@ -270,6 +270,16 @@ plt.savefig('taxa-bar-plots-simplest.png')
 
 [[images/taxa-bar-plots-simplest.png]]
 
+We can increase the taxonomic rank to species by setting `level=7`.
+
+```
+api.taxa_abundance_plot('taxa-bar-plots.qzv', figsize=(14, 7), level=7)
+plt.tight_layout()
+plt.savefig('taxa-bar-plots-level7.png')
+```
+
+[[images/taxa-bar-plots-level7.png]]
+
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
