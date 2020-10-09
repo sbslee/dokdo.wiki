@@ -290,7 +290,13 @@ plt.savefig('taxa-bar-plots-level7-count8.png')
 
 [[images/taxa-bar-plots-level7-count8.png]]
 
-To sort the samples by body-site, use `by=['Sort']`.
+To sort the samples by body-site, use `by=['Site']`.
+
+```
+api.taxa_abundance_plot('taxa-bar-plots.qzv', by=['Site'], figsize=(14, 7), level=7, count=8, show_legend=True, legend_loc='upper right', legend_short=True)
+plt.tight_layout()
+plt.savefig('taxa-bar-plots-level7-count8-sortbySite.png')
+```
 
 [[images/taxa-bar-plots-level7-count8-sortbySite.png]]
 
