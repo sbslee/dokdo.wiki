@@ -300,6 +300,16 @@ plt.savefig('taxa-bar-plots-level7-count8-sortbySite.png')
 
 [[images/taxa-bar-plots-level7-count8-sortbySite.png]]
 
+We can only display the N and T samples with `exclude_samples={'Site': ['G', 'S']}`.
+
+```
+api.taxa_abundance_plot('taxa-bar-plots.qzv', by=['Subject', 'Site'], exclude_samples={'Site': ['G', 'S']}, width=0.9, figsize=(14, 7), level=7, count=8, show_legend=True, legend_loc='upper right', legend_short=True)
+plt.tight_layout()
+plt.savefig('taxa-bar-plots-level7-count8-excludeGandS.png')
+```
+
+[[images/taxa-bar-plots-level7-count8-excludeGandS.png]]
+
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
