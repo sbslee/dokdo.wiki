@@ -320,6 +320,16 @@ plt.savefig('taxa-bar-plots-level7-count8-excludeGandS-relabel.png')
 
 [[images/taxa-bar-plots-level7-count8-excludeGandS-relabel.png]]
 
+We can also control the bar colors with the `colors` option.
+
+```
+api.taxa_abundance_plot('taxa-bar-plots.qzv', colors=['tab:blue', 'tab:orange', 'tab:gray'], exclude_samples={'Site': ['G', 'S']}, width=0.9, figsize=(14, 7), level=7, count=3, show_legend=True, legend_loc='upper right', legend_short=True)
+plt.tight_layout()
+plt.savefig('taxa-bar-plots-colors.png')
+```
+
+[[images/taxa-bar-plots-colors.png]]
+
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
