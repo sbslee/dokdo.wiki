@@ -6,8 +6,8 @@
 
 [Dokdo API](Dokdo-API)
 
-[QIIME CLI](QIIME-CLI)
+[QIIME 2 CLI](QIIME-2-CLI)
 
-[QIIME API](QIIME-API)
+[QIIME 2 API](QIIME-2-API)
 
 [Common Issues](Common-Issues)
