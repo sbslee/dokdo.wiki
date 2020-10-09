@@ -253,7 +253,22 @@ taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, coun
         The column names to be used as the x-axis labels.
 ```
 
-[[images/taxa-bar-plots.png]]
+Below is the simplest example.
+
+```
+import sys
+sys.path.append("/Users/seungbeenlee/Desktop/dokdo")
+import api
+
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+api.taxa_abundance_plot('taxa-bar-plots.qzv', figsize=(14, 7), show_legend=True)
+plt.tight_layout()
+plt.savefig('taxa-bar-plots-simplest.png')
+```
+
+[[images/taxa-bar-plots-simplest.png]]
 
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
