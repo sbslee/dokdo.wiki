@@ -290,6 +290,10 @@ plt.savefig('taxa-bar-plots-level7-count8.png')
 
 [[images/taxa-bar-plots-level7-count8.png]]
 
+To sort the samples by body-site, use `by=['Sort']`.
+
+[[images/taxa-bar-plots-level7-count8-sortbySite.png]]
+
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
