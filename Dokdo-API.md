@@ -206,7 +206,7 @@ read_quality_plot(demux, strand='forward', figsize=None, ax=None)
 # taxa_abundance_plot <a name="taxa_abundance_plot"></a>
 
 ```
-taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], legend_show=False, legend_short=False, legend_loc='best', csv_file=None)
+taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', csv_file=None, sort_by_names=False, colors=[], hide_labels=False, label_columns=[])
     This method creates a taxa abundance plot.
     
     Parameters
@@ -233,8 +233,8 @@ taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, coun
         exclude samples.
     exclude_taxa : list of str
         List of taxa names to be excluded when matched. Case insenstivie.
-    legend_show : bool
-        If true, display the legend.
+    show_legend : bool
+        Show the legend.
     legend_short : bool
         If true, only display the smallest taxa rank in the legend.
     legend_loc : str
@@ -243,20 +243,14 @@ taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, coun
         the complete list of options.
     csv_file : str, optional
         The path to the csv file.
-    
-    Example
-    -------
-    # Typical cases.
-    api.taxa_abundance_plot('taxa-bar-plots.qzv', level=3,
-                            by=['Site', 'index'])
-    
-    # Exclude samples.
-    api.taxa_abundance_plot('taxa-bar-plots.qzv', level=3,
-                            by=['Site'], exclude={'Site': ['G', 'S']})
-    
-    # Display the top five taxa only.
-    api.taxa_abundance_plot('taxa-bar-plots.qzv', level=3, count=5,
-                            by=['Site'], exclude={'Site': ['G', 'S']})
+    sort_by_names : bool
+        If true, sort the columns (i.e. species) to be displayed by name.
+    colors : list of str
+        The list of colors for each column.
+    hide_labels : bool, default: False
+        Hide all the x-axis labels.
+    label_columns : list
+        The column names to be used as the x-axis labels.
 ```
 
 [[images/taxa-bar-plots.png]]
