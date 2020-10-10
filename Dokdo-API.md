@@ -113,7 +113,7 @@ ancom_volcano_plot(ancom, figsize=None, ax=None)
 # beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], figsize=None, ax=None)
+beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], ax=None, figsize=None, show_legend=False, legend_loc='best')
     This method creates a 2D beta diversity plot.
     
     Parameters
@@ -131,23 +131,39 @@ beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], figsize=Non
         Values in the column which should not be drawn when matached.
     small : dict of str
         Values in the column which should be drawn smaller when matached.
-    figsize : tuple of float, optional
-        Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    
-    Example
-    -------
-    api.beta_2d_plot('bray_curtis_pcoa_results.qza', 'sample-metadata.tsv', 
-                     'Site')
+    figsize : tuple of float, optional
+        Width, height in inches.
+    legend_short : bool
+        If true, only display the smallest taxa rank in the legend.
+    legend_loc : str
+        The location of the legend. Valid options include 'upper right', 
+        'upper left', etc. See the 'matplotlib.pyplot.legend' method for 
+        the complete list of options.
 ```
 
-[[images/beta-diversity-2d.png]]
+Below is the simplest example.
+
+```
+import sys
+sys.path.append("/Users/seungbeenlee/Desktop/dokdo")
+import api
+
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+api.beta_2d_plot("unweighted_unifrac_pcoa_results.qza", "sample-metadata.tsv", "Site", figsize=(10, 10), show_legend=True)
+plt.tight_layout()
+plt.savefig('beta_2d_plot.png')
+```
+
+[[images/beta_2d_plot.png]]
 
 # beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
-beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, figsize=None, ax=None)
+beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, figsize=None, ax=None, show_legend=False, legend_loc='best')
     This method creates a 3D beta diversity plot.
     
     Parameters
@@ -169,11 +185,12 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, figsize=None,
         Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    
-    Example
-    -------
-    api.beta_3d_plot('bray_curtis_pcoa_results.qza', 'sample-metadata.tsv', 
-                     'Site')
+    legend_short : bool
+        If true, only display the smallest taxa rank in the legend.
+    legend_loc : str
+        The location of the legend. Valid options include 'upper right', 
+        'upper left', etc. See the 'matplotlib.pyplot.legend' method for 
+        the complete list of options.
 ```
 
 [[images/beta-diversity-3d.png]]
