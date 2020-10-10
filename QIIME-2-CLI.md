@@ -136,6 +136,7 @@ qiime taxa barplot \
 
 <img src="images/shannon-index.gif" height="100"/>
 
+"where pi is the proportion of characters belonging to the ith type of letter in the string of interest. In ecology, pi is often the proportion of individuals belonging to the ith species in the dataset of interest. Then the Shannon entropy quantifies the uncertainty in predicting the species identity of an individual that is taken at random from the dataset."
 
 ```
 qiime diversity alpha-group-significance \
