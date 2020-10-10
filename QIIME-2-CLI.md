@@ -136,6 +136,9 @@ qiime taxa barplot \
 
 [[images/shannon-index.gif|width=10]]
 
+<img src="images/shannon-index.gif" width="250" height="250"/>
+
+
 ```
 qiime diversity alpha-group-significance \
 --i-alpha-diversity core-metrics-results/faith_pd_vector.qza \
