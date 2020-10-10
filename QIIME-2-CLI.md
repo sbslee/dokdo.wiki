@@ -132,21 +132,25 @@ qiime taxa barplot \
 
 # Alpha Diversity <a name="Alpha-Diversity"></a>
 
+"The measure was originally proposed by Claude Shannon to quantify the entropy (uncertainty or information content) in strings of text.[5] The idea is that the more different letters there are, and the more equal their proportional abundances in the string of interest, the more difficult it is to correctly predict which letter will be the next one in the string. The Shannon entropy quantifies the uncertainty (entropy or degree of surprise) associated with this prediction. It is most often calculated as follows:"
+
+[[images/shannon-index.gif.png]]
+
 ```
 qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results-updated/faith_pd_vector.qza \
---m-metadata-file sample-metadata-updated.tsv \
---o-visualization core-metrics-results-updated/faith_pd_group-significance.qzv
+--i-alpha-diversity core-metrics-results/faith_pd_vector.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/faith_pd_group-significance.qzv
 
 qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results-updated/evenness_vector.qza \
---m-metadata-file sample-metadata-updated.tsv \
---o-visualization core-metrics-results-updated/evenness_group-significance.qzv
+--i-alpha-diversity core-metrics-results/evenness_vector.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/evenness_group-significance.qzv
 
 qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results-updated/shannon_vector.qza \
---m-metadata-file sample-metadata-updated.tsv \
---o-visualization core-metrics-results-updated/shannon_group-significance.qzv
+--i-alpha-diversity core-metrics-results/shannon_vector.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/shannon_group-significance.qzv
 ```
 
 # Alpha Rarefaction <a name="Alpha-Rarefaction"></a>
