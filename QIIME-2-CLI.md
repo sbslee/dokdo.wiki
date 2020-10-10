@@ -134,7 +134,7 @@ qiime taxa barplot \
 
 "The measure was originally proposed by Claude Shannon to quantify the entropy (uncertainty or information content) in strings of text.[5] The idea is that the more different letters there are, and the more equal their proportional abundances in the string of interest, the more difficult it is to correctly predict which letter will be the next one in the string. The Shannon entropy quantifies the uncertainty (entropy or degree of surprise) associated with this prediction. It is most often calculated as follows:"
 
-[[images/shannon-index.gif | width=10]]
+[[images/shannon-index.gif|width=10]]
 
 ```
 qiime diversity alpha-group-significance \
