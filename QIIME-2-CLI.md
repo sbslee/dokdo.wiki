@@ -136,7 +136,7 @@ qiime taxa barplot \
 
 [[images/shannon-index.gif|width=10]]
 
-<img src="images/shannon-index.gif" width="250" height="250"/>
+<img src="images/shannon-index.gif" height="250"/>
 
 
 ```
