@@ -158,7 +158,7 @@ plt.tight_layout()
 plt.savefig('beta_2d_plot.png')
 ```
 
-<img src="images/beta_2d_plot.png" height="700"/>
+[[images/beta_2d_plot.png]]
 
 # beta_3d_plot <a name="beta_3d_plot"></a>
 
