@@ -193,7 +193,22 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, figsize=None,
         the complete list of options.
 ```
 
-[[images/beta-diversity-3d.png]]
+Below is the simplest example.
+
+```
+import sys
+sys.path.append("/Users/seungbeenlee/Desktop/dokdo")
+import api
+
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+api.beta_3d_plot("unweighted_unifrac_pcoa_results.qza", "sample-metadata.tsv", "Site", azim=70, elev=20, figsize=(10, 10), show_legend=True)
+plt.tight_layout()
+plt.savefig('beta_3d_plot.png')
+```
+
+[[images/beta_3d_plot.png]]
 
 # read_quality_plot <a name="read_quality_plot"></a>
 
