@@ -4,11 +4,11 @@
 * [Removal of Adapters and Primers](#Removal-of-Adapters-and-Primers)
 * [Identification of ASVs](#Identification-of-ASVs)
 * [Taxonomy Classification](#Taxonomy-Classification)
-* [Alpha Diversity](#Alpha-Diversity)
 * [Alpha Rarefaction](#Alpha-Rarefaction)
 * [Beta Rarefaction](#Beta-Rarefaction)
 * [Differential Abundance](#Differential-Abundance)
 * [Compute Core Metrics](#Compute-Core-Metrics)
+* [Alpha Diversity](#Alpha-Diversity)
 * [Merge Multiple Sequencing Runs](#Merge-Multiple-Sequencing-Runs)
 * [Phylogenetic Tree](#Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
@@ -130,25 +130,6 @@ qiime taxa barplot \
 --o-visualization taxa-bar-plots.qzv
 ```
 
-# Alpha Diversity <a name="Alpha-Diversity"></a>
-
-```
-qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results/faith_pd_vector.qza \
---m-metadata-file sample-metadata.tsv \
---o-visualization core-metrics-results/faith_pd_group-significance.qzv
-
-qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results/evenness_vector.qza \
---m-metadata-file sample-metadata.tsv \
---o-visualization core-metrics-results/evenness_group-significance.qzv
-
-qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results/shannon_vector.qza \
---m-metadata-file sample-metadata.tsv \
---o-visualization core-metrics-results/shannon_group-significance.qzv
-```
-
 # Alpha Rarefaction <a name="Alpha-Rarefaction"></a>
 
 ```
@@ -226,6 +207,27 @@ Saved Visualization to: core-metrics-results/unweighted_unifrac_emperor.qzv
 Saved Visualization to: core-metrics-results/weighted_unifrac_emperor.qzv
 Saved Visualization to: core-metrics-results/jaccard_emperor.qzv
 Saved Visualization to: core-metrics-results/bray_curtis_emperor.qzv
+```
+
+# Alpha Diversity <a name="Alpha-Diversity"></a>
+
+When you compute the core metrics as shown above, you will have already produced alpha diversity measurements. All you need to do is create the visualization files.
+
+```
+qiime diversity alpha-group-significance \
+--i-alpha-diversity core-metrics-results/faith_pd_vector.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/faith_pd_group-significance.qzv
+
+qiime diversity alpha-group-significance \
+--i-alpha-diversity core-metrics-results/evenness_vector.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/evenness_group-significance.qzv
+
+qiime diversity alpha-group-significance \
+--i-alpha-diversity core-metrics-results/shannon_vector.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/shannon_group-significance.qzv
 ```
 
 # Merge Multiple Sequencing Runs <a name="Merge-Multiple-Sequencing-Runs"></a>
