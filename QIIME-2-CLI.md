@@ -132,12 +132,6 @@ qiime taxa barplot \
 
 # Alpha Diversity <a name="Alpha-Diversity"></a>
 
-"The measure was originally proposed by Claude Shannon to quantify the entropy (uncertainty or information content) in strings of text.[5] The idea is that the more different letters there are, and the more equal their proportional abundances in the string of interest, the more difficult it is to correctly predict which letter will be the next one in the string. The Shannon entropy quantifies the uncertainty (entropy or degree of surprise) associated with this prediction. It is most often calculated as follows:"
-
-<img src="images/shannon-index.gif" height="100"/>
-
-"where pi is the proportion of characters belonging to the ith type of letter in the string of interest. In ecology, pi is often the proportion of individuals belonging to the ith species in the dataset of interest. Then the Shannon entropy quantifies the uncertainty in predicting the species identity of an individual that is taken at random from the dataset."
-
 ```
 qiime diversity alpha-group-significance \
 --i-alpha-diversity core-metrics-results/faith_pd_vector.qza \

@@ -1,6 +1,6 @@
 [Home](Home)
 
-[Information](Information)
+[Useful Information](Useful-Information)
 
 [Dokdo CLI](Dokdo-CLI)
 

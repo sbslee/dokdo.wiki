@@ -2,6 +2,7 @@
 * [Introduction](#Introduction)
 * [Adapters and Primers](#Adapters-and-Primers)
 * [Bray-Curtis Dissimilarity](#braycurtis)
+* [Alpha Diversity](#Alpha-Diversity)
 
 # Introduction <a name="Introduction"></a>
 
@@ -34,3 +35,10 @@ Note that DMS is equivalent to principal coordinates analysis (PCoA). Also, when
 Note that ```jaccard``` uses pairwise presence/absence data (i.e. ignores infomration about abundance) and gives the percentage of taxa not found in both samples. Similarly, ```unifrac``` gives the percentage of phylogenetic branch length not found in both samples.
 In any case, the resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting. Below, we will show an example of ordination analysis using PCA, chosen because of its simplicity. However, be aware that PCA is generally not the preferred ordination technique in microbial ecology because it assumes samples are linearly related.
 
+# Alpha Diversity <a name="Alpha-Diversity"></a>
+
+"The measure was originally proposed by Claude Shannon to quantify the entropy (uncertainty or information content) in strings of text.[5] The idea is that the more different letters there are, and the more equal their proportional abundances in the string of interest, the more difficult it is to correctly predict which letter will be the next one in the string. The Shannon entropy quantifies the uncertainty (entropy or degree of surprise) associated with this prediction. It is most often calculated as follows:"
+
+<img src="images/shannon-index.gif" height="100"/>
+
+"where pi is the proportion of characters belonging to the ith type of letter in the string of interest. In ecology, pi is often the proportion of individuals belonging to the ith species in the dataset of interest. Then the Shannon entropy quantifies the uncertainty in predicting the species identity of an individual that is taken at random from the dataset."
