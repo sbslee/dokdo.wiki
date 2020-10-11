@@ -49,3 +49,27 @@ where *p<sub>i</sub>* is the proportion of characters belonging to the ith type 
 # ASV Identification by DADA 2 <a name="ASV-Identification-by-DADA-2"></a>
 
 [[images/dada2-asv-otu.png]]
+
+Above figure was taken from Callahan et al. 2016 (PMID: 27214047).
+
+There largely four steps involved.
+
+## Step 1: Error Model Parameterization
+
+[[images/dada2-error-rates.png]]
+
+Above figure was taken from Callahan et al. 2016 (PMID: 27214047).
+
+## Step 2: Learning Error Rate
+
+DADA2 models errors as occurring independently within a read, and independently between reads. Under this model, the rate at which an amplicon read with sequence i is produced from sample sequence j is reduced to the product over the transition probabilities between the L aligned nucleotides:
+
+<img src="images/dada2-error-model.gif" height="100"/>
+
+Above figure was taken from Callahan et al. 2016 (PMID: 27214047).
+
+## Step 3: Obtaining Abundance p-Value
+
+
+## Step 4: Divisive Partitioning Algorithm
+
