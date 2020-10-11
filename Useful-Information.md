@@ -62,14 +62,17 @@ Above figure was taken from Callahan et al. 2016 (PMID: 27214047).
 
 ## Step 2: Learning Error Rate
 
-DADA2 models errors as occurring independently within a read, and independently between reads. Under this model, the rate at which an amplicon read with sequence i is produced from sample sequence j is reduced to the product over the transition probabilities between the L aligned nucleotides:
+DADA2 models errors as occurring independently within a read, and independently between reads. Under this model, the rate at which an amplicon read with sequence **i** is produced from sample sequence **j** is reduced to the product over the transition probabilities between the **L** aligned nucleotides:
 
 <img src="images/dada2-error-model.gif" height="100"/>
 
-Above figure was taken from Callahan et al. 2016 (PMID: 27214047).
+Above equation was taken from Callahan et al. 2016 (PMID: 27214047).
 
 ## Step 3: Obtaining Abundance p-Value
 
+<img src="images/dada2-abundance-p-value.gif" height="100"/>
+
+Above equation was taken from Callahan et al. 2016 (PMID: 27214047).
 
 ## Step 4: Divisive Partitioning Algorithm
 
