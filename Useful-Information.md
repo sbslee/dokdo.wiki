@@ -37,7 +37,7 @@ In any case, the resulting ordination object is called "Udo". An Udo object can 
 
 # Alpha Diversity <a name="Alpha-Diversity"></a>
 
-In ecology, the total species diversity in a landscape (gamma diversity) is determined by two different things, the mean species diversity in sites or habitats at a more local scale (alpha diversity) and the differentiation among those habitats (beta diversity). In human microbiome analysis, we tend to only focus on alpha diversity (diversity within samples) and beta diversity (diversity between samples). There are three popular measurements of alpha diversity: Shannon's diversity index, Pielou's evenness index, and Faith's phylogenetic diversity.
+Robert Whittaker argued that in ecology, the total species diversity in a landscape (gamma diversity) is determined by two different things, the mean species diversity in sites or habitats at a more local scale (alpha diversity) and the differentiation among those habitats (beta diversity). In human microbiome analysis, we tend to only focus on alpha diversity (diversity within samples) and beta diversity (diversity between samples). There are three popular measurements of alpha diversity: Shannon's diversity index, Pielou's evenness index, and Faith's phylogenetic diversity.
 
 ## Shannon's Diversity Index
 
@@ -45,4 +45,4 @@ The measure was originally proposed by Claude Shannon to quantify the entropy (u
 
 <img src="images/shannon-index.gif" height="100"/>
 
-where p<sub>i</sub> is the proportion of characters belonging to the ith type of letter in the string of interest. In ecology, p<sub>i</sub> is often the proportion of individuals belonging to the ith species in the dataset of interest. Then the Shannon entropy quantifies the uncertainty in predicting the species identity of an individual that is taken at random from the dataset.
+where *p<sub>i</sub>* is the proportion of characters belonging to the ith type of letter in the string of interest. In ecology, *p<sub>i</sub>* is often the proportion of individuals belonging to the ith species in the dataset of interest. Then the Shannon entropy quantifies the uncertainty in predicting the species identity of an individual that is taken at random from the dataset.
