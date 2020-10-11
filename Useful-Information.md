@@ -3,12 +3,11 @@
 * [Adapters and Primers](#Adapters-and-Primers)
 * [Bray-Curtis Dissimilarity](#braycurtis)
 * [Alpha Diversity](#Alpha-Diversity)
+* [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
 
 # Introduction <a name="Introduction"></a>
 
 sdfsd
-
-
 
 # Adapters and Primers <a name="Adapters-and-Primers"></a>
 
@@ -46,3 +45,7 @@ The measure was originally proposed by Claude Shannon to quantify the entropy (u
 <img src="images/shannon-index.gif" height="100"/>
 
 where *p<sub>i</sub>* is the proportion of characters belonging to the ith type of letter in the string of interest. In ecology, *p<sub>i</sub>* is often the proportion of individuals belonging to the ith species in the dataset of interest. Then the Shannon entropy quantifies the uncertainty in predicting the species identity of an individual that is taken at random from the dataset.
+
+# ASV Identification by DADA 2 <a name="ASV-Identification-by-DADA-2"></a>
+
+[[images/dada2-asv-otu.png]]
