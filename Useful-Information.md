@@ -76,3 +76,6 @@ Above equation was taken from Callahan et al. 2016 (PMID: 27214047).
 
 ## Step 4: Divisive Partitioning Algorithm
 
+First, amplicon reads are dereplicated, only leaving unique sequences. Next, all unique sequences are put into a single partition, with the most abundant sequence assigned as the center of that partition. All unique sequences are then compared to the center of their partition, error rates are calculated and stored, and the abundance p-value is calculated for each unique sequence.
+
+Each read is denoised by replacing it with the central sequence of its partition.
