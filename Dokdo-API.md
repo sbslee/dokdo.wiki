@@ -288,79 +288,102 @@ taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, coun
 Below is the simplest example.
 
 ```
-import sys
-sys.path.append("/Users/seungbeenlee/Desktop/dokdo")
-import api
-
-import matplotlib.pyplot as plt
-%matplotlib inline
-
-api.taxa_abundance_plot('taxa-bar-plots.qzv', figsize=(14, 7), show_legend=True)
-plt.tight_layout()
-plt.savefig('taxa-bar-plots-simplest.png')
+api.taxa_abundance_plot('taxa-bar-plots.qzv',
+                        figsize=(10, 5),
+                        show_legend=True,
+                        legend_loc='upper right')
 ```
 
-[[images/taxa-bar-plots-simplest.png]]
+[[images/taxa_abundance_plot-1.png]]
 
 We can increase the taxonomic rank to species by setting `level=7`.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv', figsize=(14, 7), level=7)
-plt.tight_layout()
-plt.savefig('taxa-bar-plots-level7.png')
+api.taxa_abundance_plot('taxa-bar-plots.qzv',
+                        figsize=(10, 5),
+                        level=7)
 ```
 
-[[images/taxa-bar-plots-level7.png]]
+[[images/taxa_abundance_plot-2.png]]
 
 We can only display the top eight most abundant species with `count=8`.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv', figsize=(14, 7), level=7, count=8, show_legend=True, legend_loc='upper right', legend_short=True)
-plt.tight_layout()
-plt.savefig('taxa-bar-plots-level7-count8.png')
+api.taxa_abundance_plot('taxa-bar-plots.qzv',
+                        figsize=(10, 5),
+                        level=7,
+                        count=8,
+                        show_legend=True,
+                        legend_loc='upper right',
+                        legend_short=True)
 ```
 
-[[images/taxa-bar-plots-level7-count8.png]]
+[[images/taxa_abundance_plot-3.png]]
 
-To sort the samples by body-site, use `by=['Site']`.
-
-```
-api.taxa_abundance_plot('taxa-bar-plots.qzv', by=['Site'], figsize=(14, 7), level=7, count=8, show_legend=True, legend_loc='upper right', legend_short=True)
-plt.tight_layout()
-plt.savefig('taxa-bar-plots-level7-count8-sortbySite.png')
-```
-
-[[images/taxa-bar-plots-level7-count8-sortbySite.png]]
-
-We can only display the N and T samples with `exclude_samples={'Site': ['G', 'S']}`.
+To sort the samples by body-site, use `by=['body-site']`.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv', by=['Subject', 'Site'], exclude_samples={'Site': ['G', 'S']}, width=0.9, figsize=(14, 7), level=7, count=8, show_legend=True, legend_loc='upper right', legend_short=True)
-plt.tight_layout()
-plt.savefig('taxa-bar-plots-level7-count8-excludeGandS.png')
-```
+api.taxa_abundance_plot('taxa-bar-plots.qzv',
+                        by=['body-site'],
+                        figsize=(10, 5),
+                        level=7,
+                        count=8,
+                        show_legend=True,
+                        legend_loc='upper right',
+                        legend_short=True)```
 
-[[images/taxa-bar-plots-level7-count8-excludeGandS.png]]
+[[images/taxa_abundance_plot-4.png]]
 
 We can replace the x-axis labels with the `label_columns` option.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv', label_columns=['Subject', 'Site', 'Age'], by=['Subject', 'Site'], exclude_samples={'Site': ['G', 'S']}, width=0.9, figsize=(14, 7), level=7, count=8, show_legend=True, legend_loc='upper right', legend_short=True)
-plt.tight_layout()
-plt.savefig('taxa-bar-plots-level7-count8-excludeGandS-relabel.png')
-```
+api.taxa_abundance_plot('taxa-bar-plots.qzv',
+                        label_columns=['body-site'],
+                        by=['body-site'],
+                        width=0.9,
+                        figsize=(10, 5),
+                        level=7,
+                        count=8,
+                        show_legend=True,
+                        legend_loc='upper right',
+                        legend_short=True)```
 
-[[images/taxa-bar-plots-level7-count8-excludeGandS-relabel.png]]
+[[images/taxa_abundance_plot-5.png]]
+
+We can only display the 'gut' and 'tongue' samples with `exclude_samples={'body-site': ['gut', 'tongue']}`.
+
+```
+api.taxa_abundance_plot('taxa-bar-plots.qzv',
+                        exclude_samples={'body-site': ['gut', 'tongue']},
+                        label_columns=['body-site'],
+                        by=['body-site'],
+                        width=0.9,
+                        figsize=(10, 5),
+                        level=7,
+                        count=8,
+                        show_legend=True,
+                        legend_loc='upper right',
+                        legend_short=True)```
+
+[[images/taxa_abundance_plot-6.png]]
 
 We can also control the bar colors with the `colors` option.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv', colors=['tab:blue', 'tab:orange', 'tab:gray'], exclude_samples={'Site': ['G', 'S']}, width=0.9, figsize=(14, 7), level=7, count=3, show_legend=True, legend_loc='upper right', legend_short=True)
-plt.tight_layout()
-plt.savefig('taxa-bar-plots-colors.png')
-```
+api.taxa_abundance_plot('taxa-bar-plots.qzv',
+                        colors=['tab:blue', 'tab:orange', 'tab:gray'],
+                        exclude_samples={'body-site': ['gut', 'tongue']},
+                        label_columns=['body-site'],
+                        by=['body-site'],
+                        width=0.9,
+                        figsize=(10, 5),
+                        level=7,
+                        count=3,
+                        show_legend=True,
+                        legend_loc='upper right',
+                        legend_short=True)```
 
-[[images/taxa-bar-plots-colors.png]]
+[[images/taxa_abundance_plot-7.png]]
 
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
