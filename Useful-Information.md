@@ -4,6 +4,7 @@
 * [Alpha Diversity](#Alpha-Diversity)
 * [Beta Diversity](#Beta-Diversity)
     * [Bray-Curtis Dissimilarity](#Bray-Curtis-Dissimilarity)
+    * [UniFrac](#UniFrac)
 * [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
 
 # Introduction <a name="Introduction"></a>
@@ -43,16 +44,26 @@ where *p<sub>i</sub>* is the proportion of characters belonging to the ith type 
 
 
 
+
+
 # Beta Diversity <a name="Beta-Diversity"></a>
+
+Note that DMS is equivalent to principal coordinates analysis (PCoA). Also, when the distance metric used is Euclidean, both PCoA and MDS are equivalent to PCA.
+Note that ```jaccard``` uses pairwise presence/absence data (i.e. ignores infomration about abundance) and gives the percentage of taxa not found in both samples. Similarly, ```unifrac``` gives the percentage of phylogenetic branch length not found in both samples.
+In any case, the resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting. Below, we will show an example of ordination analysis using PCA, chosen because of its simplicity. However, be aware that PCA is generally not the preferred ordination technique in microbial ecology because it assumes samples are linearly related.
+
 
 ## Bray-Curtis Dissimilarity <a name="Bray-Curtis-Dissimilarity"></a>
 The Bray-Curtis dissimilarity is one of the most popular techniques for quantifying the difference between samples. As much tempting as it sounds, it is not a distance metrics, hence the word "dissimilarity" in the name. This is because it does not satisfy the triangle inequality axiom.
 
 <img src="images/bray-curtis.gif" height="50"/>
 
-Note that DMS is equivalent to principal coordinates analysis (PCoA). Also, when the distance metric used is Euclidean, both PCoA and MDS are equivalent to PCA.
-Note that ```jaccard``` uses pairwise presence/absence data (i.e. ignores infomration about abundance) and gives the percentage of taxa not found in both samples. Similarly, ```unifrac``` gives the percentage of phylogenetic branch length not found in both samples.
-In any case, the resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting. Below, we will show an example of ordination analysis using PCA, chosen because of its simplicity. However, be aware that PCA is generally not the preferred ordination technique in microbial ecology because it assumes samples are linearly related.
+## UniFrac <a name="UniFrac"></a>
+
+UniFrac = (sum of unshared branch lengths / sum of all tree branch lengths) = fraction of total unshared branch lengths
+
+
+
 
 
 
