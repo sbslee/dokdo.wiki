@@ -230,6 +230,11 @@ qiime diversity alpha-group-significance \
 --o-visualization core-metrics-results/shannon_group-significance.qzv
 ```
 
+Each visualization comes with p-values and q-values (p-values adjusted by the Benjamini-Hochberg correction) from Kruskal-Wallis testing. 
+
+q-value = adjusted p-value = p-value * (total number of hypotheses tested) / (rank of the p-value)
+
+
 # Merge Multiple Sequencing Runs <a name="Merge-Multiple-Sequencing-Runs"></a>
 
 ```
