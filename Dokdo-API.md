@@ -330,7 +330,8 @@ api.taxa_abundance_plot('taxa-bar-plots.qzv',
                         count=8,
                         show_legend=True,
                         legend_loc='upper right',
-                        legend_short=True)```
+                        legend_short=True)
+```
 
 [[images/taxa_abundance_plot-4.png]]
 
@@ -346,7 +347,8 @@ api.taxa_abundance_plot('taxa-bar-plots.qzv',
                         count=8,
                         show_legend=True,
                         legend_loc='upper right',
-                        legend_short=True)```
+                        legend_short=True)
+```
 
 [[images/taxa_abundance_plot-5.png]]
 
@@ -363,7 +365,8 @@ api.taxa_abundance_plot('taxa-bar-plots.qzv',
                         count=8,
                         show_legend=True,
                         legend_loc='upper right',
-                        legend_short=True)```
+                        legend_short=True)
+```
 
 [[images/taxa_abundance_plot-6.png]]
 
@@ -381,7 +384,9 @@ api.taxa_abundance_plot('taxa-bar-plots.qzv',
                         count=3,
                         show_legend=True,
                         legend_loc='upper right',
-                        legend_short=True)```
+                        legend_short=True)
+```
+
 
 [[images/taxa_abundance_plot-7.png]]
 
