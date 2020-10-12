@@ -108,7 +108,7 @@ api.taxa_abundance_plot('taxa-bar-plots.qzv',
 ```
 
 
-![png](output_9_0.png)
+![png](dokdo-api-2/output_9_0.png)
 
 
 To sort the samples by body-site, use `by=['body-site']`.
