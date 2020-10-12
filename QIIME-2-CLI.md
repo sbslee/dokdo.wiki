@@ -230,7 +230,7 @@ qiime diversity alpha-group-significance \
 --o-visualization core-metrics-results/shannon_group-significance.qzv
 ```
 
-Each visualization comes with p-values and q-values (p-values adjusted by the Benjamini-Hochberg correction) from Kruskal-Wallis testing. 
+Each visualization comes with p-values and q-values (p-values adjusted by the Benjamini-Hochberg correction) from Kruskal-Wallis testing. Kruskal-Wallis is a non-parametric version of the one-way ANOVA test. Just as ANOVA can be applied to 2+ groups and is a generalization of the t-test (which works with 2 groups only), Kruskal-Wallis can be applied to 2+ groups and is a generalization of the Mann-Whitney U test.
 
 q-value = adjusted p-value = p-value * (total number of hypotheses tested) / (rank of the p-value)
 
