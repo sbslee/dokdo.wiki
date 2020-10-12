@@ -3,6 +3,7 @@
 * [Adapters and Primers](#Adapters-and-Primers)
 * [Bray-Curtis Dissimilarity](#braycurtis)
 * [Alpha Diversity](#Alpha-Diversity)
+* [Beta Diversity](#Beta-Diversity)
 * [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
 
 # Introduction <a name="Introduction"></a>
@@ -27,15 +28,6 @@ For better display, I divided each primer into three segments. The last segment 
 
 For each primer, the first segment is Illumina P5 or P7 adapter that binds to the flowcell. The middle segment is sample-specific index. The last segment was already explained above.
 
-# Bray-Curtis Dissimilarity <a name="braycurtis"></a>
-The Bray-Curtis dissimilarity is one of the most popular techniques for quantifying the difference between samples. As much tempting as it sounds, it is not a distance metrics, hence the word "dissimilarity" in the name. This is because it does not satisfy the triangle inequality axiom.
-
-<img src="images/bray-curtis.gif" height="50"/>
-
-Note that DMS is equivalent to principal coordinates analysis (PCoA). Also, when the distance metric used is Euclidean, both PCoA and MDS are equivalent to PCA.
-Note that ```jaccard``` uses pairwise presence/absence data (i.e. ignores infomration about abundance) and gives the percentage of taxa not found in both samples. Similarly, ```unifrac``` gives the percentage of phylogenetic branch length not found in both samples.
-In any case, the resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting. Below, we will show an example of ordination analysis using PCA, chosen because of its simplicity. However, be aware that PCA is generally not the preferred ordination technique in microbial ecology because it assumes samples are linearly related.
-
 # Alpha Diversity <a name="Alpha-Diversity"></a>
 
 Robert Whittaker argued that in ecology, the total species diversity in a landscape (gamma diversity) is determined by two different things, the mean species diversity in sites or habitats at a more local scale (alpha diversity) and the differentiation among those habitats (beta diversity). In human microbiome analysis, we tend to only focus on alpha diversity (diversity within samples) and beta diversity (diversity between samples). There are three popular measurements of alpha diversity: Shannon's diversity index, Pielou's evenness index, and Faith's phylogenetic diversity.
@@ -47,6 +39,23 @@ The measure was originally proposed by Claude Shannon to quantify the entropy (u
 <img src="images/shannon-index.gif" height="100"/>
 
 where *p<sub>i</sub>* is the proportion of characters belonging to the ith type of letter in the string of interest. In ecology, *p<sub>i</sub>* is often the proportion of individuals belonging to the ith species in the dataset of interest. Then the Shannon entropy quantifies the uncertainty in predicting the species identity of an individual that is taken at random from the dataset.
+
+
+
+
+# Beta Diversity <a name="Beta-Diversity"></a>
+
+# Bray-Curtis Dissimilarity <a name="braycurtis"></a>
+The Bray-Curtis dissimilarity is one of the most popular techniques for quantifying the difference between samples. As much tempting as it sounds, it is not a distance metrics, hence the word "dissimilarity" in the name. This is because it does not satisfy the triangle inequality axiom.
+
+<img src="images/bray-curtis.gif" height="50"/>
+
+Note that DMS is equivalent to principal coordinates analysis (PCoA). Also, when the distance metric used is Euclidean, both PCoA and MDS are equivalent to PCA.
+Note that ```jaccard``` uses pairwise presence/absence data (i.e. ignores infomration about abundance) and gives the percentage of taxa not found in both samples. Similarly, ```unifrac``` gives the percentage of phylogenetic branch length not found in both samples.
+In any case, the resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting. Below, we will show an example of ordination analysis using PCA, chosen because of its simplicity. However, be aware that PCA is generally not the preferred ordination technique in microbial ecology because it assumes samples are linearly related.
+
+
+
 
 # ASV Identification by DADA 2 <a name="ASV-Identification-by-DADA-2"></a>
 
