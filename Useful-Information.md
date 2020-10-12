@@ -1,9 +1,9 @@
 # Table of Contents
 * [Introduction](#Introduction)
 * [Adapters and Primers](#Adapters-and-Primers)
-* [Bray-Curtis Dissimilarity](#braycurtis)
 * [Alpha Diversity](#Alpha-Diversity)
 * [Beta Diversity](#Beta-Diversity)
+    * [Bray-Curtis Dissimilarity](#Bray-Curtis-Dissimilarity)
 * [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
 
 # Introduction <a name="Introduction"></a>
@@ -45,7 +45,7 @@ where *p<sub>i</sub>* is the proportion of characters belonging to the ith type 
 
 # Beta Diversity <a name="Beta-Diversity"></a>
 
-# Bray-Curtis Dissimilarity <a name="braycurtis"></a>
+## Bray-Curtis Dissimilarity <a name="Bray-Curtis-Dissimilarity"></a>
 The Bray-Curtis dissimilarity is one of the most popular techniques for quantifying the difference between samples. As much tempting as it sounds, it is not a distance metrics, hence the word "dissimilarity" in the name. This is because it does not satisfy the triangle inequality axiom.
 
 <img src="images/bray-curtis.gif" height="50"/>
