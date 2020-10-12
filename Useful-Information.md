@@ -60,9 +60,11 @@ The Bray-Curtis dissimilarity is one of the most popular techniques for quantify
 
 ## UniFrac <a name="UniFrac"></a>
 
+There are weighted (quantitative) and unweighted (qualitative) variants of UniFrac, where the former accounts for abundance of observed organisms, while the latter only considers their presence or absence.
+
+```
 UniFrac = (sum of unshared branch lengths / sum of all tree branch lengths) = fraction of total unshared branch lengths
-
-
+```
 
 
 
