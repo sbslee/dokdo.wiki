@@ -53,7 +53,9 @@ alpha_diversity_plot(significance, where, figsize=None, ax=None)
 Below is the simplest example.
 
 ```
-api.alpha_diversity_plot('faith-pd-group-significance.qzv', 'body-site', figsize=(8, 5))
+api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
+                         'body-site',
+                         figsize=(8, 5))
 ```
 
 [[images/alpha_diversity_plot-1.png]]
@@ -83,7 +85,7 @@ alpha_rarefaction_plot(rarefaction, where, metric='shannon', figsize=None, ax=No
 Below is the simplest example.
 
 ```
-api.alpha_rarefaction_plot('alpha-rarefaction.qzv',
+api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            'body-site',
                            metric='observed_features',
                            figsize=(8, 6))
@@ -150,8 +152,8 @@ beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], ax=None, fi
 Below is the simplest example.
 
 ```
-api.beta_2d_plot('unweighted_unifrac_pcoa_results.qza',
-                 'sample-metadata.tsv',
+api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
+                 'moving-pictures-tutorial/sample-metadata.tsv',
                  'body-site',
                  figsize=(8, 8),
                  show_legend=True,
@@ -196,8 +198,8 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, figsize=None,
 Below is the simplest example.
 
 ```
-api.beta_3d_plot('unweighted_unifrac_pcoa_results.qza',
-                 'sample-metadata.tsv',
+api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
+                 'moving-pictures-tutorial/sample-metadata.tsv',
                  'body-site',
                  figsize=(8, 8),
                  show_legend=True,
@@ -284,7 +286,7 @@ taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, coun
 Below is the simplest example.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv',
+api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         figsize=(10, 5),
                         show_legend=True,
                         legend_loc='upper right')
@@ -295,7 +297,7 @@ api.taxa_abundance_plot('taxa-bar-plots.qzv',
 We can increase the taxonomic rank to species by setting `level=7`.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv',
+api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         figsize=(10, 5),
                         level=7)
 ```
@@ -305,7 +307,7 @@ api.taxa_abundance_plot('taxa-bar-plots.qzv',
 We can only display the top eight most abundant species with `count=8`.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv',
+api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         figsize=(10, 5),
                         level=7,
                         count=8,
@@ -319,7 +321,7 @@ api.taxa_abundance_plot('taxa-bar-plots.qzv',
 To sort the samples by body-site, use `by=['body-site']`.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv',
+api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         by=['body-site'],
                         figsize=(10, 5),
                         level=7,
@@ -334,7 +336,7 @@ api.taxa_abundance_plot('taxa-bar-plots.qzv',
 We can replace the x-axis labels with the `label_columns` option.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv',
+api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         label_columns=['body-site'],
                         by=['body-site'],
                         width=0.9,
@@ -351,7 +353,7 @@ api.taxa_abundance_plot('taxa-bar-plots.qzv',
 We can only display the 'gut' and 'tongue' samples with `exclude_samples={'body-site': ['gut', 'tongue']}`.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv',
+api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         exclude_samples={'body-site': ['gut', 'tongue']},
                         label_columns=['body-site'],
                         by=['body-site'],
@@ -369,7 +371,7 @@ api.taxa_abundance_plot('taxa-bar-plots.qzv',
 We can also control the bar colors with the `colors` option.
 
 ```
-api.taxa_abundance_plot('taxa-bar-plots.qzv',
+api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         colors=['tab:blue', 'tab:orange', 'tab:gray'],
                         exclude_samples={'body-site': ['gut', 'tongue']},
                         label_columns=['body-site'],
