@@ -13,6 +13,8 @@ sdfsd
 
 # Adapters and Primers <a name="Adapters-and-Primers"></a>
 
+Identification and subsequent removal of adapters and primers from raw sequence data is important for many downstream analyses.
+
 Take the primer pair shown below as an example. The top one is called 341F and the bottom, 805R. Together, they are used to amplify the 16S V3-V4 region.
 
 ```
@@ -28,6 +30,8 @@ For better display, I divided each primer into three segments. The last segment 
 ```
 
 For each primer, the first segment is Illumina P5 or P7 adapter that binds to the flowcell. The middle segment is sample-specific index. The last segment was already explained above.
+
+For the removal of adapters and primers, see the [Removal of Adapters and Primers section](QIIME-2-CLI.md/#Removal-of-Adapters-and-Primers).
 
 # Alpha Diversity <a name="Alpha-Diversity"></a>
 
