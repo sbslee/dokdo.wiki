@@ -31,7 +31,7 @@ For better display, I divided each primer into three segments. The last segment 
 
 For each primer, the first segment is Illumina P5 or P7 adapter that binds to the flowcell. The middle segment is sample-specific index. The last segment was already explained above.
 
-For removal of adapters and primers in QIIME 2, see the Removal of Adapters and Primers [section](https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#removal-of-adapters-and-primers-) in QIIME 2 CLI.
+For removal of adapters and primers in QIIME 2, see the Removal of Adapters and Primers [section](https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#removal-of-adapters-and-primers-) in QIIME 2 [CLI](QIIME-2-CLI#removal-of-adapters-and-primers-).
 
 # Alpha Diversity <a name="Alpha-Diversity"></a>
 
