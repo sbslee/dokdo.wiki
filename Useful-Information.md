@@ -13,7 +13,7 @@ sdfsd
 
 # Adapters and Primers <a name="Adapters-and-Primers"></a>
 
-Identification and subsequent removal of adapters and primers from raw sequence data is important for many downstream analyses.
+Identification and subsequent removal of adapters and primers from raw sequence data is important for many downstream analyses. In order to achieve this, first you need to know some experimental details that are specific to your sequencing run, including the primers.
 
 Take the primer pair shown below as an example. The top one is called 341F and the bottom, 805R. Together, they are used to amplify the 16S V3-V4 region.
 
