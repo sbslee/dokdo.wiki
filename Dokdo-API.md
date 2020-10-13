@@ -80,14 +80,9 @@ alpha_rarefaction_plot(rarefaction, where, metric='shannon', figsize=None, ax=No
         Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    
-    Example
-    -------
-    api.alpha_rarefaction_plot('alpha-rarefaction.qzv', 'Site', 
-                               metric='observed_features')
 ```
 
-[[images/alpha-rarefaction-2.png]]
+[[images/alpha_rarefaction_plot-1.png]]
 
 # ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
