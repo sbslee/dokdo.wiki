@@ -480,5 +480,3 @@ paired_abundance_plot(taxa, x, y, hue, level=1, by=[], exclude_samples={}, ax=No
     figsize : tuple of float, optional
         Width, height in inches.
 ```
-
-[[images/paired_abundance_plot.png]]
