@@ -14,11 +14,9 @@
 
 # Introduction
 
-This section describes Dokdo API, which is designed to be used within Jupyter Notebook.
+This section describes Dokdo API, which is designed to be used within Jupyter Notebook. Make sure your notebook is open within a conda environment with QIIME 2.
 
-Make sure your notebook is open within a conda environment with QIIME2.
-
-Then, at the beginning of your Jupyter Notebook, enter the following:
+At the beginning of your Jupyter Notebook, enter the following:
 
 ```
 import sys
@@ -80,6 +78,15 @@ alpha_rarefaction_plot(rarefaction, where, metric='shannon', figsize=None, ax=No
         Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
+```
+
+Below is the simplest example.
+
+```
+api.alpha_rarefaction_plot('alpha-rarefaction.qzv',
+                           'body-site',
+                           metric='observed_features',
+                           figsize=(8, 6))
 ```
 
 [[images/alpha_rarefaction_plot-1.png]]
