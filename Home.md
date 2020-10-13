@@ -22,5 +22,5 @@ To clone the Wiki repository, enter the following.
 
 ```
 $ git clone https://github.com/sbslee/dokdo.wiki
-cd dokdo.wiki/notebooks
+$ cd dokdo.wiki/notebooks
 ```
