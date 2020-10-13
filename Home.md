@@ -16,10 +16,11 @@ $ git clone https://github.com/sbslee/dokdo
 
 # Replicating the Examples <a name="Replicating-the-Examples"></a>
 
-If you want to replicate the examples shown in this Wiki page, first clone the Wiki repository and then go to dokdo.wiki > notebooks. There, you will find the codes including Jupyter Notebook to create the examples.
+If you want to replicate the examples shown in this Wiki page, first clone the Wiki repository and then go to `dokdo.wiki` > `notebooks`. There, you will find the codes and test data, including Jupyter Notebook, to create the examples.
 
 To clone the Wiki repository, enter the following.
 
 ```
-https://github.com/sbslee/dokdo.wiki.git
+$ git clone https://github.com/sbslee/dokdo.wiki
+cd dokdo.wiki/notebooks
 ```
