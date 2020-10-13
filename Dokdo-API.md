@@ -146,19 +146,15 @@ beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], ax=None, fi
 Below is the simplest example.
 
 ```
-import sys
-sys.path.append("/Users/seungbeenlee/Desktop/dokdo")
-import api
-
-import matplotlib.pyplot as plt
-%matplotlib inline
-
-api.beta_2d_plot("unweighted_unifrac_pcoa_results.qza", "sample-metadata.tsv", "Site", figsize=(10, 10), show_legend=True)
-plt.tight_layout()
-plt.savefig('beta_2d_plot.png')
+api.beta_2d_plot('unweighted_unifrac_pcoa_results.qza',
+                 'sample-metadata.tsv',
+                 'body-site',
+                 figsize=(8, 8),
+                 show_legend=True,
+                 legend_loc='upper left')
 ```
 
-[[images/beta_2d_plot.png]]
+[[images/beta_2d_plot-1.png]]
 
 # beta_3d_plot <a name="beta_3d_plot"></a>
 
@@ -196,19 +192,15 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, figsize=None,
 Below is the simplest example.
 
 ```
-import sys
-sys.path.append("/Users/seungbeenlee/Desktop/dokdo")
-import api
-
-import matplotlib.pyplot as plt
-%matplotlib inline
-
-api.beta_3d_plot("unweighted_unifrac_pcoa_results.qza", "sample-metadata.tsv", "Site", azim=70, elev=20, figsize=(10, 10), show_legend=True)
-plt.tight_layout()
-plt.savefig('beta_3d_plot.png')
+api.beta_3d_plot('unweighted_unifrac_pcoa_results.qza',
+                 'sample-metadata.tsv',
+                 'body-site',
+                 figsize=(8, 8),
+                 show_legend=True,
+                 azim=60)
 ```
 
-[[images/beta_3d_plot.png]]
+[[images/beta_3d_plot-1.png]]
 
 # read_quality_plot <a name="read_quality_plot"></a>
 
