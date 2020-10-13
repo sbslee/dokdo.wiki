@@ -9,7 +9,7 @@
 
 # Introduction <a name="Introduction"></a>
 
-sdfsd
+This section describes select information and resources pertaining to microbiome bioinformatics that I find particularly useful.
 
 # Adapters and Primers <a name="Adapters-and-Primers"></a>
 
