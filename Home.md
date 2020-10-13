@@ -4,7 +4,7 @@
 * [Replicating the Examples](#Replicating-the-Examples)
 
 # Introduction <a name="Introduction"></a>
-Welcome to the dokdo wiki! [Dokdo](https://dokdo.mofa.go.kr/eng/) is the name of a beautiful small island of South Korea, located in East Sea.
+Welcome to the Wiki page for Dokdo! If you have never heard of the word 'Dokdo', it is the name of a beautiful small [island](https://dokdo.mofa.go.kr/eng/) of South Korea, located in East Sea. For some reason, I have always liked the word 'Dokdo', and I decided to use it to name the package because I got lazy.
 
 # Installation <a name="Installation"></a>
 
