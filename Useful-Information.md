@@ -4,7 +4,7 @@
 * [Alpha Diversity](#Alpha-Diversity)
 * [Beta Diversity](#Beta-Diversity)
     * [Bray-Curtis Dissimilarity](#Bray-Curtis-Dissimilarity)
-    * [UniFrac](#UniFrac)
+    * [UniFrac Distance](#UniFrac-Distance)
 * [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
 
 # Introduction <a name="Introduction"></a>
@@ -62,7 +62,7 @@ The Bray-Curtis dissimilarity is one of the most popular techniques for quantify
 
 <img src="images/bray-curtis.gif" height="50"/>
 
-## UniFrac <a name="UniFrac"></a>
+## UniFrac Distance <a name="UniFrac-Distance"></a>
 
 There are weighted (quantitative) and unweighted (qualitative) variants of UniFrac, where the former accounts for abundance of observed organisms, while the latter only considers their presence or absence.
 
