@@ -50,13 +50,15 @@ alpha_diversity_plot(significance, where, figsize=None, ax=None)
         Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-        
-    Example
-    -------
-    api.alpha_diversity_plot('shannon_group-significance.qzv', 'Site')
 ```
 
-[[images/alpha-diversity.png]]
+Below is the simplest example.
+
+```
+api.alpha_diversity_plot('faith-pd-group-significance.qzv', 'body-site', figsize=(8, 5))
+```
+
+[[images/alpha_diversity_plot-1.png]]
 
 # alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
