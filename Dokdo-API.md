@@ -434,14 +434,18 @@ denoising_stats_plot(stats, metadata, where, figsize=None, ax=None)
         Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    
-    Example
-    -------
-    api.denoising_stats_plot("denoising-stats.qza", "sample-metadata.tsv",
-                             "Site")
 ```
 
-[[images/denoising-stats-2.png]]
+Below is the simplest example.
+
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5))
+```
+
+[[images/denoising_stats_plot-1.png]]
 
 # paired_abundance_plot <a name="paired_abundance_plot"></a>
 
