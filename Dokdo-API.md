@@ -492,6 +492,19 @@ api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_m
 
 [[images/distance_matrix_plot-1.png]]
 
+We can display the distance between any two samples on top of the histogram using `pairs`. 
+
+```
+api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza',
+                         figsize=(6, 4),
+                         pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
+```
+
+[[images/distance_matrix_plot-2.png]]
+
+
+
+
 
 
 
