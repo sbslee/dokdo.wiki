@@ -245,6 +245,11 @@ api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
 
 [[images/beta_3d_plot-1.png]]
 
+
+
+
+
+
 # read_quality_plot <a name="read_quality_plot"></a>
 
 ```
@@ -262,13 +267,22 @@ read_quality_plot(demux, strand='forward', figsize=None, ax=None)
         Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    
-    Example
-    -------
-    api.read_quality_plot('demux.qzv', 'reverse')
 ```
 
-[[images/read_quality.png]]
+Below is the simplest example.
+
+[[images/read_quality_plot-1.png]]
+
+```
+fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(10, 6))
+
+api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'forward', ax=ax1)
+api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'reverse', ax=ax2)
+```
+
+
+
+
 
 # taxa_abundance_plot <a name="taxa_abundance_plot"></a>
 
