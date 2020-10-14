@@ -17,7 +17,7 @@ $ git clone https://github.com/sbslee/dokdo
 
 # Replicating the Examples <a name="Replicating-the-Examples"></a>
 
-If you wish to replicate some of the examples included in this Wiki page, first clone the Wiki repository and then go to `dokdo.wiki` > `examples`. There, you will find the codes (e.g. Jupyter Notebook) and the datasets that were used to create the examples.
+If you wish to replicate the examples included in this Wiki page, first clone the Wiki repository and then go to `dokdo.wiki` > `examples`. There, you will find the codes (e.g. Jupyter Notebook) and the datasets that were used to create the examples. FYI, the datasets are from various official QIIME 2 tutorials including [Moving Pictures](https://docs.qiime2.org/2020.8/tutorials/moving-pictures/) and [Atacama soil microbiome](https://docs.qiime2.org/2020.8/tutorials/atacama-soils/).
 
 ```
 $ git clone https://github.com/sbslee/dokdo.wiki
