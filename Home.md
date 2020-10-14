@@ -7,7 +7,7 @@
 
 Welcome to the Wiki page for Dokdo! If you have never heard of the word 'Dokdo', it is the name of a beautiful small [island](https://dokdo.mofa.go.kr/eng/) of South Korea, located in East Sea. For some reason, I have always liked the word 'Dokdo', and I decided to use it to name the package because I got lazy.
 
-Similar to QIIME 2, Dokdo can also be used with both command line interface (CLI) and application programming interface (API). Visit the 'Dokdo CLI' and 'Dokdo API' pages in the sidebar for more details. You can also click the 'QIIME 2 CLI' and 'QIIME 2 API' pages for my explanation for the commonly used QIIME 2 utilities. The 'Useful Information' page contains some of the basic concepts in microbiome bioinformatics. Finally, click the 'Common Issues' page for common technical issues and their solutions.
+Similar to QIIME 2, Dokdo can also be used with both command line interface (CLI) and application programming interface (API). Visit the 'Dokdo CLI' and 'Dokdo API' pages in the sidebar for more details. You can also click the 'QIIME 2 CLI' and 'QIIME 2 API' pages for my explanation of the commonly used QIIME 2 utilities. The 'Useful Information' page contains some of the basic concepts in microbiome bioinformatics. Finally, click the 'Common Issues' page for common technical issues and their solutions.
 
 # Installation <a name="Installation"></a>
 
