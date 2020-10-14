@@ -119,34 +119,36 @@ ancom_volcano_plot(ancom, figsize=None, ax=None)
 # beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata, where, s=80, remove=[], small=[], ax=None, figsize=None, show_legend=False, legend_loc='best')
+beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best')
     This method creates a 2D beta diversity plot.
+    
+    Under the hood, this method uses the seaborn.scatterplot method.
     
     Parameters
     ----------
     ordination : str
         Path to the artifact file from ordination (e.g. 
         bray_curtis_pcoa_results.qza).
-    metadata : str
-        Path to the sample-metadata.tsv file.
-    where : str
-        Column name of the sample metadata.
+    metadata : str or DataFrame
+        Path to the sample-metadata.tsv file or DataFrame.
+    hue : str, optional
+        Grouping variable that will produce points with different colors.
+    size : str, optional
+        Grouping variable that will produce points with different sizes.
+    style : str, optional
+        Grouping variable that will produce points with different markers.
     s : int, default: 80
         Marker size.
-    remove : list of str
-        Values in the column which should not be drawn when matached.
-    small : dict of str
-        Values in the column which should be drawn smaller when matached.
+    alpha : float, optional
+        Proportional opacity of the points.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple of float, optional
         Width, height in inches.
-    legend_short : bool
-        If true, only display the smallest taxa rank in the legend.
+    show_legend : bool, default: False
+        Show the legend.
     legend_loc : str
-        The location of the legend. Valid options include 'upper right', 
-        'upper left', etc. See the 'matplotlib.pyplot.legend' method for 
-        the complete list of options.
+        Legend location specified as in matplotlib.pyplot.legend.
 ```
 
 Below is the simplest example.
@@ -154,13 +156,44 @@ Below is the simplest example.
 ```
 api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  'moving-pictures-tutorial/sample-metadata.tsv',
-                 'body-site',
+                 hue='body-site',
                  figsize=(8, 8),
                  show_legend=True,
                  legend_loc='upper left')
 ```
 
-[[images/beta_2d_plot-1.png]]
+[[images/beta_2d_plot-A1.png]]
+
+We can simultaneously group the data points by `body-site` and `subject`.
+
+```
+api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
+                 'moving-pictures-tutorial/sample-metadata.tsv',
+                 hue='body-site',
+                 style='subject',
+                 figsize=(8, 8),
+                 show_legend=True,
+                 legend_loc='upper left')
+```
+
+[[images/beta_2d_plot-A2.png]]
+
+We can add one more grouping by `days-since-experiment-start`.
+
+```
+api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
+                 'moving-pictures-tutorial/sample-metadata.tsv',
+                 hue='body-site',
+                 style='subject',
+                 size='days-since-experiment-start',
+                 figsize=(8, 8),
+                 show_legend=True,
+                 legend_loc='upper left')
+```
+
+
+
+
 
 # beta_3d_plot <a name="beta_3d_plot"></a>
 
