@@ -31,6 +31,8 @@ import matplotlib.pyplot as plt
 %matplotlib inline
 ```
 
+Note that you should have `matplotlib` already installed in your environment because it is included in QIIME 2. The magic function `%matplotlib inline` sets the backend of `matplotlib` to the 'inline' backend. This means the output of plotting commands will be displayed inline within Jupyter Notebook.
+
 # alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
