@@ -60,6 +60,11 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 
 [[images/alpha_diversity_plot-1.png]]
 
+
+
+
+
+
 # alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
@@ -93,12 +98,18 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
 
 [[images/alpha_rarefaction_plot-1.png]]
 
+
+
+
+
+
+
 # ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
 ancom_volcano_plot(ancom, figsize=None, ax=None)
     This method creates an ANCOM volcano plot.
-        
+    
     Parameters
     ----------
     ancom : str
@@ -108,13 +119,20 @@ ancom_volcano_plot(ancom, figsize=None, ax=None)
         Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-        
-    Example
-    -------
-    api.ancom_volcano_plot('ancom-Site.qzv')
 ```
 
-[[images/ancom.png]]
+Below is the simplest example.
+
+```
+api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv', figsize=(8, 5))
+```
+
+[[images/ancom_volcano_plot-1.png]]
+
+
+
+
+
 
 # beta_2d_plot <a name="beta_2d_plot"></a>
 
@@ -436,8 +454,12 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_short=True)
 ```
 
-
 [[images/taxa_abundance_plot-7.png]]
+
+
+
+
+
 
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
@@ -460,13 +482,20 @@ distance_matrix_plot(distance_matrix, bins=100, pairs={}, figsize=None, ax=None)
         Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    
-    Example
-    -------
-    api.distance_matrix_plot('distance_matrix.qza')
 ```
 
-[[images/jaccard_distance.png]]
+Below is the simplest example.
+
+```
+api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza', figsize=(6, 4))
+```
+
+[[images/distance_matrix_plot-1.png]]
+
+
+
+
+
 
 # denoising_stats_plot <a name="denoising_stats_plot"></a>
 
