@@ -7,7 +7,7 @@
 
 Welcome to the Wiki page for Dokdo! If you have never heard of the word 'Dokdo', it is the name of a beautiful small [island](https://dokdo.mofa.go.kr/eng/) of South Korea, located in East Sea. For some reason, I have always liked the word 'Dokdo', and I decided to use it to name the package because I got lazy.
 
-Dokdo can be used with both command line interface (CLI) and application programming interface (API).
+Similar to QIIME 2, Dokdo can also be used with both command line interface (CLI) and application programming interface (API). Click the Dokdo CLI and API links in the sidebar for more details. You can also click the QIIME 2 CLI and API links for my explanation for the commonly used QIIME 2 commands (CLI) and methods (API).
 
 # Installation <a name="Installation"></a>
 
@@ -19,7 +19,7 @@ $ git clone https://github.com/sbslee/dokdo
 
 # Replicating the Examples <a name="Replicating-the-Examples"></a>
 
-If you wish to replicate the examples included in this Wiki page, first clone the Wiki repository and then go to `dokdo.wiki` > `examples`. There, you will find the codes (e.g. Jupyter Notebook) and the datasets that were used to create the examples. FYI, the datasets are from various official QIIME 2 tutorials including [Moving Pictures](https://docs.qiime2.org/2020.8/tutorials/moving-pictures/) and [Atacama soil microbiome](https://docs.qiime2.org/2020.8/tutorials/atacama-soils/).
+If you wish to replicate the examples included in this Wiki page, first clone the Wiki repository and then go to `dokdo.wiki` > `examples`. There, you will find the codes (e.g. Jupyter Notebook) and the datasets that were used to create the examples. FYI, the datasets were downloaded from various official QIIME 2 tutorials, including [Moving Pictures](https://docs.qiime2.org/2020.8/tutorials/moving-pictures/) and [Atacama soil microbiome](https://docs.qiime2.org/2020.8/tutorials/atacama-soils/).
 
 ```
 $ git clone https://github.com/sbslee/dokdo.wiki
