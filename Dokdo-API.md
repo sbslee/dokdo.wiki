@@ -191,6 +191,10 @@ api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  legend_loc='upper left')
 ```
 
+[[images/beta_2d_plot-A3.png]]
+
+
+
 
 
 
