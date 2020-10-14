@@ -7,6 +7,8 @@
 
 Welcome to the Wiki page for Dokdo! If you have never heard of the word 'Dokdo', it is the name of a beautiful small [island](https://dokdo.mofa.go.kr/eng/) of South Korea, located in East Sea. For some reason, I have always liked the word 'Dokdo', and I decided to use it to name the package because I got lazy.
 
+Dokdo can be used with both command line interface (CLI) and application programming interface (API).
+
 # Installation <a name="Installation"></a>
 
 No installation is necessary. Simply clone the Dokdo repository and off you go!
