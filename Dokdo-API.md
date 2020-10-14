@@ -466,7 +466,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
-distance_matrix_plot(distance_matrix, bins=100, pairs={}, figsize=None, ax=None)
+distance_matrix_plot(distance_matrix, bins=100, pairs=None, figsize=None, ax=None)
     This method creates a histogram from a distance matrix.
     
     Parameters
@@ -477,9 +477,8 @@ distance_matrix_plot(distance_matrix, bins=100, pairs={}, figsize=None, ax=None)
          jaccard' command.
     bins : int, optional
         Number of bins to be displayed.
-    pairs : dict of str to list of str, optional
-        Dictionary of sample pairs to be shown in red vertical lines. Keys 
-        do not matter, but values have to be a list of two sample IDs.
+    pairs : list, optional
+        List of sample pairs to be shown in red vertical lines.
     figsize : tuple of float, optional
         Width, height in inches.
     ax : matplotlib Axes, optional
