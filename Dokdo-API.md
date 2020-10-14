@@ -494,7 +494,7 @@ api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_m
 
 [[images/distance_matrix_plot-A1.png]]
 
-We can display the distance between any two samples on top of the histogram using `pairs`. 
+We can separately indicate the distance between any two samples on top of the histogram using `pairs`. 
 
 ```
 api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza',
