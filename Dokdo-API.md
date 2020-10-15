@@ -344,7 +344,7 @@ api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'r
 # taxa_abundance_plot <a name="taxa_abundance_plot"></a>
 
 ```
-taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', csv_file=None, sort_by_names=False, colors=[], hide_labels=False, label_columns=[])
+taxa_abundance_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_labels=False, label_columns=[], orders={})
     This method creates a taxa abundance plot.
     
     Parameters
@@ -358,37 +358,38 @@ taxa_abundance_plot(taxa, level=1, by=[], figsize=None, ax=None, width=0.8, coun
         sort the samples by their name, in addition to other column name(s) 
         that may have been provided. If multiple items are provided, sorting 
         will occur by the order of the items.
-    figsize : tuple of float, optional
-        Width, height in inches.
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple of float, optional
+        Width, height in inches.
     width : float
         The width of the bars.
-    count : int
-        Number of taxa to display. When 0, display all.
-    exclude_samples : dict of str to list of str
+    count : int, default: 0
+        The number of taxa to display. When 0, display all.
+    exclude_samples : dict
         Dictionary of column name(s) to list(s) of column value(s) to use to 
         exclude samples.
-    exclude_taxa : list of str
-        List of taxa names to be excluded when matched. Case insenstivie.
-    show_legend : bool
+    exclude_taxa : list
+        The taxa names to be excluded when matched. Case insenstivie.
+    show_legend : bool, default: False
         Show the legend.
     legend_short : bool
         If true, only display the smallest taxa rank in the legend.
-    legend_loc : str
-        The location of the legend. Valid options include 'upper right', 
-        'upper left', etc. See the 'matplotlib.pyplot.legend' method for 
-        the complete list of options.
-    csv_file : str, optional
-        The path to the csv file.
+    legend_loc : str, default: 'best'
+        Legend location specified as in matplotlib.pyplot.legend.
     sort_by_names : bool
         If true, sort the columns (i.e. species) to be displayed by name.
-    colors : list of str
-        The list of colors for each column.
+    colors : list
+        The bar colors.
     hide_labels : bool, default: False
         Hide all the x-axis labels.
     label_columns : list
         The column names to be used as the x-axis labels.
+    orders : dict
+        Dictionary of {column1: [element1, element2, ...], column2: 
+        [element1, element2...], ...} to indicate the order of items. Used to 
+        sort the sampels by the user-specified order instead of ordering 
+        numerically or alphabetically.
 ```
 
 Below is the simplest example.
@@ -400,7 +401,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_loc='upper right')
 ```
 
-[[images/taxa_abundance_plot-1.png]]
+[[images/taxa_abundance_plot-A1.png]]
 
 We can increase the taxonomic rank to species by setting `level=7`.
 
@@ -410,7 +411,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         level=7)
 ```
 
-[[images/taxa_abundance_plot-2.png]]
+[[images/taxa_abundance_plot-A2.png]]
 
 We can only display the top eight most abundant species with `count=8`.
 
@@ -424,7 +425,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-3.png]]
+[[images/taxa_abundance_plot-A3.png]]
 
 To sort the samples by body-site, use `by=['body-site']`.
 
@@ -439,7 +440,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-4.png]]
+[[images/taxa_abundance_plot-A4.png]]
 
 We can replace the x-axis labels with the `label_columns` option.
 
@@ -456,9 +457,27 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-5.png]]
+[[images/taxa_abundance_plot-A5.png]]
+
+If you want to sort the samples in a certain order instead of ordering numerically or alphabetically, use the `orders` option.
+
+```
+api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                        label_columns=['body-site'],
+                        by=['body-site'],
+                        width=0.9,
+                        figsize=(10, 5),
+                        level=7,
+                        count=8,
+                        show_legend=True,
+                        legend_loc='upper right',
+                        legend_short=True,
+                        orders={'body-site': ['tongue', 'gut', 'left palm', 'right palm']})
+```
 
 We can only display the 'gut' and 'tongue' samples with `exclude_samples={'body-site': ['gut', 'tongue']}`.
+
+[[images/taxa_abundance_plot-A6.png]]
 
 ```
 api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
@@ -474,7 +493,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-6.png]]
+[[images/taxa_abundance_plot-A7.png]]
 
 We can also control the bar colors with the `colors` option.
 
@@ -493,7 +512,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-7.png]]
+[[images/taxa_abundance_plot-A8.png]]
 
 
 
