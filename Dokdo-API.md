@@ -74,7 +74,7 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 # alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
-alpha_rarefaction_plot(rarefaction, where, metric='shannon', figsize=None, ax=None)
+alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, show_legend=False, legend_loc='best', legend_ncol=1)
     This method creates an alpha rarefaction plot.
     
     Parameters
@@ -82,15 +82,20 @@ alpha_rarefaction_plot(rarefaction, where, metric='shannon', figsize=None, ax=No
     rarefaction : str
         Path to the visualization file from the 'qiime diversity 
         alpha-rarefaction' command.
-    where : str
-        Column name of the sample metadata.
+    hue : str, default: 'sample-id'
+        Grouping variable that will produce lines with different colors.
     metric : str, default: 'shannon'
-        Desired diversity metric to be displayed (either 'observed_features', 
-        'faith_pd' or 'shannon').
-    figsize : tuple of float, optional
-        Width, height in inches.
+        Diversity metric ('shannon', 'observed_features', or 'faith_pd').
     ax : matplotlib Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple of float, optional
+        Width, height in inches.
+    show_legend : bool, default: False
+        Show the legend.
+    legend_loc : str, default: 'best'
+        Legend location specified as in matplotlib.pyplot.legend.
+    legend_ncol : int, default: 1
+        The number of columns that the legend has.
 ```
 
 Below is a simple example.
