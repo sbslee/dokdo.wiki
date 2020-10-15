@@ -475,9 +475,9 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         orders={'body-site': ['tongue', 'gut', 'left palm', 'right palm']})
 ```
 
-We can only display the 'gut' and 'tongue' samples with `exclude_samples={'body-site': ['gut', 'tongue']}`.
-
 [[images/taxa_abundance_plot-A6.png]]
+
+We can only display the 'gut' and 'tongue' samples with `exclude_samples={'body-site': ['gut', 'tongue']}`.
 
 ```
 api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
