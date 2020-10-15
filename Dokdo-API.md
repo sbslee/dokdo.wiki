@@ -67,6 +67,10 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 
 
 
+
+
+
+
 # alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
@@ -89,16 +93,44 @@ alpha_rarefaction_plot(rarefaction, where, metric='shannon', figsize=None, ax=No
         Axes object to draw the plot onto, otherwise uses the current Axes.
 ```
 
-Below is the simplest example.
+Below is a simple example.
 
 ```
 api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
-                           'body-site',
-                           metric='observed_features',
-                           figsize=(8, 6))
+                           figsize=(9, 7),
+                           show_legend=True,
+                           legend_ncol=5)
 ```
 
-[[images/alpha_rarefaction_plot-1.png]]
+[[images/alpha_rarefaction_plot-A1.png]]
+
+We can use observed ASV frequencies as the y-axis instead of Shannon Index with `metric='observed_features'`.
+
+```
+api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
+                           metric='observed_features',
+                           figsize=(9, 7))
+```
+
+[[images/alpha_rarefaction_plot-A2.png]]
+
+We can also group the samples by body-site.
+
+```
+api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
+                           hue='body-site',
+                           metric='observed_features',
+                           figsize=(9, 7),
+                           show_legend=True)
+```
+
+[[images/alpha_rarefaction_plot-A3.png]]
+
+
+
+
+
+
 
 
 
