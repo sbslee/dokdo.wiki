@@ -456,7 +456,7 @@ We can change the x-axis labels to include sample metadata with the `label_colum
 
 ```
 api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                        label_columns=['body-site'],
+                        label_columns=['body-site', 'sample-id'],
                         by=['body-site'],
                         width=0.9,
                         figsize=(10, 5),
@@ -473,7 +473,7 @@ If you want to sort the samples in a certain order instead of ordering numerical
 
 ```
 api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                        label_columns=['body-site'],
+                        label_columns=['body-site', 'sample-id'],
                         by=['body-site'],
                         width=0.9,
                         figsize=(10, 5),
@@ -492,7 +492,7 @@ We can only display the 'gut' and 'tongue' samples with `exclude_samples={'body-
 ```
 api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         exclude_samples={'body-site': ['gut', 'tongue']},
-                        label_columns=['body-site'],
+                        label_columns=['body-site', 'sample-id'],
                         by=['body-site'],
                         width=0.9,
                         figsize=(10, 5),
@@ -511,7 +511,7 @@ We can also control the bar colors with the `colors` option.
 api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         colors=['tab:blue', 'tab:orange', 'tab:gray'],
                         exclude_samples={'body-site': ['gut', 'tongue']},
-                        label_columns=['body-site'],
+                        label_columns=['body-site', 'sample-id'],
                         by=['body-site'],
                         width=0.9,
                         figsize=(10, 5),
