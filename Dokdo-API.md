@@ -341,6 +341,16 @@ api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'r
 
 
 
+
+
+
+
+
+
+
+
+
+
 # taxa_abundance_plot <a name="taxa_abundance_plot"></a>
 
 ```
@@ -401,7 +411,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_loc='upper right')
 ```
 
-[[images/taxa_abundance_plot-A1.png]]
+[[images/taxa_abundance_plot-1.png]]
 
 We can increase the taxonomic rank to species by setting `level=7`.
 
@@ -411,7 +421,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         level=7)
 ```
 
-[[images/taxa_abundance_plot-A2.png]]
+[[images/taxa_abundance_plot-2.png]]
 
 We can only display the top eight most abundant species with `count=8`.
 
@@ -425,7 +435,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-A3.png]]
+[[images/taxa_abundance_plot-3.png]]
 
 To sort the samples by body-site, use `by=['body-site']`.
 
@@ -440,9 +450,9 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-A4.png]]
+[[images/taxa_abundance_plot-4.png]]
 
-We can replace the x-axis labels with the `label_columns` option.
+We can change the x-axis labels to include sample metadata with the `label_columns` option.
 
 ```
 api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
@@ -457,7 +467,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-A5.png]]
+[[images/taxa_abundance_plot-5.png]]
 
 If you want to sort the samples in a certain order instead of ordering numerically or alphabetically, use the `orders` option.
 
@@ -475,7 +485,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         orders={'body-site': ['tongue', 'gut', 'left palm', 'right palm']})
 ```
 
-[[images/taxa_abundance_plot-A6.png]]
+[[images/taxa_abundance_plot-6.png]]
 
 We can only display the 'gut' and 'tongue' samples with `exclude_samples={'body-site': ['gut', 'tongue']}`.
 
@@ -493,7 +503,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-A7.png]]
+[[images/taxa_abundance_plot-7.png]]
 
 We can also control the bar colors with the `colors` option.
 
@@ -512,7 +522,7 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                         legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-A8.png]]
+[[images/taxa_abundance_plot-8.png]]
 
 
 
@@ -558,6 +568,15 @@ api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_m
 ```
 
 [[images/distance_matrix_plot-A2.png]]
+
+
+
+
+
+
+
+
+
 
 
 
