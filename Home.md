@@ -15,13 +15,13 @@ Similar to QIIME 2, Dokdo can also be used with both command line interface (CLI
 
 # Package Purpose <a name="Package-Purpose"></a>
 
-QIIME 2 is one of the most well-documented and easy-to-use tools I have worked with. I also love the QIIME 2 community which is supportive and respectful to each other. There is no doubt that QIIME 2 is superb for beginners to get started with microbiome bioinformatics for its ease of usage.
+QIIME 2 is one of the most well-documented and easy-to-use tools I have worked with. I also love the QIIME 2 community which is supportive and respectful to one another. There is no doubt that QIIME 2 is superb for beginners to get started with microbiome bioinformatics for its ease of usage.
 
-That being said, I wrote the Dokdo package for the following reasons:
+That being said, I wrote the Dokdo package for advanced QIIME 2 users to:
 
-1. To make publication-quality figures using the output files from QIIME 2.
-2. To perform secondary analyses that are not supported by QIIME 2 or its existing plugins.
-3. To automatically create some of the input files for QIIME 2 (e.g. a manifest file or a sample-metadata file).
+1. Make publication-quality figures using the output files from QIIME 2.
+2. Perform secondary analyses that are not supported by QIIME 2 or its existing plugins.
+3. Create input files for QIIME 2 (e.g. a manifest file or a sample-metadata file).
 
 # Package Name <a name="Package-Name"></a>
 
