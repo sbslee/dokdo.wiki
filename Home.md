@@ -11,7 +11,7 @@ Welcome to the Wiki page for Dokdo!
 
 Dokdo is a lightweight Python package for microbiome sequencing analysis, which can be used as a command line tool and as a Python module. Dokdo is designed to be used with [QIIME 2](https://qiime2.org/), a powerful community-developed platform for microbiome bioinformatics.
 
-Similar to QIIME 2, Dokdo can also be used with both command line interface (CLI) and application programming interface (API). Visit the 'Dokdo CLI' and 'Dokdo API' pages in the sidebar for more details. You can also click the 'QIIME 2 CLI' and 'QIIME 2 API' pages for my explanation of the commonly used QIIME 2 utilities. The 'Useful Information' page contains some of the most basic concepts in microbiome bioinformatics, which could be informative for beginners. Finally, click the 'Common Issues' page for common technical issues and their solutions.
+Similar to QIIME 2, Dokdo can also be used with both command line interface (CLI) and application programming interface (API). Visit the 'Dokdo CLI' and 'Dokdo API' pages in the sidebar for more details. You can also click the 'QIIME 2 CLI' and 'QIIME 2 API' pages for my explanation of the commonly used QIIME 2 utilities. The 'Useful Information' page contains some of the most basic concepts in microbiome bioinformatics, which could be informative for beginners. Finally, click the 'Common Issues' page for common technical issues related to QIIME 2 and their solutions.
 
 # Package Purpose <a name="Package-Purpose"></a>
 
@@ -22,6 +22,7 @@ That being said, I wrote the Dokdo package for advanced QIIME 2 users to:
 1. Make publication-quality figures in [Jupyter Notebook](https://jupyter.org/) using the output files from QIIME 2. Note that QIIME 2 already provides ways to create high-quality figures with visualization data files (.qzv files). Those files are excellent at allowing the user to interactively explore the data; however, they are not optimized for presentation (e.g. PowerPoint or publication). Moreover, once created, those visualization files cannot be modified to, for example, make a subset of the samples. Therefore, the user would have to go way back, perform sample filtration, redo the analysis, and create a new visualization file again, which can be burdensome and time-consuming. With the Dokdo API, the user can directly manipulate a given visualization file to make necessary figures.
 2. Perform secondary analyses that are not supported by QIIME 2 or its existing plugins.
 3. Create input files for QIIME 2 (e.g. a manifest file or a sample-metadata file).
+4. Create convenience or pipeline commands that combine several QIIME 2 methods.
 
 # Package Name <a name="Package-Name"></a>
 
