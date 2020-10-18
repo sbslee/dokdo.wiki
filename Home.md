@@ -1,5 +1,6 @@
 # Table of Contents
 * [Introduction](#Introduction)
+* [Package Purpose](#Package-Purpose)
 * [Package Name](#Package-Name)
 * [Installation](#Installation)
 * [Replicating the Examples](#Replicating-the-Examples)
@@ -11,6 +12,10 @@ Welcome to the Wiki page for Dokdo!
 Dokdo is a lightweight Python package for microbiome sequencing analysis, which can be used as a command line tool and as a Python module. Dokdo is designed to be used with [QIIME 2](https://qiime2.org/), a powerful community-developed platform for microbiome bioinformatics.
 
 Similar to QIIME 2, Dokdo can also be used with both command line interface (CLI) and application programming interface (API). Visit the 'Dokdo CLI' and 'Dokdo API' pages in the sidebar for more details. You can also click the 'QIIME 2 CLI' and 'QIIME 2 API' pages for my explanation of the commonly used QIIME 2 utilities. The 'Useful Information' page contains some of the most basic concepts in microbiome bioinformatics, which could be informative for beginners. Finally, click the 'Common Issues' page for common technical issues and their solutions.
+
+# Package Purpose <a name="Package-Purpose"></a>
+
+QIIME 2 is one of the most well-documented and easy-to-use tools I have worked with. I also love the QIIME 2 community which is supportive and respectful to each other.
 
 # Package Name <a name="Package-Name"></a>
 
