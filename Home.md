@@ -15,7 +15,9 @@ Similar to QIIME 2, Dokdo can also be used with both command line interface (CLI
 
 # Package Purpose <a name="Package-Purpose"></a>
 
-QIIME 2 is one of the most well-documented and easy-to-use tools I have worked with. I also love the QIIME 2 community which is supportive and respectful to each other.
+QIIME 2 is one of the most well-documented and easy-to-use tools I have worked with. I also love the QIIME 2 community which is supportive and respectful to each other. There is no doubt that QIIME 2 is superb for beginners to get started with microbiome bioinformatics for its ease of usage.
+
+That being said, I wrote the Dokdo package because I noticed that while QIIME 2 is superb for beginners to get started with microbiome bioinformatics for its ease of usage, it is sometimes difficult to make things automated or 
 
 # Package Name <a name="Package-Name"></a>
 
