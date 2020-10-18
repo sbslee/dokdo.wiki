@@ -155,6 +155,8 @@ qiime diversity beta-rarefaction \
 
 # Differential Abundance <a name="Differential-Abundance"></a>
 
+<img src="images/ancom-null-hypothesis.gif" height="100"/>
+
 ```
 qiime feature-table filter-samples \
 --i-table table.qza \
