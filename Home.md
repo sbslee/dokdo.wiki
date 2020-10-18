@@ -19,7 +19,7 @@ QIIME 2 is one of the most well-documented and easy-to-use tools I have worked w
 
 That being said, I wrote the Dokdo package for advanced QIIME 2 users to:
 
-1. Make publication-quality figures using the output files from QIIME 2.
+1. Make publication-quality figures in [Jupyter Notebook](https://jupyter.org/) using the output files from QIIME 2.
 2. Perform secondary analyses that are not supported by QIIME 2 or its existing plugins.
 3. Create input files for QIIME 2 (e.g. a manifest file or a sample-metadata file).
 
