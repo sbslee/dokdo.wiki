@@ -161,7 +161,9 @@ This [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) by J
 
 <img src="images/ancom-null-hypothesis.gif" height="70"/>
 
-where *x<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *x*, *x<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *x*, *y<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *y*, *y<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *y*. Then, the W value is just a count of the number of times *H<sub>0(ij)</sub>* is rejected for the *i<sup></sup>* species. So if you 
+where *x<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *x*, *x<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *x*, *y<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *y*, *y<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *y*. Then, the W value is just a count of the number of times *H<sub>0(ij)</sub>* is rejected for the *i<sup>th</sup>* species.
+
+So if you have 1000 species, and W=60 for OTU *k*, then *H<sub>0k</sub>* is rejected 60 times. This basically means that the ratio OTU *k* and 60 other species were detected to be significantly different across the *x* and *y* groups.
 
 ```
 qiime feature-table filter-samples \
