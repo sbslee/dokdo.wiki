@@ -27,11 +27,14 @@ This page is in progress.
 
 ```
 from qiime2 import Artifact
+from qiime2 import Metadata
 from qiime2.plugins import feature_table
 
-rarefy_result = feature_table.methods.rarefy(table=Artifact.load('moving-pictures-tutorial/table.qza'),
-                                             sampling_depth=1103)
-rarefy_result.rarefied_table.save('moving-pictures-tutorial/rarefied-table.qza')
+filter_result = feature_table.methods.filter_samples(table=Artifact.load('moving-pictures-tutorial/table.qza'),
+                                                     metadata=Metadata.load('moving-pictures-tutorial/sample-metadata.tsv'),
+                                                     where="[subject]='subject-1'")
+
+filtered_table = filter_result.filtered_table
 ```
 
 
@@ -49,6 +52,7 @@ rarefy_result.rarefied_table.save('moving-pictures-tutorial/rarefied-table.qza')
 # Rarefy ASV Table <a name="Rarefy-ASV-Table"><a/>
 
 ```
+from qiime2 import Artifact
 from qiime2.plugins import feature_table
 
 rarefy_result = feature_table.methods.rarefy(table=Artifact.load('moving-pictures-tutorial/table.qza'),
