@@ -161,7 +161,7 @@ This [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) in Q
 
 <img src="images/ancom-null-hypothesis.gif" height="70"/>
 
-where *x<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *x*, *x<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *x*
+where *x<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *x*, *x<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *y*, *y<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *y*, *x<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *y*. Then, the W value is just a count of the number of times *H<sub>0(ij)</sub>* is rejected for the *i<sup></sup>* species.
 
 ```
 qiime feature-table filter-samples \
