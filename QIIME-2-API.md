@@ -38,12 +38,42 @@ filter_result = feature_table.methods.filter_samples(table=Artifact.load('table.
 filtered_table = filter_result.filtered_table
 ```
 
+
+
+
+
+
+
+
+
+
+
+
+
 # Rarefy ASV Table <a name="Rarefy-ASV-Table"><a/>
 
 ```
-rarefy_result = feature_table.methods.rarefy(table=unrarefied_table, sampling_depth=100)
-rarefied_table = rarefy_result.rarefied_table
+from qiime2.plugins import feature_table
+
+rarefy_result = feature_table.methods.rarefy(table=Artifact.load('moving-pictures-tutorial/table.qza'),
+                                             sampling_depth=1103)
+rarefy_result.rarefied_table.save('moving-pictures-tutorial/rarefied-table.qza')
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Compute Distance Matrix <a name="Compute-Distance-Matrix"><a/>
 
@@ -60,13 +90,53 @@ df = pd.read_table(f'{t.name}/distance-matrix.tsv', index_col=0)
 dist = sb.stats.distance.DistanceMatrix(df, ids=df.columns)
 ```
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Visualize Ordination <a name="Visualize-Ordination"><a/>
 
 ```
+from qiime2 import Artifact
+from qiime2 import Metadata
+from qiime2.plugins import diversity
+from qiime2.plugins import diversity_lib
+from qiime2.plugins import emperor
+
+rarefied_table = Artifact.load('moving-pictures-tutorial/rarefied-table.qza')
+metadata = Metadata.load('moving-pictures-tutorial/sample-metadata.tsv')
+phylogeny = Artifact.load('moving-pictures-tutorial/rooted-tree.qza')
+
+distance_matrix_result = diversity_lib.methods.jaccard(table=rarefied_table)
+# distance_matrix_result = diversity_lib.methods.bray_curtis(table=rarefied_table)
+# distance_matrix_result = diversity_lib.methods.unweighted_unifrac(table=rarefied_table, phylogeny=phylogeny)
+# distance_matrix_result = diversity_lib.methods.weighted_unifrac(table=rarefied_table, phylogeny=phylogeny)
+
 pcoa_result = diversity.methods.pcoa(distance_matrix=distance_matrix_result.distance_matrix)
+
 emperor_result = emperor.visualizers.plot(pcoa=pcoa_result.pcoa, metadata=metadata)
 emperor_result.visualization
 ```
+
+
+
+
+
+
+
 
 
 

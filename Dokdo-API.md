@@ -71,6 +71,15 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 
 
 
+
+
+
+
+
+
+
+
+
 # alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
@@ -80,7 +89,7 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
     Parameters
     ----------
     rarefaction : str or qiime2.sdk.results.Results
-        Visualization file or result object from alpha rarefaction.
+        Visualization file or Results object from alpha rarefaction.
     hue : str, default: 'sample-id'
         Grouping variable that will produce lines with different colors.
     metric : str, default: 'shannon'
@@ -186,15 +195,12 @@ api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv', figsize=(8,
 beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best')
     This method creates a 2D beta diversity plot.
     
-    Under the hood, this method uses the seaborn.scatterplot method.
-    
     Parameters
     ----------
-    ordination : str
-        Path to the artifact file from ordination (e.g. 
-        bray_curtis_pcoa_results.qza).
-    metadata : str or DataFrame
-        Path to the sample-metadata.tsv file or DataFrame.
+    ordination : str or qiime2.sdk.results.Results
+        Artifact file or Results object from ordination.
+    metadata : str, pd.DataFrame, or qiime2.metadata.metadata.Metadata
+        Metadata file, DataFrame object, or Metadata object.
     hue : str, optional
         Grouping variable that will produce points with different colors.
     size : str, optional
@@ -211,7 +217,7 @@ beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=
         Width, height in inches.
     show_legend : bool, default: False
         Show the legend.
-    legend_loc : str
+    legend_loc : str, default: 'best'
         Legend location specified as in matplotlib.pyplot.legend.
 ```
 
@@ -256,6 +262,28 @@ api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
 ```
 
 [[images/beta_2d_plot-A3.png]]
+
+If you use QIIME 2 API to perform ordination, you can directly supply the Results object (`pcoa_result`) as shown below. Click [here](QIIME-2-API#visualize-ordination-) to learn how to create such Results objects.
+
+```
+api.beta_2d_plot(pcoa_result,
+                 metadata=metadata,
+                 hue='body-site',
+                 figsize=(8, 8),
+                 show_legend=True)
+```
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
