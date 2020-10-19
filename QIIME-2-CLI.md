@@ -157,11 +157,11 @@ qiime diversity beta-rarefaction \
 
 In QIIME 2, differential abundance analysis is performed by ANCOM, which stands for analysis of composition of microbiomes.
 
-This [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) in QIIME 2 Forum gives a great summary of ANCOM.
+This [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) by Jamie Morton in QIIME 2 Forum gives a great summary of ANCOM:
 
 <img src="images/ancom-null-hypothesis.gif" height="70"/>
 
-where *x<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *x*, *x<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *y*, *y<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *y*, *x<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *y*. Then, the W value is just a count of the number of times *H<sub>0(ij)</sub>* is rejected for the *i<sup></sup>* species.
+where *x<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *x*, *x<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *x*, *y<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *y*, *y<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *y*. Then, the W value is just a count of the number of times *H<sub>0(ij)</sub>* is rejected for the *i<sup></sup>* species. So if you 
 
 ```
 qiime feature-table filter-samples \
