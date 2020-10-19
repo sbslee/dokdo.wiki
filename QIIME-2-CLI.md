@@ -157,7 +157,9 @@ qiime diversity beta-rarefaction \
 
 In QIIME 2, differential abundance analysis is performed by ANCOM, which stands for analysis of composition of microbiomes.
 
-This [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) by Jamie Morton in QIIME 2 Forum gives a great summary of ANCOM:
+This [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) by Jamie Morton in QIIME 2 Forum gives a great summary of ANCOM (I am just copying and pasting below):
+
+The W value is essentially a count of the number of sub-hypotheses that have passed for a given species. Underneath the hood, ANCOM is just running bunch of pairwise tests. Each sub-hypothesis is structured something like follows (for the 2 class case).
 
 <img src="images/ancom-null-hypothesis.gif" height="70"/>
 
