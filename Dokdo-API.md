@@ -12,6 +12,12 @@
 * [denoising_stats_plot](#denoising_stats_plot)
 * [paired_abundance_plot](#paired_abundance_plot)
 
+
+
+
+
+
+
 # Introduction
 
 This section describes Dokdo API, which is designed to be used within Jupyter Notebook. Make sure your notebook is open within a conda environment with QIIME 2.
@@ -33,12 +39,24 @@ import matplotlib.pyplot as plt
 
 Note that you should have `matplotlib` already installed in your environment because it is included in QIIME 2. The magic function `%matplotlib inline` sets the backend of `matplotlib` to the 'inline' backend. This means the output of plotting commands will be displayed inline within Jupyter Notebook.
 
+
+
+
+
+
+
+
+
+
+
+
+
 # alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
 alpha_diversity_plot(significance, where, figsize=None, ax=None)
     This method creates an alpha diversity plot.
-        
+    
     Parameters
     ----------
     significance : str
@@ -48,7 +66,7 @@ alpha_diversity_plot(significance, where, figsize=None, ax=None)
         Column name to be used for the x-axis.
     figsize : tuple of float, optional
         Width, height in inches.
-    ax : matplotlib Axes, optional
+    ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
 ```
 
@@ -80,6 +98,12 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 
 
 
+
+
+
+
+
+
 # alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
@@ -88,13 +112,13 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
     
     Parameters
     ----------
-    rarefaction : str or qiime2.sdk.results.Results
-        Visualization file or Results object from alpha rarefaction.
+    rarefaction : str or qiime2.sdk.result.Visualization
+        Visualization file or object from alpha rarefaction.
     hue : str, default: 'sample-id'
         Grouping variable that will produce lines with different colors.
     metric : str, default: 'shannon'
         Diversity metric ('shannon', 'observed_features', or 'faith_pd').
-    ax : matplotlib Axes, optional
+    ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple of float, optional
         Width, height in inches.
@@ -139,15 +163,20 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
 
 [[images/alpha_rarefaction_plot-A3.png]]
 
-If you use QIIME 2 API to perform alpha rarefaction, you can directly supply the Results object (`alpha_rarefaction_result`) as shown below. Click [here](QIIME-2-API#alpha-rarefaction-) to learn how to create such Results objects.
+If you used QIIME 2 API to perform alpha rarefaction, you can directly supply the Visualization object (`rarefaction`) as shown below. Click [here](QIIME-2-CLI#alpha-rarefaction-) to learn how to create such Visualization objects.
 
 ```
-api.alpha_rarefaction_plot(alpha_rarefaction_result,
+api.alpha_rarefaction_plot(rarefaction,
                            hue='body-site',
                            metric='observed_features',
                            figsize=(9, 7),
                            show_legend=True)
 ```
+
+
+
+
+
 
 
 
@@ -172,7 +201,7 @@ ancom_volcano_plot(ancom, figsize=None, ax=None)
         command.
     figsize : tuple of float, optional
         Width, height in inches.
-    ax : matplotlib Axes, optional
+    ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
 ```
 
@@ -189,6 +218,23 @@ api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv', figsize=(8,
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
@@ -197,9 +243,9 @@ beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=
     
     Parameters
     ----------
-    ordination : str or qiime2.sdk.results.Results
-        Artifact file or Results object from ordination.
-    metadata : str, pd.DataFrame, or qiime2.metadata.metadata.Metadata
+    ordination : str or qiime2.sdk.result.Artifact
+        Artifact file or object from ordination.
+    metadata : str, pandas.DataFrame, or qiime2.metadata.metadata.Metadata
         Metadata file, DataFrame object, or Metadata object.
     hue : str, optional
         Grouping variable that will produce points with different colors.
@@ -211,7 +257,7 @@ beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=
         Marker size.
     alpha : float, optional
         Proportional opacity of the points.
-    ax : matplotlib Axes, optional
+    ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple of float, optional
         Width, height in inches.
@@ -266,7 +312,7 @@ api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
 If you use QIIME 2 API to perform ordination, you can directly supply the Results object (`pcoa_result`) as shown below. Click [here](QIIME-2-API#visualize-ordination-) to learn how to create such Results objects.
 
 ```
-api.beta_2d_plot(pcoa_result,
+api.beta_2d_plot(pcoa,
                  metadata=metadata,
                  hue='body-site',
                  figsize=(8, 8),
@@ -314,14 +360,13 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, figsize=None,
         Marker size.
     figsize : tuple of float, optional
         Width, height in inches.
-    ax : matplotlib Axes, optional
+    ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    legend_short : bool
-        If true, only display the smallest taxa rank in the legend.
-    legend_loc : str
-        The location of the legend. Valid options include 'upper right', 
-        'upper left', etc. See the 'matplotlib.pyplot.legend' method for 
-        the complete list of options.
+    show_legend : bool, default: False
+        Show the legend.
+    legend_loc : str, default: 'best'
+        Legend location specified as in matplotlib.pyplot.legend.
+
 ```
 
 Below is the simplest example.
@@ -336,6 +381,24 @@ api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
 ```
 
 [[images/beta_3d_plot-1.png]]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -357,7 +420,7 @@ read_quality_plot(demux, strand='forward', figsize=None, ax=None)
         Read strand to be displayed (either 'forward' or 'reverse').
     figsize : tuple of float, optional
         Width, height in inches.
-    ax : matplotlib Axes, optional
+    ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
 ```
 
@@ -371,6 +434,15 @@ fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(10, 6))
 api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'forward', ax=ax1)
 api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'reverse', ax=ax2)
 ```
+
+
+
+
+
+
+
+
+
 
 
 
@@ -403,7 +475,7 @@ taxa_abundance_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, coun
         sort the samples by their name, in addition to other column name(s) 
         that may have been provided. If multiple items are provided, sorting 
         will occur by the order of the items.
-    ax : matplotlib Axes, optional
+    ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple of float, optional
         Width, height in inches.
@@ -564,6 +636,32 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
@@ -572,17 +670,15 @@ distance_matrix_plot(distance_matrix, bins=100, pairs=None, figsize=None, ax=Non
     
     Parameters
     ----------
-    distance_matrix : str
-         Path to the artifact file from distance matrix computation. For 
-         example, it could be an artifact from the 'qiime diversity-lib 
-         jaccard' command.
+    distance_matrix : str or qiime2.sdk.result.Artifact
+         Artifact file or object from distance matrix computation.
     bins : int, optional
         Number of bins to be displayed.
     pairs : list, optional
         List of sample pairs to be shown in red vertical lines.
     figsize : tuple of float, optional
         Width, height in inches.
-    ax : matplotlib Axes, optional
+    ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
 ```
 
@@ -603,6 +699,20 @@ api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_m
 ```
 
 [[images/distance_matrix_plot-A2.png]]
+
+If you used QIIME 2 API to perform distance matrix computation, you can directly supply the Artifact object (`distance_matrix`) as shown below. Click [here](QIIME-2-API#compute-distance-matrix-) to learn how to create such Artifact objects.
+
+```
+api.distance_matrix_plot(distance_matrix,
+                         figsize=(6, 4),
+                         pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
+```
+
+
+
+
+
+
 
 
 
@@ -638,7 +748,7 @@ denoising_stats_plot(stats, metadata, where, figsize=None, ax=None)
         Column name of the sample metadata.
     figsize : tuple of float, optional
         Width, height in inches.
-    ax : matplotlib Axes, optional
+    ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
 ```
 
@@ -652,6 +762,33 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
 ```
 
 [[images/denoising_stats_plot-1.png]]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # paired_abundance_plot <a name="paired_abundance_plot"></a>
 
@@ -681,7 +818,7 @@ paired_abundance_plot(taxa, x, y, hue, level=1, by=[], exclude_samples={}, ax=No
     exclude_samples : dict of str to list of str
         Dictionary of column name(s) to list(s) of column value(s) to use to 
         exclude samples.
-    ax : matplotlib Axes, optional
+    ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple of float, optional
         Width, height in inches.
