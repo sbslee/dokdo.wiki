@@ -130,7 +130,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
 
 [[images/alpha_rarefaction_plot-A3.png]]
 
-If you use QIIME 2 API to perform alpha rarefaction, you can directly supply the Results object (`alpha_rarefaction_result`) as shown below. Click [here](QIIME-2-CLI#alpha-rarefaction-) to learn how to create such Results objects.
+If you use QIIME 2 API to perform alpha rarefaction, you can directly supply the Results object (`alpha_rarefaction_result`) as shown below. Click [here](QIIME-2-API#alpha-rarefaction-) to learn how to create such Results objects.
 
 ```
 api.alpha_rarefaction_plot(alpha_rarefaction_result,
