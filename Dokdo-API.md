@@ -163,7 +163,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
 
 [[images/alpha_rarefaction_plot-A3.png]]
 
-If you used QIIME 2 API to perform alpha rarefaction, you can directly supply the Visualization object (`rarefaction`) as shown below. Click [here](QIIME-2-CLI#alpha-rarefaction-) to learn how to create such Visualization objects.
+If you used QIIME 2 API to perform alpha rarefaction, you can directly supply the Visualization object (`rarefaction`) as shown below. Click [here](QIIME-2-API#alpha-rarefaction-) to learn how to create such Visualization objects.
 
 ```
 api.alpha_rarefaction_plot(rarefaction,
