@@ -167,6 +167,8 @@ where *x<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from sampl
 
 So if you have 1000 species, and W=60 for OTU *k*, then *H<sub>0k</sub>* is rejected 60 times. This basically means that the ratio OTU *k* and 60 other species were detected to be significantly different across the *x* and *y* groups.
 
+Note that the threshold for the W value is automatically determined. Assumption: only few ASVs (< 25%) are changing between the groups.
+
 ```
 qiime feature-table filter-samples \
 --i-table table.qza \
