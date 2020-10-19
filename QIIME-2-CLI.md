@@ -155,7 +155,7 @@ qiime diversity beta-rarefaction \
 
 # Differential Abundance <a name="Differential-Abundance"></a>
 
-In QIIME 2, differential abundance analysis is performed by ANCOM, which stands for analysis of composition of microbiomes.
+In QIIME 2, differential abundance analysis is performed by ANCOM (analysis of composition of microbiomes).
 
 This [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) by Jamie Morton in QIIME 2 Forum gives a great summary of ANCOM (I am just copying and pasting below):
 
