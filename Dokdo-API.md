@@ -79,9 +79,8 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
     
     Parameters
     ----------
-    rarefaction : str
-        Path to the visualization file from the 'qiime diversity 
-        alpha-rarefaction' command.
+    rarefaction : str or qiime2.sdk.results.Results
+        Visualization file or result object from alpha rarefaction.
     hue : str, default: 'sample-id'
         Grouping variable that will produce lines with different colors.
     metric : str, default: 'shannon'
@@ -131,7 +130,15 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
 
 [[images/alpha_rarefaction_plot-A3.png]]
 
+If you use QIIME 2 API to perform alpha rarefaction, you can directly supply the Results object (`alpha_rarefaction_result`) as shown below. Click [here](QIIME-2-CLI#alpha-rarefaction-) to learn how to create such Results objects.
 
+```
+api.alpha_rarefaction_plot(alpha_rarefaction_result,
+                           hue='body-site',
+                           metric='observed_features',
+                           figsize=(9, 7),
+                           show_legend=True)
+```
 
 
 
