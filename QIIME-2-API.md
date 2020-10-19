@@ -6,6 +6,7 @@
 * [Rarefy ASV Table](#Rarefy-ASV-Table)
 * [Compute Distance Matrix](#Compute-Distance-Matrix)
 * [Visualize Ordination](#Visualize-Ordination)
+* [Alpha Rarefaction](#Alpha-Rarefaction)
 
 # Introduction <a name="Introduction"></a>
 
@@ -66,3 +67,32 @@ pcoa_result = diversity.methods.pcoa(distance_matrix=distance_matrix_result.dist
 emperor_result = emperor.visualizers.plot(pcoa=pcoa_result.pcoa, metadata=metadata)
 emperor_result.visualization
 ```
+
+
+
+
+
+
+
+
+# Alpha Rarefaction <a name="Alpha-Rarefaction"><a/>
+
+```
+from qiime2 import Artifact
+from qiime2 import Metadata
+from qiime2.plugins import diversity
+
+alpha_rarefaction_result = diversity.visualizers.alpha_rarefaction(table=Artifact.load('table.qza'),
+                                                                   max_depth=5000,
+                                                                   metadata=Metadata.load('sample-metadata.tsv'))
+
+alpha_rarefaction_result.visualization.save('alpha-rarefaction.qzv')
+```
+
+If you do not include the `metadata` option, the visualization will only show sample-level results.
+
+
+
+
+
+
