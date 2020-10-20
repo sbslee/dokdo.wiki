@@ -631,9 +631,25 @@ api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 
 [[images/taxa_abundance_plot-8.png]]
 
+If you only want to include specific samples, use the `sample_names` option.
 
+```
+api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                        colors=['tab:blue', 'tab:orange', 'tab:gray'],
+                        exclude_samples={'body-site': ['gut', 'tongue']},
+                        label_columns=['body-site', 'sample-id'],
+                        by=['body-site'],
+                        width=0.9,
+                        figsize=(10, 5),
+                        level=7,
+                        count=3,
+                        show_legend=True,
+                        legend_loc='upper right',
+                        legend_short=True,
+                        sample_names=['L2S382', 'L4S112'])
+```
 
-
+[[images/taxa_abundance_plot-9.png]]
 
 
 
