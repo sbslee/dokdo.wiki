@@ -7,7 +7,8 @@
 * [beta_2d_plot](#beta_2d_plot)
 * [beta_3d_plot](#beta_3d_plot)
 * [read_quality_plot](#read_quality_plot)
-* [taxa_abundance_plot](#taxa_abundance_plot)
+* [taxa_abundance_bar_plot](#taxa_abundance_bar_plot)
+* [taxa_abundance_box_plot](#taxa_abundance_box_plot)
 * [distance_matrix_plot](#distance_matrix_plot)
 * [denoising_stats_plot](#denoising_stats_plot)
 * [paired_abundance_plot](#paired_abundance_plot)
@@ -458,10 +459,10 @@ api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'r
 
 
 
-# taxa_abundance_plot <a name="taxa_abundance_plot"></a>
+# taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_labels=False, label_columns=[], orders={})
+taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None)
     This method creates a taxa abundance plot.
     
     Parameters
@@ -498,8 +499,10 @@ taxa_abundance_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, coun
         If true, sort the columns (i.e. species) to be displayed by name.
     colors : list
         The bar colors.
-    hide_labels : bool, default: False
+    hide_xlabels : bool, default: False
         Hide all the x-axis labels.
+    hide_ylabels : bool, default: False
+        Hide all the y-axis labels.
     label_columns : list
         The column names to be used as the x-axis labels.
     orders : dict
@@ -507,150 +510,242 @@ taxa_abundance_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, coun
         [element1, element2...], ...} to indicate the order of items. Used to 
         sort the sampels by the user-specified order instead of ordering 
         numerically or alphabetically.
+    sample_names : list
+        List of sample IDs to be included.
+    csv_file : str
+        Path of the .csv file to output the dataframe to.
 ```
 
 Below is the simplest example.
 
 ```
-api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                        figsize=(10, 5),
-                        show_legend=True,
-                        legend_loc='upper right')
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            figsize=(10, 5),
+                            show_legend=True,
+                            legend_loc='upper right')
 ```
 
-[[images/taxa_abundance_plot-1.png]]
+[[images/taxa_abundance_bar_plot-1.png]]
 
 We can increase the taxonomic rank to species by setting `level=7`.
 
 ```
-api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                        figsize=(10, 5),
-                        level=7)
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            figsize=(10, 5),
+                            level=7)
 ```
 
-[[images/taxa_abundance_plot-2.png]]
+[[images/taxa_abundance_bar_plot-2.png]]
 
 We can only display the top eight most abundant species with `count=8`.
 
 ```
-api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                        figsize=(10, 5),
-                        level=7,
-                        count=8,
-                        show_legend=True,
-                        legend_loc='upper right',
-                        legend_short=True)
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            figsize=(10, 5),
+                            level=7,
+                            count=8,
+                            show_legend=True,
+                            legend_loc='upper right',
+                            legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-3.png]]
+[[images/taxa_abundance_bar_plot-3.png]]
 
 To sort the samples by body-site, use `by=['body-site']`.
 
 ```
-api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                        by=['body-site'],
-                        figsize=(10, 5),
-                        level=7,
-                        count=8,
-                        show_legend=True,
-                        legend_loc='upper right',
-                        legend_short=True)
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            by=['body-site'],
+                            figsize=(10, 5),
+                            level=7,
+                            count=8,
+                            show_legend=True,
+                            legend_loc='upper right',
+                            legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-4.png]]
+[[images/taxa_abundance_bar_plot-4.png]]
 
 We can change the x-axis labels to include sample metadata with the `label_columns` option.
 
 ```
-api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                        label_columns=['body-site', 'sample-id'],
-                        by=['body-site'],
-                        width=0.9,
-                        figsize=(10, 5),
-                        level=7,
-                        count=8,
-                        show_legend=True,
-                        legend_loc='upper right',
-                        legend_short=True)
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            label_columns=['body-site', 'sample-id'],
+                            by=['body-site'],
+                            width=0.9,
+                            figsize=(10, 5),
+                            level=7,
+                            count=8,
+                            show_legend=True,
+                            legend_loc='upper right',
+                            legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-5.png]]
+[[images/taxa_abundance_bar_plot-5.png]]
 
 If you want to sort the samples in a certain order instead of ordering numerically or alphabetically, use the `orders` option.
 
 ```
-api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                        label_columns=['body-site', 'sample-id'],
-                        by=['body-site'],
-                        width=0.9,
-                        figsize=(10, 5),
-                        level=7,
-                        count=8,
-                        show_legend=True,
-                        legend_loc='upper right',
-                        legend_short=True,
-                        orders={'body-site': ['tongue', 'gut', 'left palm', 'right palm']})
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            label_columns=['body-site', 'sample-id'],
+                            by=['body-site'],
+                            width=0.9,
+                            figsize=(10, 5),
+                            level=7,
+                            count=8,
+                            show_legend=True,
+                            legend_loc='upper right',
+                            legend_short=True,
+                            orders={'body-site': ['tongue', 'gut', 'left palm', 'right palm']})
 ```
 
-[[images/taxa_abundance_plot-6.png]]
+[[images/taxa_abundance_bar_plot-6.png]]
 
 We can only display the 'gut' and 'tongue' samples with `exclude_samples={'body-site': ['gut', 'tongue']}`.
 
 ```
-api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                        exclude_samples={'body-site': ['gut', 'tongue']},
-                        label_columns=['body-site', 'sample-id'],
-                        by=['body-site'],
-                        width=0.9,
-                        figsize=(10, 5),
-                        level=7,
-                        count=8,
-                        show_legend=True,
-                        legend_loc='upper right',
-                        legend_short=True)
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            exclude_samples={'body-site': ['gut', 'tongue']},
+                            label_columns=['body-site', 'sample-id'],
+                            by=['body-site'],
+                            width=0.9,
+                            figsize=(10, 5),
+                            level=7,
+                            count=8,
+                            show_legend=True,
+                            legend_loc='upper right',
+                            legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-7.png]]
+[[images/taxa_abundance_bar_plot-7.png]]
 
 We can also control the bar colors with the `colors` option.
 
 ```
-api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                        colors=['tab:blue', 'tab:orange', 'tab:gray'],
-                        exclude_samples={'body-site': ['gut', 'tongue']},
-                        label_columns=['body-site', 'sample-id'],
-                        by=['body-site'],
-                        width=0.9,
-                        figsize=(10, 5),
-                        level=7,
-                        count=3,
-                        show_legend=True,
-                        legend_loc='upper right',
-                        legend_short=True)
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            colors=['tab:blue', 'tab:orange', 'tab:gray'],
+                            exclude_samples={'body-site': ['gut', 'tongue']},
+                            label_columns=['body-site', 'sample-id'],
+                            by=['body-site'],
+                            width=0.9,
+                            figsize=(10, 5),
+                            level=7,
+                            count=3,
+                            show_legend=True,
+                            legend_loc='upper right',
+                            legend_short=True)
 ```
 
-[[images/taxa_abundance_plot-8.png]]
+[[images/taxa_abundance_bar_plot-8.png]]
 
 If you only want to include specific samples, use the `sample_names` option.
 
 ```
-api.taxa_abundance_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                        colors=['tab:blue', 'tab:orange', 'tab:gray'],
-                        exclude_samples={'body-site': ['gut', 'tongue']},
-                        label_columns=['body-site', 'sample-id'],
-                        by=['body-site'],
-                        width=0.9,
-                        figsize=(10, 5),
-                        level=7,
-                        count=3,
-                        show_legend=True,
-                        legend_loc='upper right',
-                        legend_short=True,
-                        sample_names=['L2S382', 'L4S112'])
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            colors=['tab:blue', 'tab:orange', 'tab:gray'],
+                            exclude_samples={'body-site': ['gut', 'tongue']},
+                            label_columns=['body-site', 'sample-id'],
+                            by=['body-site'],
+                            width=0.9,
+                            figsize=(10, 5),
+                            level=7,
+                            count=3,
+                            show_legend=True,
+                            legend_loc='upper right',
+                            legend_short=True,
+                            sample_names=['L2S382', 'L4S112'])
 ```
 
-[[images/taxa_abundance_plot-9.png]]
+[[images/taxa_abundance_bar_plot-9.png]]
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
+
+```
+taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5)
+    This method creates a taxa abundance box plot.
+    
+    Parameters
+    ----------
+    taxa : str
+        Path to the visualization file from the 'qiime taxa barplot'.
+    level : int
+        Taxonomic level at which the features should be collapsed.
+    by : list of str
+        Column name(s) to be used for sorting the samples. Using 'index' will 
+        sort the samples by their name, in addition to other column name(s) 
+        that may have been provided. If multiple items are provided, sorting 
+        will occur by the order of the items.
+    ax : matplotlib.axes.Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple of float, optional
+        Width, height in inches.
+    width : float
+        The width of the bars.
+    count : int, default: 0
+        The number of taxa to display. When 0, display all.
+    exclude_samples : dict
+        Dictionary of column name(s) to list(s) of column value(s) to use to 
+        exclude samples.
+    exclude_taxa : list
+        The taxa names to be excluded when matched. Case insenstivie.
+    show_legend : bool, default: False
+        Show the legend.
+    legend_short : bool
+        If true, only display the smallest taxa rank in the legend.
+    legend_loc : str, default: 'best'
+        Legend location specified as in matplotlib.pyplot.legend.
+    sort_by_names : bool
+        If true, sort the columns (i.e. species) to be displayed by name.
+    colors : list
+        The bar colors.
+    hide_xlabels : bool, default: False
+        Hide all the x-axis labels.
+    hide_ylabels : bool, default: False
+        Hide all the y-axis labels.
+    label_columns : list
+        The column names to be used as the x-axis labels.
+    orders : dict
+        Dictionary of {column1: [element1, element2, ...], column2: 
+        [element1, element2...], ...} to indicate the order of items. Used to 
+        sort the sampels by the user-specified order instead of ordering 
+        numerically or alphabetically.
+    sample_names : list
+        List of sample IDs to be included.
+    csv_file : str
+        Path of the .csv file to output the dataframe to.
+    size : float, default: 5.0
+        Radius of the markers, in points.
+```
+
+Below is a simple example.
+
+```
+api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            level=2,
+                            figsize=(10, 5),
+                            size=3)
+```
+
+[[images/taxa_abundance_box_plot-1.png]]
 
 
 
