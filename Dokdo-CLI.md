@@ -56,6 +56,22 @@ optional arguments:
   -h, --help  show this help message and exit
 ```
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # collapse <a name="collapse"></a>
 
 ```
@@ -74,6 +90,17 @@ optional arguments:
   -h, --help  show this help message and exit
 ```
 
+
+
+
+
+
+
+
+
+
+
+
 # tax2seq <a name="tax2seq"></a>
 
 ```
@@ -91,6 +118,44 @@ positional arguments:
 optional arguments:
   -h, --help  show this help message and exit
 ```
+
+Below shows a simple example run.
+
+```
+$ python3 /Users/seungbeenlee/Desktop/dokdo/cli.py tax2seq \
+/Users/seungbeenlee/Desktop/dokdo.wiki/examples/moving-pictures-tutorial/taxonomy.qza \
+/Users/seungbeenlee/Desktop/dokdo.wiki/examples/moving-pictures-tutorial/rep-seqs-dada2.qza \
+/Users/seungbeenlee/Desktop/dokdo.wiki/examples/outputs/tax2seq.csv
+```
+
+To return:
+
+```
+$ head /Users/seungbeenlee/Desktop/dokdo.wiki/examples/outputs/tax2seq.csv
+Feature ID,Taxon,Confidence,Sequence
+4b5eeb300368260019c1fbc7a3c718fc,k__Bacteria; p__Bacteroidetes; c__Bacteroidia; o__Bacteroidales; f__Bacteroidaceae; g__Bacteroides; s__,0.9916072061317569,TACGGAGGATCCGAGCGTTATCCGGATTTATTGGGTTTAAAGGGAGCGTAGATGGATGTTTAAGTCAGTTGTGAAAGTTTGCGGCTCAACCGTAAAATTGCAGTTGATACTGGATATCTT
+fe30ff0f71a38a39cf1717ec2be3a2fc,k__Bacteria; p__Proteobacteria; c__Betaproteobacteria; o__Neisseriales; f__Neisseriaceae; g__Neisseria,0.9828628450807841,TACGTAGGGTGCGAGCGTTAATCGGAATTACTGGGCGTAAAGCGAGCGCAGACGGTTACTTAAGCAGGATGTGAAATCCCCGGGCTCAACCTGGGAACTGCGTTCTGAACTGGGTGACTA
+d29fe3c70564fc0f69f2c03e0d1e5561,k__Bacteria; p__Firmicutes; c__Bacilli; o__Lactobacillales; f__Streptococcaceae; g__Streptococcus,0.9999999997604924,TACGTAGGTCCCGAGCGTTGTCCGGATTTATTGGGCGTAAAGCGAGCGCAGGCGGTTAGATAAGTCTGAAGTTAAAGGCTGTGGCTTAACCATAGTACGCTTTGGAAACTGTTTAACTTG
+868528ca947bc57b69ffdf83e6b73bae,k__Bacteria; p__Bacteroidetes; c__Bacteroidia; o__Bacteroidales; f__Bacteroidaceae; g__Bacteroides; s__,0.9858975018911791,TACGGAGGATCCGAGCGTTATCCGGATTTATTGGGTTTAAAGGGAGCGTAGATGGATGTTTAAGTCAGTTGTGAAAGTTTGCGGCTCAACCGTAAAATTGCAGTTGATACTGGATGTCTT
+154709e160e8cada6bfb21115acc80f5,k__Bacteria; p__Bacteroidetes; c__Bacteroidia; o__Bacteroidales; f__Bacteroidaceae; g__Bacteroides,0.9999998925520823,TACGGAGGATCCGAGCGTTATCCGGATTTATTGGGTTTAAAGGGAGCGTAGGTGGATTGTTAAGTCAGTTGTGAAAGTTTGCGGCTCAACCGTAAAATTGCAGTTGAAACTGGCAGTCTT
+1d2e5f3444ca750c85302ceee2473331,k__Bacteria; p__Proteobacteria; c__Gammaproteobacteria; o__Pasteurellales; f__Pasteurellaceae; g__Haemophilus; s__parainfluenzae,0.8948132716830166,TACGGAGGGTGCGAGCGTTAATCGGAATAACTGGGCGTAAAGGGCACGCAGGCGGTGACTTAAGTGAGGTGTGAAAGCCCCGGGCTTAACCTGGGAATTGCATTTCATACTGGGTCGCTA
+0305a4993ecf2d8ef4149fdfc7592603,k__Bacteria; p__Bacteroidetes; c__Bacteroidia; o__Bacteroidales; f__Bacteroidaceae; g__Bacteroides; s__uniformis,0.9803921602736219,TACGGAGGATCCGAGCGTTATCCGGATTTATTGGGTTTAAAGGGAGCGTAGGCGGACGCTTAAGTCAGTTGTGAAAGTTTGCGGCTCAACCGTAAAATTGCAGTTGATACTGGGTGTCTT
+cb2fe0146e2fbcb101050edb996a0ee2,k__Bacteria; p__Firmicutes; c__Bacilli,0.9999998798055704,TACGTAGGTGGCAAGCGTTATCCGGAATTATTGGGCGTAAAGCGCGCGTAGGCGGTTTTTTAAGTCTGATGTGAAAGCCCACGGCTCAACCGTGGAGGGTCATTGGAAACTGGAAAACTT
+997056ba80681bbbdd5d09aa591eadc0,k__Bacteria; p__Fusobacteria; c__Fusobacteriia; o__Fusobacteriales; f__Fusobacteriaceae; g__Fusobacterium; s__,0.9999995195078828,TACGTATGTCACAAGCGTTATCCGGATTTATTGGGCGTAAAGCGCGTCTAGGTGGTTATGTAAGTCTGATGTGAAAATGCAGGGCTCAACTCTGTATTGCGTTGGAAACTGCATGACTAG
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # make_manifest <a name="make_manifest"></a>
 
@@ -111,6 +176,14 @@ optional arguments:
   -h, --help  show this help message and exit
 ```
 
+
+
+
+
+
+
+
+
 # add_metadata <a name="add_metadata"></a>
 
 ```
@@ -130,6 +203,15 @@ positional arguments:
 optional arguments:
   -h, --help  show this help message and exit
 ```
+
+
+
+
+
+
+
+
+
 
 # merge_metadata <a name="merge_metadata"></a>
 
