@@ -267,8 +267,8 @@ beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=
     ----------
     ordination : str or qiime2.sdk.result.Artifact
         Artifact file or object from ordination.
-    metadata : str, pandas.DataFrame, or qiime2.metadata.metadata.Metadata
-        Metadata file, DataFrame object, or Metadata object.
+    metadata : str or qiime2.metadata.metadata.Metadata
+        Metadata file or object.
     hue : str, optional
         Grouping variable that will produce points with different colors.
     size : str, optional
@@ -281,15 +281,15 @@ beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=
         Proportional opacity of the points.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    figsize : tuple of float, optional
-        Width, height in inches.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
     show_legend : bool, default: False
         Show the legend.
     legend_loc : str, default: 'best'
         Legend location specified as in matplotlib.pyplot.legend.
 ```
 
-Below is the simplest example.
+Below is a simple example.
 
 ```
 api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
@@ -300,7 +300,7 @@ api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  legend_loc='upper left')
 ```
 
-[[images/beta_2d_plot-A1.png]]
+[[images/beta_2d_plot-1.png]]
 
 We can simultaneously group the data points by `body-site` and `subject`.
 
@@ -314,7 +314,7 @@ api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  legend_loc='upper left')
 ```
 
-[[images/beta_2d_plot-A2.png]]
+[[images/beta_2d_plot-2.png]]
 
 We can add one more grouping by `days-since-experiment-start`.
 
@@ -329,11 +329,17 @@ api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  legend_loc='upper left')
 ```
 
-[[images/beta_2d_plot-A3.png]]
+[[images/beta_2d_plot-3.png]]
 
-If you use QIIME 2 API to perform ordination, you can directly supply the Results object (`pcoa_result`) as shown below. Click [here](QIIME-2-API#visualize-ordination-) to learn how to create such Results objects.
+If you used the QIIME 2 API to perform ordination, you can directly supply the Artifact object (`pcoa`) as shown below. Click [here](QIIME-2-API#visualize-ordination-) to learn how to create such Artifact objects.
 
 ```
+from qiime2 import Artifact
+from qiime2 import Metadata
+
+pcoa = Artifact.load('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza')
+metadata = Metadata.load('moving-pictures-tutorial/sample-metadata.tsv')
+
 api.beta_2d_plot(pcoa,
                  metadata=metadata,
                  hue='body-site',
@@ -341,6 +347,7 @@ api.beta_2d_plot(pcoa,
                  show_legend=True)
 ```
 
+[[images/beta_2d_plot-4.png]]
 
 
 
