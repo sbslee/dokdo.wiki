@@ -658,6 +658,27 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 
 [[images/taxa_abundance_bar_plot-9.png]]
 
+You can change the x-labels.
+
+```
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            colors=['tab:blue', 'tab:orange', 'tab:gray'],
+                            exclude_samples={'body-site': ['gut', 'tongue']},
+                            label_columns=['body-site', 'sample-id'],
+                            by=['body-site'],
+                            width=0.9,
+                            figsize=(10, 5),
+                            level=7,
+                            count=3,
+                            show_legend=True,
+                            legend_loc='upper right',
+                            legend_short=True,
+                            sample_names=['L2S382', 'L4S112'],
+                            xlabels=['A', 'B'])
+```
+
+[[images/taxa_abundance_bar_plot-10.png]]
+
 
 
 
@@ -745,7 +766,47 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             size=3)
 ```
 
-[[images/taxa_abundance_box_plot-1.png]]
+[[images/taxa_abundance_box_plot-A1.png]]
+
+You can control how many taxa to display.
+
+```
+api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            level=2,
+                            figsize=(10, 5),
+                            size=3,
+                            count=8)
+```
+
+[[images/taxa_abundance_box_plot-A2.png]]
+
+You can change the x-labels.
+
+```
+api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            level=2,
+                            figsize=(10, 5),
+                            size=3,
+                            count=8,
+                            xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])
+```
+
+[[images/taxa_abundance_box_plot-A3.png]]
+
+You can draw the y-axis in log scale instead.
+
+```
+api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            level=2,
+                            figsize=(10, 5),
+                            size=3,
+                            count=8,
+                            xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+                            log_scale=True)
+```
+
+[[images/taxa_abundance_box_plot-A4.png]]
+
 
 
 
@@ -845,7 +906,7 @@ api.distance_matrix_plot(distance_matrix,
 # denoising_stats_plot <a name="denoising_stats_plot"></a>
 
 ```
-denoising_stats_plot(stats, metadata, where, figsize=None, ax=None)
+denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False)
     This method creates a grouped box plot using denoising statistics from 
     DADA2 (i.e. the 'qiime dada2 denoise-paired' command).
     
@@ -857,10 +918,12 @@ denoising_stats_plot(stats, metadata, where, figsize=None, ax=None)
         Path to the sample-metadata.tsv file.
     where : str
         Column name of the sample metadata.
-    figsize : tuple of float, optional
-        Width, height in inches.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple of float, optional
+        Width, height in inches.
+    log_scale : bool, default: False
+        Draw the y-axis in log scale.
 ```
 
 Below is the simplest example.
@@ -872,11 +935,20 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          figsize=(7, 5))
 ```
 
-[[images/denoising_stats_plot-1.png]]
+[[images/denoising_stats_plot-A1.png]]
 
 
+You can draw the y-axis in log scale instead.
 
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5),
+                         log_scale=True)
+```
 
+[[images/denoising_stats_plot-A2.png]]
 
 
 
