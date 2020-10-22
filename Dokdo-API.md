@@ -968,7 +968,7 @@ api.distance_matrix_plot(distance_matrix,
 # denoising_stats_plot <a name="denoising_stats_plot"></a>
 
 ```
-denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False)
+denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False, ylimits=None)
     This method creates a grouped box plot using denoising statistics from 
     DADA2 (i.e. the 'qiime dada2 denoise-paired' command).
     
@@ -982,13 +982,13 @@ denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=Fa
         Column name of the sample metadata.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    figsize : tuple of float, optional
-        Width, height in inches.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
     log_scale : bool, default: False
         Draw the y-axis in log scale.
 ```
 
-Below is the simplest example.
+Below is a simple example.
 
 ```
 api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
@@ -997,7 +997,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          figsize=(7, 5))
 ```
 
-[[images/denoising_stats_plot-A1.png]]
+[[images/denoising_stats_plot-1.png]]
 
 
 You can draw the y-axis in log scale instead.
@@ -1010,7 +1010,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          log_scale=True)
 ```
 
-[[images/denoising_stats_plot-A2.png]]
+[[images/denoising_stats_plot-2.png]]
 
 
 
