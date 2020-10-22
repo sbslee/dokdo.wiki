@@ -492,7 +492,7 @@ api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'r
 # taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None)
+taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None)
     This method creates a taxa abundance plot.
     
     Parameters
@@ -508,8 +508,8 @@ taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         will occur by the order of the items.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    figsize : tuple of float, optional
-        Width, height in inches.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
     width : float
         The width of the bars.
     count : int, default: 0
@@ -546,9 +546,11 @@ taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         Path of the .csv file to output the dataframe to.
     xlabels : list, optional
         List of the x-axis labels.
+    taxa_names : list, optional
+        List of taxa names to be displayed.
 ```
 
-Below is the simplest example.
+Below is a simple example.
 
 ```
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
@@ -557,7 +559,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_loc='upper right')
 ```
 
-[[images/taxa_abundance_bar_plot-1.png]]
+[[images/taxa_abundance_bar_plot-A1.png]]
 
 We can increase the taxonomic rank to species by setting `level=7`.
 
@@ -567,7 +569,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=7)
 ```
 
-[[images/taxa_abundance_bar_plot-2.png]]
+[[images/taxa_abundance_bar_plot-A2.png]]
 
 We can only display the top eight most abundant species with `count=8`.
 
@@ -581,7 +583,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 ```
 
-[[images/taxa_abundance_bar_plot-3.png]]
+[[images/taxa_abundance_bar_plot-A3.png]]
 
 To sort the samples by body-site, use `by=['body-site']`.
 
@@ -596,7 +598,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 ```
 
-[[images/taxa_abundance_bar_plot-4.png]]
+[[images/taxa_abundance_bar_plot-A4.png]]
 
 We can change the x-axis labels to include sample metadata with the `label_columns` option.
 
@@ -613,7 +615,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 ```
 
-[[images/taxa_abundance_bar_plot-5.png]]
+[[images/taxa_abundance_bar_plot-A5.png]]
 
 If you want to sort the samples in a certain order instead of ordering numerically or alphabetically, use the `orders` option.
 
@@ -631,7 +633,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             orders={'body-site': ['tongue', 'gut', 'left palm', 'right palm']})
 ```
 
-[[images/taxa_abundance_bar_plot-6.png]]
+[[images/taxa_abundance_bar_plot-A6.png]]
 
 We can only display the 'gut' and 'tongue' samples with `exclude_samples={'body-site': ['gut', 'tongue']}`.
 
@@ -649,7 +651,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 ```
 
-[[images/taxa_abundance_bar_plot-7.png]]
+[[images/taxa_abundance_bar_plot-A7.png]]
 
 We can also control the bar colors with the `colors` option.
 
@@ -668,7 +670,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 ```
 
-[[images/taxa_abundance_bar_plot-8.png]]
+[[images/taxa_abundance_bar_plot-A8.png]]
 
 If you only want to include specific samples, use the `sample_names` option.
 
@@ -688,7 +690,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             sample_names=['L2S382', 'L4S112'])
 ```
 
-[[images/taxa_abundance_bar_plot-9.png]]
+[[images/taxa_abundance_bar_plot-A9.png]]
 
 You can change the x-labels.
 
@@ -709,7 +711,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             xlabels=['A', 'B'])
 ```
 
-[[images/taxa_abundance_bar_plot-10.png]]
+[[images/taxa_abundance_bar_plot-A10.png]]
 
 
 
