@@ -437,7 +437,7 @@ api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
 # read_quality_plot <a name="read_quality_plot"></a>
 
 ```
-read_quality_plot(demux, strand='forward', figsize=None, ax=None)
+read_quality_plot(demux, strand='forward', ax=None, figsize=None)
     This method creates a read quality plot.
     
     Parameters
@@ -447,15 +447,14 @@ read_quality_plot(demux, strand='forward', figsize=None, ax=None)
         command.
     strand : str, default: 'forward'
         Read strand to be displayed (either 'forward' or 'reverse').
-    figsize : tuple of float, optional
-        Width, height in inches.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
 ```
 
-Below is the simplest example.
+Below is a simple example.
 
-[[images/read_quality_plot-1.png]]
 
 ```
 fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(10, 6))
@@ -463,6 +462,9 @@ fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(10, 6))
 api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'forward', ax=ax1)
 api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'reverse', ax=ax2)
 ```
+
+[[images/read_quality_plot-A1.png]]
+
 
 
 
