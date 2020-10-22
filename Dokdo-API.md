@@ -40,6 +40,17 @@ import matplotlib.pyplot as plt
 
 You should have the `matplotlib` package already installed in your environment because it is included in QIIME 2. With the magic function `%matplotlib inline`, the output of plotting methods will be displayed inline within Jupyter Notebook.
 
+At this point, you are ready to make some pretty plots. To make them even more attractive, try adding:
+
+```
+import seaborn as sns
+sns.set()
+```
+
+
+
+
+
 
 
 
