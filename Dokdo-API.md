@@ -47,6 +47,7 @@ import seaborn as sns
 sns.set()
 ```
 
+Similar to `matplotlib`, the `seaborn` package should have been already installed with QIIME 2. I heavily use `seaborn` in Dokdo for plotting, and personally plots look way better with `sns.set()`.
 
 
 
