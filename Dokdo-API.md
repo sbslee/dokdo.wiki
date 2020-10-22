@@ -735,7 +735,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 # taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
-taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False)
+taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None)
     This method creates a taxa abundance box plot.
     
     Parameters
@@ -751,8 +751,8 @@ taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         will occur by the order of the items.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    figsize : tuple of float, optional
-        Width, height in inches.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
     width : float
         The width of the bars.
     count : int, default: 0
@@ -793,6 +793,10 @@ taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         List of the x-axis labels.
     log_scale : bool, default: False
         Draw the y-axis in log scale.
+    taxa_names : list, optional
+        List of taxa names to be displayed.
+    ylimits : list, optional
+        Y-axis limits. Format: [float, float].
 ```
 
 Below is a simple example.
@@ -804,7 +808,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             size=3)
 ```
 
-[[images/taxa_abundance_box_plot-A1.png]]
+[[images/taxa_abundance_box_plot-1.png]]
 
 You can control how many taxa to display.
 
@@ -816,7 +820,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             count=8)
 ```
 
-[[images/taxa_abundance_box_plot-A2.png]]
+[[images/taxa_abundance_box_plot-2.png]]
 
 You can change the x-labels.
 
@@ -829,7 +833,21 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])
 ```
 
-[[images/taxa_abundance_box_plot-A3.png]]
+[[images/taxa_abundance_box_plot-3.png]]
+
+You can change the y-axis limits.
+
+```
+api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            level=2,
+                            figsize=(10, 5),
+                            size=3,
+                            count=8,
+                            xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+                            ylimits=[0, 100])
+```
+
+[[images/taxa_abundance_box_plot-4.png]]
 
 You can draw the y-axis in log scale instead.
 
@@ -840,10 +858,11 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             size=3,
                             count=8,
                             xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-                            log_scale=True)
+                            log_scale=True,
+                            ylimits=[0.8, 120])
 ```
 
-[[images/taxa_abundance_box_plot-A4.png]]
+[[images/taxa_abundance_box_plot-5.png]]
 
 
 
