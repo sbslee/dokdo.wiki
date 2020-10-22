@@ -11,7 +11,6 @@
 * [taxa_abundance_box_plot](#taxa_abundance_box_plot)
 * [distance_matrix_plot](#distance_matrix_plot)
 * [denoising_stats_plot](#denoising_stats_plot)
-* [paired_abundance_plot](#paired_abundance_plot)
 
 
 
@@ -19,7 +18,14 @@
 
 
 
-# Introduction
+
+
+
+
+
+
+
+# Introduction <a name="Introduction"></a>
 
 This section describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Make sure your notebook is open within a conda environment with QIIME 2.
 
@@ -65,7 +71,7 @@ Similar to `matplotlib`, the `seaborn` package should have been already installe
 # alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
-alpha_diversity_plot(significance, where, figsize=None, ax=None)
+alpha_diversity_plot(significance, where, ax=None, figsize=None)
     This method creates an alpha diversity plot.
     
     Parameters
@@ -75,13 +81,13 @@ alpha_diversity_plot(significance, where, figsize=None, ax=None)
         alpha-group-significance' command.
     where : str
         Column name to be used for the x-axis.
-    figsize : tuple of float, optional
-        Width, height in inches.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
 ```
 
-Below is the simplest example.
+Below is a simple example.
 
 ```
 api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
@@ -89,7 +95,7 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
                          figsize=(8, 5))
 ```
 
-[[images/alpha_diversity_plot-1.png]]
+[[images/alpha_diversity_plot-A1.png]]
 
 
 
@@ -989,36 +995,3 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
 
 
 
-# paired_abundance_plot <a name="paired_abundance_plot"></a>
-
-```
-paired_abundance_plot(taxa, x, y, hue, level=1, by=[], exclude_samples={}, ax=None, figsize=None)
-    This method creates a line plot showing relative frequency of a specific 
-    taxon for paired samples.
-    
-    Parameters
-    ----------
-    taxa : str
-        Path to the visualization file from the 'qiime taxa barplot'.
-    x : str
-        The column to be used for the x-axis.
-    y : str
-        The column to be used for the y-axis (i.e. the taxon name).
-    hue : str
-        The column to be used for distinguishing the individual samples
-    level : int
-        Taxonomic level at which the features should be collapsed.
-        within a pair.
-    by : list of str
-        Column name(s) to be used for sorting the samples. Using 'index' will 
-        sort the samples by their name, in addition to other column name(s) 
-        that may have been provided. If multiple items are provided, sorting 
-        will occur by the order of the items.
-    exclude_samples : dict of str to list of str
-        Dictionary of column name(s) to list(s) of column value(s) to use to 
-        exclude samples.
-    ax : matplotlib.axes.Axes, optional
-        Axes object to draw the plot onto, otherwise uses the current Axes.
-    figsize : tuple of float, optional
-        Width, height in inches.
-```
