@@ -38,7 +38,7 @@ import matplotlib.pyplot as plt
 %matplotlib inline
 ```
 
-With the magic function `%matplotlib inline`, the output of plotting methods will be displayed inline within Jupyter Notebook.
+You should have the `matplotlib` package already installed in your environment because it is included in QIIME 2. With the magic function `%matplotlib inline`, the output of plotting methods will be displayed inline within Jupyter Notebook.
 
 
 
