@@ -212,7 +212,7 @@ api.alpha_rarefaction_plot(rarefaction,
 # ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
-ancom_volcano_plot(ancom, figsize=None, ax=None)
+ancom_volcano_plot(ancom, ax=None, figsize=None)
     This method creates an ANCOM volcano plot.
     
     Parameters
@@ -220,19 +220,20 @@ ancom_volcano_plot(ancom, figsize=None, ax=None)
     ancom : str
         Path to the visualization file from the 'qiime composition ancom' 
         command.
-    figsize : tuple of float, optional
-        Width, height in inches.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
 ```
 
-Below is the simplest example.
+Below is a simple example.
 
 ```
-api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv', figsize=(8, 5))
+api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv',
+                       figsize=(8, 5))
 ```
 
-[[images/ancom_volcano_plot-1.png]]
+[[images/ancom_volcano_plot-A1.png]]
 
 
 
