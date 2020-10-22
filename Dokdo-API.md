@@ -462,7 +462,7 @@ api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'r
 # taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None)
+taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None)
     This method creates a taxa abundance plot.
     
     Parameters
@@ -514,6 +514,8 @@ taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         List of sample IDs to be included.
     csv_file : str
         Path of the .csv file to output the dataframe to.
+    xlabels : list, optional
+        List of the x-axis labels.
 ```
 
 Below is the simplest example.
@@ -701,7 +703,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 # taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
-taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5)
+taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False)
     This method creates a taxa abundance box plot.
     
     Parameters
@@ -755,6 +757,10 @@ taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         Path of the .csv file to output the dataframe to.
     size : float, default: 5.0
         Radius of the markers, in points.
+    xlabels : list, optional
+        List of the x-axis labels.
+    log_scale : bool, default: False
+        Draw the y-axis in log scale.
 ```
 
 Below is a simple example.
