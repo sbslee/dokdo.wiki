@@ -38,9 +38,7 @@ import matplotlib.pyplot as plt
 %matplotlib inline
 ```
 
-You should have the `matplotlib` package already installed in your environment because it is included in QIIME 2. The magic function `%matplotlib inline` sets the backend of `matplotlib` to the "inline" backend. This means the output of plotting commands will be displayed inline within Jupyter Notebook.
-
-
+With the magic function `%matplotlib inline`, the output of plotting methods will be displayed inline within Jupyter Notebook.
 
 
 
