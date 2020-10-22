@@ -894,7 +894,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 # distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
-distance_matrix_plot(distance_matrix, bins=100, pairs=None, figsize=None, ax=None)
+distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None)
     This method creates a histogram from a distance matrix.
     
     Parameters
@@ -905,19 +905,20 @@ distance_matrix_plot(distance_matrix, bins=100, pairs=None, figsize=None, ax=Non
         Number of bins to be displayed.
     pairs : list, optional
         List of sample pairs to be shown in red vertical lines.
-    figsize : tuple of float, optional
-        Width, height in inches.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
 ```
 
-Below is the simplest example.
+Below is a simple example.
 
 ```
-api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza', figsize=(6, 4))
+api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza',
+                         figsize=(6, 4))
 ```
 
-[[images/distance_matrix_plot-A1.png]]
+[[images/distance_matrix_plot-1.png]]
 
 We can separately indicate the distance between any two samples on top of the histogram using `pairs`. 
 
@@ -927,17 +928,21 @@ api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_m
                          pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
 ```
 
-[[images/distance_matrix_plot-A2.png]]
+[[images/distance_matrix_plot-2.png]]
 
-If you used QIIME 2 API to perform distance matrix computation, you can directly supply the Artifact object (`distance_matrix`) as shown below. Click [here](QIIME-2-API#compute-distance-matrix-) to learn how to create such Artifact objects.
+If you used the QIIME 2 API to perform distance matrix computation, you can directly supply the Artifact object (`distance_matrix`) as shown below. Click [here](QIIME-2-API#compute-distance-matrix-) to learn how to create such Artifact objects.
 
 ```
+from qiime2 import Artifact
+
+distance_matrix = Artifact.load('moving-pictures-tutorial/jaccard_distance_matrix.qza')
+
 api.distance_matrix_plot(distance_matrix,
                          figsize=(6, 4),
                          pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
 ```
 
-
+[[images/distance_matrix_plot-3.png]]
 
 
 
