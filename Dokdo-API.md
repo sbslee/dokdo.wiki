@@ -986,6 +986,8 @@ denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=Fa
         Width, height in inches. Format: (float, float).
     log_scale : bool, default: False
         Draw the y-axis in log scale.
+    ylimits : list, optional
+        Y-axis limits. Format: [float, float].
 ```
 
 Below is a simple example.
@@ -1012,7 +1014,18 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
 
 [[images/denoising_stats_plot-2.png]]
 
+You can change the y-axis limits.
 
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5),
+                         log_scale=True,
+                         ylimits=[1E1, 1E4])
+```
+
+[[images/denoising_stats_plot-3.png]]
 
 
 
