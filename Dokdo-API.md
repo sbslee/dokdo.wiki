@@ -21,24 +21,24 @@
 
 # Introduction
 
-This section describes Dokdo API, which is designed to be used within Jupyter Notebook. Make sure your notebook is open within a conda environment with QIIME 2.
+This section describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Make sure your notebook is open within a conda environment with QIIME 2.
 
-At the beginning of your Jupyter Notebook, enter the following:
+At the beginning of your notebook, enter the following:
 
 ```
 import sys
-sys.path.append("/path/to/dokdo")
+sys.path.append('/path/to/dokdo')
 import api
 ```
 
-If you are planning to make plots with Dokdo API, add:
+If you are planning to make plots with the Dokdo API, add:
 
 ```
 import matplotlib.pyplot as plt
 %matplotlib inline
 ```
 
-Note that you should have `matplotlib` already installed in your environment because it is included in QIIME 2. The magic function `%matplotlib inline` sets the backend of `matplotlib` to the 'inline' backend. This means the output of plotting commands will be displayed inline within Jupyter Notebook.
+You should have the `matplotlib` package already installed in your environment because it is included in QIIME 2. The magic function `%matplotlib inline` sets the backend of `matplotlib` to the "inline" backend. This means the output of plotting commands will be displayed inline within Jupyter Notebook.
 
 
 
