@@ -369,7 +369,7 @@ api.beta_2d_plot(pcoa,
 # beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
-beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, figsize=None, ax=None, show_legend=False, legend_loc='best')
+beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figsize=None, show_legend=False, legend_loc='best')
     This method creates a 3D beta diversity plot.
     
     Parameters
@@ -387,10 +387,10 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, figsize=None,
         Azimuthal viewing angle.
     s : int, default: 80
         Marker size.
-    figsize : tuple of float, optional
-        Width, height in inches.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
     show_legend : bool, default: False
         Show the legend.
     legend_loc : str, default: 'best'
@@ -398,7 +398,7 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, figsize=None,
 
 ```
 
-Below is the simplest example.
+Below is a simple example.
 
 ```
 api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
@@ -409,7 +409,7 @@ api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  azim=60)
 ```
 
-[[images/beta_3d_plot-1.png]]
+[[images/beta_3d_plot-A1.png]]
 
 
 
