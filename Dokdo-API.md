@@ -137,8 +137,8 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
         Diversity metric ('shannon', 'observed_features', or 'faith_pd').
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
-    figsize : tuple of float, optional
-        Width, height in inches.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
     show_legend : bool, default: False
         Show the legend.
     legend_loc : str, default: 'best'
@@ -156,7 +156,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            legend_ncol=5)
 ```
 
-[[images/alpha_rarefaction_plot-A1.png]]
+[[images/alpha_rarefaction_plot-1.png]]
 
 We can use observed ASV frequencies as the y-axis instead of Shannon Index with `metric='observed_features'`.
 
@@ -166,7 +166,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            figsize=(9, 7))
 ```
 
-[[images/alpha_rarefaction_plot-A2.png]]
+[[images/alpha_rarefaction_plot-2.png]]
 
 We can also group the samples by body-site.
 
@@ -178,11 +178,15 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            show_legend=True)
 ```
 
-[[images/alpha_rarefaction_plot-A3.png]]
+[[images/alpha_rarefaction_plot-3.png]]
 
-If you used QIIME 2 API to perform alpha rarefaction, you can directly supply the Visualization object (`rarefaction`) as shown below. Click [here](QIIME-2-API#alpha-rarefaction-) to learn how to create such Visualization objects.
+If you used the QIIME 2 API to perform alpha rarefaction, you can directly supply the Visualization object (`rarefaction`) as shown below. Click [here](QIIME-2-API#alpha-rarefaction-) to learn how to create such Visualization objects.
 
 ```
+from qiime2 import Visualization
+
+rarefaction = Visualization.load('moving-pictures-tutorial/alpha-rarefaction.qzv')
+
 api.alpha_rarefaction_plot(rarefaction,
                            hue='body-site',
                            metric='observed_features',
@@ -190,7 +194,7 @@ api.alpha_rarefaction_plot(rarefaction,
                            show_legend=True)
 ```
 
-
+[[images/alpha_rarefaction_plot-4.png]]
 
 
 
