@@ -2,16 +2,16 @@
 
 * [Introduction](#Introduction)
 * [Methods](#Methods)
-*     [alpha_diversity_plot](#alpha_diversity_plot)
-*     [alpha_rarefaction_plot](#alpha_rarefaction_plot)
-*     [ancom_volcano_plot](#ancom_volcano_plot)
-*     [beta_2d_plot](#beta_2d_plot)
-*     [beta_3d_plot](#beta_3d_plot)
-*     [read_quality_plot](#read_quality_plot)
-*     [taxa_abundance_bar_plot](#taxa_abundance_bar_plot)
-*     [taxa_abundance_box_plot](#taxa_abundance_box_plot)
-*     [distance_matrix_plot](#distance_matrix_plot)
-*     [denoising_stats_plot](#denoising_stats_plot)
+    * [alpha_diversity_plot](#alpha_diversity_plot)
+    * [alpha_rarefaction_plot](#alpha_rarefaction_plot)
+    * [ancom_volcano_plot](#ancom_volcano_plot)
+    * [beta_2d_plot](#beta_2d_plot)
+    * [beta_3d_plot](#beta_3d_plot)
+    * [read_quality_plot](#read_quality_plot)
+    * [taxa_abundance_bar_plot](#taxa_abundance_bar_plot)
+    * [taxa_abundance_box_plot](#taxa_abundance_box_plot)
+    * [distance_matrix_plot](#distance_matrix_plot)
+    * [denoising_stats_plot](#denoising_stats_plot)
 
 
 
