@@ -980,7 +980,7 @@ api.distance_matrix_plot(distance_matrix,
 # denoising_stats_plot <a name="denoising_stats_plot"></a>
 
 ```
-denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False, ylimits=None)
+denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False, ylimits=None, order=None, hide_nsizes=False)
     This method creates a grouped box plot using denoising statistics from 
     DADA2 (i.e. the 'qiime dada2 denoise-paired' command).
     
@@ -1000,6 +1000,10 @@ denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=Fa
         Draw the y-axis in log scale.
     ylimits : list, optional
         Y-axis limits. Format: [float, float].
+    order : list, optional
+        Order to plot the categorical levels in.
+    hide_nsizes : bool, default: False
+        Hide sample size from x-axis labels.
 ```
 
 Below is a simple example.
@@ -1039,12 +1043,34 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
 
 [[images/denoising_stats_plot-3.png]]
 
+You can specify the order of x-axis labels.
 
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5),
+                         log_scale=True,
+                         ylimits=[1E1, 1E4],
+                         order=['Yungay', 'Baquedano'])
+```
 
+[[images/denoising_stats_plot-4.png]]
 
+You can hide the sample sizes.
 
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5),
+                         log_scale=True,
+                         ylimits=[1E1, 1E4],
+                         order=['Yungay', 'Baquedano'],
+                         hide_nsizes=True)
+```
 
-
+[[images/denoising_stats_plot-5.png]]
 
 
 
