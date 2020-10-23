@@ -71,7 +71,7 @@ Similar to `matplotlib`, the `seaborn` package should have been already installe
 # alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
-alpha_diversity_plot(significance, where, ax=None, figsize=None)
+alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None)
     This method creates an alpha diversity plot.
     
     Parameters
@@ -85,6 +85,10 @@ alpha_diversity_plot(significance, where, ax=None, figsize=None)
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
+    add_swarmplot : bool, default: False
+        Add a swarm plot on top of the box plot.
+    order : list, optional
+        Order to plot the categorical levels in.
 ```
 
 Below is a simple example.
@@ -95,10 +99,18 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
                          figsize=(8, 5))
 ```
 
-[[images/alpha_diversity_plot-A1.png]]
+[[images/alpha_diversity_plot-1.png]]
 
+You can specify the order of x-axis labels.
 
+```
+api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
+                         'body-site',
+                         figsize=(8, 5),
+                         order=['left palm', 'right palm', 'gut', 'tongue'])
+```
 
+[[images/alpha_diversity_plot-2.png]]
 
 
 
