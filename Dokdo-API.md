@@ -26,6 +26,9 @@
 
 
 
+
+
+
 # Introduction <a name="Introduction"></a>
 
 This section describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Make sure your notebook is open within a conda environment with QIIME 2.
@@ -72,7 +75,132 @@ Similar to `matplotlib`, the `seaborn` package should have been already installe
 
 
 
-# Methods
+# Methods <a name="Methods"></a>
+
+## get_mf <a name="get_mf"></a>
+
+```
+get_mf(metadata) -> pandas.core.frame.DataFrame
+    This method returns DataFrame object for metadata.
+    
+    Parameters
+    ----------
+    metadata : str or qiime2.metadata.metadata.Metadata
+        Metadata file or object.
+```
+
+This is a simple example.
+
+```
+mf = api.get_mf('moving-pictures-tutorial/sample-metadata.tsv')
+mf.head()
+```
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>barcode-sequence</th>
+      <th>body-site</th>
+      <th>year</th>
+      <th>month</th>
+      <th>day</th>
+      <th>subject</th>
+      <th>reported-antibiotic-usage</th>
+      <th>days-since-experiment-start</th>
+    </tr>
+    <tr>
+      <th>sample-id</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>L1S8</th>
+      <td>AGCTGACTAGTC</td>
+      <td>gut</td>
+      <td>2008.0</td>
+      <td>10.0</td>
+      <td>28.0</td>
+      <td>subject-1</td>
+      <td>Yes</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>L1S57</th>
+      <td>ACACACTATGGC</td>
+      <td>gut</td>
+      <td>2009.0</td>
+      <td>1.0</td>
+      <td>20.0</td>
+      <td>subject-1</td>
+      <td>No</td>
+      <td>84.0</td>
+    </tr>
+    <tr>
+      <th>L1S76</th>
+      <td>ACTACGTGTGGT</td>
+      <td>gut</td>
+      <td>2009.0</td>
+      <td>2.0</td>
+      <td>17.0</td>
+      <td>subject-1</td>
+      <td>No</td>
+      <td>112.0</td>
+    </tr>
+    <tr>
+      <th>L1S105</th>
+      <td>AGTGCGATGCGT</td>
+      <td>gut</td>
+      <td>2009.0</td>
+      <td>3.0</td>
+      <td>17.0</td>
+      <td>subject-1</td>
+      <td>No</td>
+      <td>140.0</td>
+    </tr>
+    <tr>
+      <th>L2S155</th>
+      <td>ACGATGCGACCA</td>
+      <td>left palm</td>
+      <td>2009.0</td>
+      <td>1.0</td>
+      <td>20.0</td>
+      <td>subject-1</td>
+      <td>No</td>
+      <td>84.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+
+
+
+
 
 
 
@@ -82,7 +210,7 @@ Similar to `matplotlib`, the `seaborn` package should have been already installe
 ## alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
-alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None)
+alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None) -> None
     This method creates an alpha diversity plot.
     
     Parameters
@@ -147,7 +275,7 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 ## alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
-alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, show_legend=False, legend_loc='best', legend_ncol=1)
+alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, show_legend=False, legend_loc='best', legend_ncol=1) -> None
     This method creates an alpha rarefaction plot.
     
     Parameters
@@ -235,7 +363,7 @@ api.alpha_rarefaction_plot(rarefaction,
 ## ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
-ancom_volcano_plot(ancom, ax=None, figsize=None)
+ancom_volcano_plot(ancom, ax=None, figsize=None) -> None
     This method creates an ANCOM volcano plot.
     
     Parameters
@@ -283,7 +411,7 @@ api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv',
 ## beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best')
+beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', title=None) -> None
     This method creates a 2D beta diversity plot.
     
     Parameters
@@ -310,6 +438,8 @@ beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=
         Show the legend.
     legend_loc : str, default: 'best'
         Legend location specified as in matplotlib.pyplot.legend.
+    title : str, optional
+        Plot title.
 ```
 
 Below is a simple example.
@@ -392,7 +522,7 @@ api.beta_2d_plot(pcoa,
 ## beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
-beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figsize=None, show_legend=False, legend_loc='best')
+beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figsize=None, show_legend=False, legend_loc='best') -> None
     This method creates a 3D beta diversity plot.
     
     Parameters
@@ -400,8 +530,8 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figs
     ordination : str
         Path to the artifact file from ordination (e.g. 
         bray_curtis_pcoa_results.qza).
-    metadata : str
-        Path to the sample-metadata.tsv file.
+    metadata : str or qiime2.metadata.metadata.Metadata
+        Metadata file or object.
     where : str
         Column name of the sample metadata.
     azim : int, default: -60
@@ -418,7 +548,6 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figs
         Show the legend.
     legend_loc : str, default: 'best'
         Legend location specified as in matplotlib.pyplot.legend.
-
 ```
 
 Below is a simple example.
@@ -460,7 +589,7 @@ api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
 ## read_quality_plot <a name="read_quality_plot"></a>
 
 ```
-read_quality_plot(demux, strand='forward', ax=None, figsize=None)
+read_quality_plot(demux, strand='forward', ax=None, figsize=None) -> None
     This method creates a read quality plot.
     
     Parameters
@@ -515,7 +644,7 @@ api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'r
 ## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None)
+taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None) -> None
     This method creates a taxa abundance plot.
     
     Parameters
@@ -758,7 +887,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 ## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
-taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None)
+taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None) -> None
     This method creates a taxa abundance box plot.
     
     Parameters
@@ -917,7 +1046,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 ## distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
-distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None)
+distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None) -> None
     This method creates a histogram from a distance matrix.
     
     Parameters
@@ -991,7 +1120,7 @@ api.distance_matrix_plot(distance_matrix,
 ## denoising_stats_plot <a name="denoising_stats_plot"></a>
 
 ```
-denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False, ylimits=None, order=None, hide_nsizes=False)
+denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False, ylimits=None, order=None, hide_nsizes=False) -> None
     This method creates a grouped box plot using denoising statistics from 
     DADA2 (i.e. the 'qiime dada2 denoise-paired' command).
     
