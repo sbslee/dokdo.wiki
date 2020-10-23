@@ -79,7 +79,7 @@ Similar to `matplotlib`, the `seaborn` package should have been already installe
 
 
 
-# alpha_diversity_plot <a name="alpha_diversity_plot"></a>
+## alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
 alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None)
@@ -144,7 +144,7 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 
 
 
-# alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
+## alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
 alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, show_legend=False, legend_loc='best', legend_ncol=1)
@@ -232,7 +232,7 @@ api.alpha_rarefaction_plot(rarefaction,
 
 
 
-# ancom_volcano_plot <a name="ancom_volcano_plot"></a>
+## ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
 ancom_volcano_plot(ancom, ax=None, figsize=None)
@@ -280,7 +280,7 @@ api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv',
 
 
 
-# beta_2d_plot <a name="beta_2d_plot"></a>
+## beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
 beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best')
@@ -389,7 +389,7 @@ api.beta_2d_plot(pcoa,
 
 
 
-# beta_3d_plot <a name="beta_3d_plot"></a>
+## beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
 beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figsize=None, show_legend=False, legend_loc='best')
@@ -457,7 +457,7 @@ api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
 
 
 
-# read_quality_plot <a name="read_quality_plot"></a>
+## read_quality_plot <a name="read_quality_plot"></a>
 
 ```
 read_quality_plot(demux, strand='forward', ax=None, figsize=None)
@@ -512,7 +512,7 @@ api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'r
 
 
 
-# taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
+## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
 taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None)
@@ -755,7 +755,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 
 
 
-# taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
+## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
 taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None)
@@ -914,7 +914,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 
 
 
-# distance_matrix_plot <a name="distance_matrix_plot"></a>
+## distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
 distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None)
@@ -988,7 +988,7 @@ api.distance_matrix_plot(distance_matrix,
 
 
 
-# denoising_stats_plot <a name="denoising_stats_plot"></a>
+## denoising_stats_plot <a name="denoising_stats_plot"></a>
 
 ```
 denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False, ylimits=None, order=None, hide_nsizes=False)
