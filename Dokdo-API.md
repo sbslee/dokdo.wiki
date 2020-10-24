@@ -1,7 +1,9 @@
 # Table of Contents
 
 * [Introduction](#Introduction)
-* [Methods](#Methods)
+* [General Methods](#General-Methods)
+    * [get_mf](#get_mf)
+* [Plotting Methods](#Plotting-Methods)
     * [alpha_diversity_plot](#alpha_diversity_plot)
     * [alpha_rarefaction_plot](#alpha_rarefaction_plot)
     * [ancom_volcano_plot](#ancom_volcano_plot)
@@ -75,7 +77,7 @@ Similar to `matplotlib`, the `seaborn` package should have been already installe
 
 
 
-# Methods <a name="Methods"></a>
+# General Methods <a name="General-Methods"></a>
 
 ## get_mf <a name="get_mf"></a>
 
@@ -107,6 +109,7 @@ mf.head()
 
 
 
+# Plotting Methods <a name="Plotting-Methods"></a>
 
 
 
