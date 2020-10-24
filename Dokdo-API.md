@@ -628,8 +628,16 @@ Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-1.png
 Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-2.png
 ```
 
+Open `beta_2d_plot_gallery-0.png`:
+
 [[images/beta_2d_plot_gallery-0.png]]
+
+Open `beta_2d_plot_gallery-1.png`:
+
 [[images/beta_2d_plot_gallery-1.png]]
+
+Open `beta_2d_plot_gallery-2.png`:
+
 [[images/beta_2d_plot_gallery-2.png]]
 
 
