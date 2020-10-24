@@ -597,6 +597,41 @@ beta_2d_plot_gallery(ordination, metadata, targets, prefix, nrows=3, ncols=4, fi
         Width, height in inches. Format: (float, float).
 ```
 
+Below is a simple example. Since there are only eight variables in the metadata, we will reuse these variables multiple times in order to pretend a situation where there are a large number of variables to be tested.
+
+```
+targets = [
+    'barcode-sequence',
+    'body-site',
+    'year',
+    'month',
+    'day',
+    'subject',
+    'reported-antibiotic-usage',
+    'days-since-experiment-start',
+]
+
+targets = targets * 4
+
+api.beta_2d_plot_gallery('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
+                         'moving-pictures-tutorial/sample-metadata.tsv',
+                         targets,
+                         'dokdo-api-outputs/beta_2d_plot_gallery',
+                         figsize=(16, 12))
+```
+
+To give:
+
+```
+Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-0.png
+Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-1.png
+Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-2.png
+```
+
+[[images/beta_2d_plot_gallery-0.png]]
+[[images/beta_2d_plot_gallery-1.png]]
+[[images/beta_2d_plot_gallery-2.png]]
+
 
 
 
