@@ -4,23 +4,17 @@
 * [General Methods](#General-Methods)
     * [get_mf](#get_mf)
 * [Plotting Methods](#Plotting-Methods)
-    * [alpha_diversity_plot](#alpha_diversity_plot)
-    * [alpha_rarefaction_plot](#alpha_rarefaction_plot)
-    * [ancom_volcano_plot](#ancom_volcano_plot)
-    * [beta_2d_plot](#beta_2d_plot)
-    * [beta_3d_plot](#beta_3d_plot)
     * [read_quality_plot](#read_quality_plot)
+    * [denoising_stats_plot](#denoising_stats_plot)
+    * [alpha_rarefaction_plot](#alpha_rarefaction_plot)
+    * [alpha_diversity_plot](#alpha_diversity_plot)
+    * [beta_2d_plot](#beta_2d_plot)
+    * [beta_2d_plot_gallery](#beta_2d_plot_gallery)
+    * [beta_3d_plot](#beta_3d_plot)
+    * [distance_matrix_plot](#distance_matrix_plot)
     * [taxa_abundance_bar_plot](#taxa_abundance_bar_plot)
     * [taxa_abundance_box_plot](#taxa_abundance_box_plot)
-    * [distance_matrix_plot](#distance_matrix_plot)
-    * [denoising_stats_plot](#denoising_stats_plot)
-
-
-
-
-
-
-
+    * [ancom_volcano_plot](#ancom_volcano_plot)
 
 
 
@@ -197,63 +191,140 @@ mf.head()
 
 # Plotting Methods <a name="Plotting-Methods"></a>
 
-
-
-## alpha_diversity_plot <a name="alpha_diversity_plot"></a>
+## read_quality_plot <a name="read_quality_plot"></a>
 
 ```
-alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None) -> None
-    This method creates an alpha diversity plot.
+read_quality_plot(demux, strand='forward', ax=None, figsize=None) -> None
+    This method creates a read quality plot.
     
     Parameters
     ----------
-    significance : str
-        Path to the visualization file from the 'qiime diversity 
-        alpha-group-significance' command.
-    where : str
-        Column name to be used for the x-axis.
+    demux : str
+        Path to the visualization file from the 'qiime demux summarize' 
+        command.
+    strand : str, default: 'forward'
+        Read strand to be displayed (either 'forward' or 'reverse').
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    add_swarmplot : bool, default: False
-        Add a swarm plot on top of the box plot.
+```
+
+Below is a simple example.
+
+
+```
+fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(10, 6))
+
+api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'forward', ax=ax1)
+api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'reverse', ax=ax2)
+```
+
+[[images/read_quality_plot-A1.png]]
+
+
+
+
+
+
+
+
+
+
+## denoising_stats_plot <a name="denoising_stats_plot"></a>
+
+```
+denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False, ylimits=None, order=None, hide_nsizes=False) -> None
+    This method creates a grouped box plot using denoising statistics from 
+    DADA2 (i.e. the 'qiime dada2 denoise-paired' command).
+    
+    Parameters
+    ----------
+    stats : str
+        Path to the denoising-stats.qza file.
+    metadata : str
+        Path to the sample-metadata.tsv file.
+    where : str
+        Column name of the sample metadata.
+    ax : matplotlib.axes.Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
+    log_scale : bool, default: False
+        Draw the y-axis in log scale.
+    ylimits : list, optional
+        Y-axis limits. Format: [float, float].
     order : list, optional
         Order to plot the categorical levels in.
+    hide_nsizes : bool, default: False
+        Hide sample size from x-axis labels.
 ```
 
 Below is a simple example.
 
 ```
-api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
-                         'body-site',
-                         figsize=(8, 5))
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5))
 ```
 
-[[images/alpha_diversity_plot-1.png]]
+[[images/denoising_stats_plot-1.png]]
+
+
+You can draw the y-axis in log scale instead.
+
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5),
+                         log_scale=True)
+```
+
+[[images/denoising_stats_plot-2.png]]
+
+You can change the y-axis limits.
+
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5),
+                         log_scale=True,
+                         ylimits=[1E1, 1E4])
+```
+
+[[images/denoising_stats_plot-3.png]]
 
 You can specify the order of x-axis labels.
 
 ```
-api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
-                         'body-site',
-                         figsize=(8, 5),
-                         order=['left palm', 'right palm', 'gut', 'tongue'])
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5),
+                         log_scale=True,
+                         ylimits=[1E1, 1E4],
+                         order=['Yungay', 'Baquedano'])
 ```
 
-[[images/alpha_diversity_plot-2.png]]
+[[images/denoising_stats_plot-4.png]]
 
+You can hide the sample sizes.
 
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5),
+                         log_scale=True,
+                         ylimits=[1E1, 1E4],
+                         order=['Yungay', 'Baquedano'],
+                         hide_nsizes=True)
+```
 
-
-
-
-
-
-
-
-
-
+[[images/denoising_stats_plot-5.png]]
 
 
 
@@ -348,48 +419,49 @@ api.alpha_rarefaction_plot(rarefaction,
 
 
 
-
-
-
-
-## ancom_volcano_plot <a name="ancom_volcano_plot"></a>
+## alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
-ancom_volcano_plot(ancom, ax=None, figsize=None) -> None
-    This method creates an ANCOM volcano plot.
+alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None) -> None
+    This method creates an alpha diversity plot.
     
     Parameters
     ----------
-    ancom : str
-        Path to the visualization file from the 'qiime composition ancom' 
-        command.
+    significance : str
+        Path to the visualization file from the 'qiime diversity 
+        alpha-group-significance' command.
+    where : str
+        Column name to be used for the x-axis.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
+    add_swarmplot : bool, default: False
+        Add a swarm plot on top of the box plot.
+    order : list, optional
+        Order to plot the categorical levels in.
 ```
 
 Below is a simple example.
 
 ```
-api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv',
-                       figsize=(8, 5))
+api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
+                         'body-site',
+                         figsize=(8, 5))
 ```
 
-[[images/ancom_volcano_plot-A1.png]]
+[[images/alpha_diversity_plot-1.png]]
 
+You can specify the order of x-axis labels.
 
+```
+api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
+                         'body-site',
+                         figsize=(8, 5),
+                         order=['left palm', 'right palm', 'gut', 'tongue'])
+```
 
-
-
-
-
-
-
-
-
-
-
+[[images/alpha_diversity_plot-2.png]]
 
 
 
@@ -503,6 +575,29 @@ api.beta_2d_plot(pcoa,
 
 
 
+## beta_2d_plot_gallery <a name="beta_2d_plot_gallery"></a>
+
+```
+beta_2d_plot_gallery(ordination, metadata, targets, prefix, nrows=3, ncols=4, figsize=None, **kwargs) -> None
+    This method creates a 2D beta diversity plot gallery.
+    
+    Parameters
+    ----------
+    ordination : str or qiime2.sdk.result.Artifact
+        Artifact file or object from ordination.
+    metadata : str or qiime2.metadata.metadata.Metadata
+        Metadata file or object.
+    prefix : str
+        File prefix.
+    nrows : int, default: 3
+        Number of rows of the subplot grid.
+    ncols : int, default: 4
+        Number of rows of the subplot grid.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
+```
+
+
 
 
 
@@ -564,33 +659,20 @@ api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## read_quality_plot <a name="read_quality_plot"></a>
+## distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
-read_quality_plot(demux, strand='forward', ax=None, figsize=None) -> None
-    This method creates a read quality plot.
+distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None) -> None
+    This method creates a histogram from a distance matrix.
     
     Parameters
     ----------
-    demux : str
-        Path to the visualization file from the 'qiime demux summarize' 
-        command.
-    strand : str, default: 'forward'
-        Read strand to be displayed (either 'forward' or 'reverse').
+    distance_matrix : str or qiime2.sdk.result.Artifact
+         Artifact file or object from distance matrix computation.
+    bins : int, optional
+        Number of bins to be displayed.
+    pairs : list, optional
+        List of sample pairs to be shown in red vertical lines.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
@@ -599,30 +681,36 @@ read_quality_plot(demux, strand='forward', ax=None, figsize=None) -> None
 
 Below is a simple example.
 
-
 ```
-fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(10, 6))
-
-api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'forward', ax=ax1)
-api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'reverse', ax=ax2)
+api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza',
+                         figsize=(6, 4))
 ```
 
-[[images/read_quality_plot-A1.png]]
+[[images/distance_matrix_plot-1.png]]
 
+We can separately indicate the distance between any two samples on top of the histogram using `pairs`. 
 
+```
+api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza',
+                         figsize=(6, 4),
+                         pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
+```
 
+[[images/distance_matrix_plot-2.png]]
 
+If you used the QIIME 2 API to perform distance matrix computation, you can directly supply the Artifact object (`distance_matrix`) as shown below. Click [here](QIIME-2-API#compute-distance-matrix-) to learn how to create such Artifact objects.
 
+```
+from qiime2 import Artifact
 
+distance_matrix = Artifact.load('moving-pictures-tutorial/jaccard_distance_matrix.qza')
 
+api.distance_matrix_plot(distance_matrix,
+                         figsize=(6, 4),
+                         pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
+```
 
-
-
-
-
-
-
-
+[[images/distance_matrix_plot-3.png]]
 
 
 
@@ -866,16 +954,6 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 
 
 
-
-
-
-
-
-
-
-
-
-
 ## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
@@ -1017,38 +1095,17 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## distance_matrix_plot <a name="distance_matrix_plot"></a>
+## ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
-distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None) -> None
-    This method creates a histogram from a distance matrix.
+ancom_volcano_plot(ancom, ax=None, figsize=None) -> None
+    This method creates an ANCOM volcano plot.
     
     Parameters
     ----------
-    distance_matrix : str or qiime2.sdk.result.Artifact
-         Artifact file or object from distance matrix computation.
-    bins : int, optional
-        Number of bins to be displayed.
-    pairs : list, optional
-        List of sample pairs to be shown in red vertical lines.
+    ancom : str
+        Path to the visualization file from the 'qiime composition ancom' 
+        command.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
@@ -1058,157 +1115,11 @@ distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=Non
 Below is a simple example.
 
 ```
-api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza',
-                         figsize=(6, 4))
+api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv',
+                       figsize=(8, 5))
 ```
 
-[[images/distance_matrix_plot-1.png]]
-
-We can separately indicate the distance between any two samples on top of the histogram using `pairs`. 
-
-```
-api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza',
-                         figsize=(6, 4),
-                         pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
-```
-
-[[images/distance_matrix_plot-2.png]]
-
-If you used the QIIME 2 API to perform distance matrix computation, you can directly supply the Artifact object (`distance_matrix`) as shown below. Click [here](QIIME-2-API#compute-distance-matrix-) to learn how to create such Artifact objects.
-
-```
-from qiime2 import Artifact
-
-distance_matrix = Artifact.load('moving-pictures-tutorial/jaccard_distance_matrix.qza')
-
-api.distance_matrix_plot(distance_matrix,
-                         figsize=(6, 4),
-                         pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
-```
-
-[[images/distance_matrix_plot-3.png]]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## denoising_stats_plot <a name="denoising_stats_plot"></a>
-
-```
-denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False, ylimits=None, order=None, hide_nsizes=False) -> None
-    This method creates a grouped box plot using denoising statistics from 
-    DADA2 (i.e. the 'qiime dada2 denoise-paired' command).
-    
-    Parameters
-    ----------
-    stats : str
-        Path to the denoising-stats.qza file.
-    metadata : str
-        Path to the sample-metadata.tsv file.
-    where : str
-        Column name of the sample metadata.
-    ax : matplotlib.axes.Axes, optional
-        Axes object to draw the plot onto, otherwise uses the current Axes.
-    figsize : tuple, optional
-        Width, height in inches. Format: (float, float).
-    log_scale : bool, default: False
-        Draw the y-axis in log scale.
-    ylimits : list, optional
-        Y-axis limits. Format: [float, float].
-    order : list, optional
-        Order to plot the categorical levels in.
-    hide_nsizes : bool, default: False
-        Hide sample size from x-axis labels.
-```
-
-Below is a simple example.
-
-```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         figsize=(7, 5))
-```
-
-[[images/denoising_stats_plot-1.png]]
-
-
-You can draw the y-axis in log scale instead.
-
-```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         figsize=(7, 5),
-                         log_scale=True)
-```
-
-[[images/denoising_stats_plot-2.png]]
-
-You can change the y-axis limits.
-
-```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         figsize=(7, 5),
-                         log_scale=True,
-                         ylimits=[1E1, 1E4])
-```
-
-[[images/denoising_stats_plot-3.png]]
-
-You can specify the order of x-axis labels.
-
-```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         figsize=(7, 5),
-                         log_scale=True,
-                         ylimits=[1E1, 1E4],
-                         order=['Yungay', 'Baquedano'])
-```
-
-[[images/denoising_stats_plot-4.png]]
-
-You can hide the sample sizes.
-
-```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         figsize=(7, 5),
-                         log_scale=True,
-                         ylimits=[1E1, 1E4],
-                         order=['Yungay', 'Baquedano'],
-                         hide_nsizes=True)
-```
-
-[[images/denoising_stats_plot-5.png]]
-
-
-
-
-
-
+[[images/ancom_volcano_plot-A1.png]]
 
 
 
