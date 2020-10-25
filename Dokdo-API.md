@@ -76,13 +76,19 @@ Similar to `matplotlib`, the `seaborn` package should have been already installe
 ## get_mf <a name="get_mf"></a>
 
 ```
-get_mf(metadata) -> pandas.core.frame.DataFrame
-    This method returns DataFrame object for metadata.
+get_mf(metadata)
+    This method automatically detects the type of input metadata and converts 
+    it to DataFrame object.
     
     Parameters
     ----------
     metadata : str or qiime2.metadata.metadata.Metadata
         Metadata file or object.
+    
+    Returns
+    -------
+    pandas.DataFrame
+        DataFrame object containing metadata.
 ```
 
 This is a simple example.
@@ -194,7 +200,7 @@ mf.head()
 ## read_quality_plot <a name="read_quality_plot"></a>
 
 ```
-read_quality_plot(demux, strand='forward', ax=None, figsize=None) -> None
+read_quality_plot(demux, strand='forward', ax=None, figsize=None)
     This method creates a read quality plot.
     
     Parameters
@@ -208,6 +214,11 @@ read_quality_plot(demux, strand='forward', ax=None, figsize=None) -> None
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 Below is a simple example.
@@ -234,7 +245,7 @@ api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'r
 ## denoising_stats_plot <a name="denoising_stats_plot"></a>
 
 ```
-denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False, ylimits=None, order=None, hide_nsizes=False) -> None
+denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False, ylimits=None, order=None, hide_nsizes=False)
     This method creates a grouped box plot using denoising statistics from 
     DADA2 (i.e. the 'qiime dada2 denoise-paired' command).
     
@@ -258,6 +269,11 @@ denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=Fa
         Order to plot the categorical levels in.
     hide_nsizes : bool, default: False
         Hide sample size from x-axis labels.
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 Below is a simple example.
@@ -338,7 +354,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
 ## alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
-alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, show_legend=False, legend_loc='best', legend_ncol=1) -> None
+alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, show_legend=False, legend_loc='best', legend_ncol=1)
     This method creates an alpha rarefaction plot.
     
     Parameters
@@ -359,6 +375,11 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
         Legend location specified as in matplotlib.pyplot.legend.
     legend_ncol : int, default: 1
         The number of columns that the legend has.
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 Below is a simple example.
@@ -422,7 +443,7 @@ api.alpha_rarefaction_plot(rarefaction,
 ## alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
-alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None) -> None
+alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None)
     This method creates an alpha diversity plot.
     
     Parameters
@@ -440,6 +461,11 @@ alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=F
         Add a swarm plot on top of the box plot.
     order : list, optional
         Order to plot the categorical levels in.
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 Below is a simple example.
@@ -475,7 +501,7 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 ## beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', title=None) -> None
+beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', title=None)
     This method creates a 2D beta diversity plot.
     
     Parameters
@@ -504,6 +530,11 @@ beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=
         Legend location specified as in matplotlib.pyplot.legend.
     title : str, optional
         Plot title.
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 Below is a simple example.
@@ -578,8 +609,10 @@ api.beta_2d_plot(pcoa,
 ## beta_2d_plot_gallery <a name="beta_2d_plot_gallery"></a>
 
 ```
-beta_2d_plot_gallery(ordination, metadata, targets, prefix, nrows=3, ncols=4, figsize=None, **kwargs) -> None
-    This method creates a 2D beta diversity plot gallery.
+beta_2d_plot_gallery(ordination, metadata, targets, prefix, nrows=3, ncols=4, figsize=None, **kwargs)
+    This method extends the 'beta_2d_plot' method and allows the user to 
+    automatically create multiple figures of 2D beta diversity plot. This 
+    method is useful when there are multiple variables to be tested.
     
     Parameters
     ----------
@@ -652,7 +685,7 @@ Open `beta_2d_plot_gallery-2.png`:
 ## beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
-beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figsize=None, show_legend=False, legend_loc='best') -> None
+beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figsize=None, show_legend=False, legend_loc='best')
     This method creates a 3D beta diversity plot.
     
     Parameters
@@ -678,6 +711,11 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figs
         Show the legend.
     legend_loc : str, default: 'best'
         Legend location specified as in matplotlib.pyplot.legend.
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 Below is a simple example.
@@ -705,7 +743,7 @@ api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
 ## distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
-distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None) -> None
+distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None)
     This method creates a histogram from a distance matrix.
     
     Parameters
@@ -720,6 +758,11 @@ distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=Non
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 Below is a simple example.
@@ -767,7 +810,7 @@ api.distance_matrix_plot(distance_matrix,
 ## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None) -> None
+taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None)
     This method creates a taxa abundance plot.
     
     Parameters
@@ -823,6 +866,11 @@ taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         List of the x-axis labels.
     taxa_names : list, optional
         List of taxa names to be displayed.
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 Below is a simple example.
@@ -1000,7 +1048,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 ## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
-taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None) -> None
+taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None)
     This method creates a taxa abundance box plot.
     
     Parameters
@@ -1062,6 +1110,11 @@ taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         List of taxa names to be displayed.
     ylimits : list, optional
         Y-axis limits. Format: [float, float].
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 Below is a simple example.
@@ -1141,7 +1194,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 ## ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
-ancom_volcano_plot(ancom, ax=None, figsize=None) -> None
+ancom_volcano_plot(ancom, ax=None, figsize=None)
     This method creates an ANCOM volcano plot.
     
     Parameters
@@ -1153,6 +1206,11 @@ ancom_volcano_plot(ancom, ax=None, figsize=None) -> None
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 Below is a simple example.
