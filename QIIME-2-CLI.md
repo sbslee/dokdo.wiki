@@ -172,7 +172,7 @@ where the x-axis is centered log-ratio (CLR) of relative abundance and the y-axi
 
 <img src="equations/centered-log-ratio.gif" height="40"/>
 
-where *b* is the observed frequencies and *G(x)* is their geometric mean.
+where *x* is the observed frequencies and *G(x)* is their geometric mean.
 
 This [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) by Jamie Morton in QIIME 2 Forum gives a great summary of ANCOM (I am just copying and pasting below):
 
