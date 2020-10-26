@@ -500,7 +500,7 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 ## beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', title=None, hue_order=None, **kwargs)
+beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', title=None, hue_order=None, style_order=None, legend_ncol=1, legend_type='brief', **kwargs)
     This method creates a 2D beta diversity plot.
     
     Parameters
@@ -531,6 +531,12 @@ beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=
         Plot title.
     hue_order : list, optional
         Specify the order of categorical levels of the 'hue' semantic.
+    style_order : list, optional
+        Specify the order of categorical levels of the 'style' semantic.
+    legend_ncol : int, default: 1
+        The number of columns that the legend has.
+    legend_type : str, default: 'brief'
+        Legend type as in seaborn.scatterplot ('brief' or 'full').
     kwargs : dict, optional
         Other keyword arguments passed down to matplotlib.axes.Axes.scatter.
     
