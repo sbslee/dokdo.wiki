@@ -164,11 +164,13 @@ qiime diversity beta-rarefaction \
 
 # Differential Abundance <a name="Differential-Abundance"></a>
 
-In QIIME 2, differential abundance of bacteria can be tested using analysis of composition of microbiomes (ANCOM). After each ANCOM, we can make a volcano plot as shown below:
+In QIIME 2, differential abundance of bacteria can be tested using the analysis of composition of microbiomes (ANCOM). After each ANCOM, we can make a volcano plot as shown below:
 
 [[images/ancom_volcano_plot-A1.png]]
 
-where the x-axis is centered log-ratio (CLR) of relative abundance and the y-axis is the W value which represents the number of rejected null hypotheses.
+where the x-axis is centered log-ratio (CLR) of relative abundance and the y-axis is the W value which represents the number of rejected null hypotheses. The W value will be explained in more detail below. If you are not familiar with the CLR transformation, it is defined as:
+
+<img src="equations/centered-log-ratio.gif" height="50"/>
 
 This [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) by Jamie Morton in QIIME 2 Forum gives a great summary of ANCOM (I am just copying and pasting below):
 
