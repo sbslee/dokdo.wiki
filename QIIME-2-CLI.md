@@ -170,7 +170,9 @@ In QIIME 2, differential abundance of bacteria can be tested using the analysis 
 
 where the x-axis is centered log-ratio (CLR) of relative abundance and the y-axis is the W value which represents the number of rejected null hypotheses. The W value will be explained in more detail below. If you are not familiar with the CLR transformation, it is defined as:
 
-<img src="equations/centered-log-ratio.gif" height="50"/>
+<img src="equations/centered-log-ratio.gif" height="40"/>
+
+where *b* is the observed frequencies and *G(x)* is their geometric mean.
 
 This [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) by Jamie Morton in QIIME 2 Forum gives a great summary of ANCOM (I am just copying and pasting below):
 
