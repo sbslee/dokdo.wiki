@@ -253,8 +253,8 @@ denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=Fa
     ----------
     stats : str
         Path to the denoising-stats.qza file.
-    metadata : str
-        Path to the sample-metadata.tsv file.
+    metadata : str or qiime2.metadata.metadata.Metadata
+        Metadata file or object.
     where : str
         Column name of the sample metadata.
     ax : matplotlib.axes.Axes, optional
@@ -354,7 +354,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
 ## alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
-alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, show_legend=False, legend_loc='best', legend_ncol=1)
+alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, show_legend=False, legend_loc='best', legend_ncol=1, hue_order=None, **kwargs)
     This method creates an alpha rarefaction plot.
     
     Parameters
@@ -375,11 +375,10 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
         Legend location specified as in matplotlib.pyplot.legend.
     legend_ncol : int, default: 1
         The number of columns that the legend has.
-    
-    Returns
-    -------
-    matplotlib.axes.Axes
-        Returns the Axes object with the plot drawn onto it.
+    hue_order : list, optional
+        Specify the order of categorical levels of the 'hue' semantic.
+    kwargs : dict, optional
+        Other keyword arguments passed down to matplotlib.axes.Axes.scatter.
 ```
 
 Below is a simple example.
@@ -501,7 +500,7 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 ## beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', title=None)
+beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', title=None, hue_order=None, **kwargs)
     This method creates a 2D beta diversity plot.
     
     Parameters
@@ -530,6 +529,10 @@ beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=
         Legend location specified as in matplotlib.pyplot.legend.
     title : str, optional
         Plot title.
+    hue_order : list, optional
+        Specify the order of categorical levels of the 'hue' semantic.
+    kwargs : dict, optional
+        Other keyword arguments passed down to matplotlib.axes.Axes.scatter.
     
     Returns
     -------
@@ -685,7 +688,7 @@ Open `beta_2d_plot_gallery-2.png`:
 ## beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
-beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figsize=None, show_legend=False, legend_loc='best')
+beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, figsize=None, show_legend=False, legend_loc='best', hue_order=None, **kwargs)
     This method creates a 3D beta diversity plot.
     
     Parameters
@@ -695,8 +698,8 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figs
         bray_curtis_pcoa_results.qza).
     metadata : str or qiime2.metadata.metadata.Metadata
         Metadata file or object.
-    where : str
-        Column name of the sample metadata.
+    hue : str, optional
+        Grouping variable that will produce points with different colors.
     azim : int, default: -60
         Elevation viewing angle.
     elev : int, default: 30
@@ -711,6 +714,10 @@ beta_3d_plot(ordination, metadata, where, azim=-60, elev=30, s=80, ax=None, figs
         Show the legend.
     legend_loc : str, default: 'best'
         Legend location specified as in matplotlib.pyplot.legend.
+    hue_order : list, optional
+        Specify the order of categorical levels of the 'hue' semantic.
+    kwargs : dict, optional
+        Other keyword arguments passed down to matplotlib.axes.Axes.scatter.
     
     Returns
     -------
