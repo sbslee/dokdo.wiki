@@ -109,8 +109,9 @@ Note that in both cases, the styling is set locally. If you are planning to make
 
 ```
 import seaborn as sns
-
 sns.set()
+
+# import matplotlib.pyplot as plt
 # plt.style.use('ggplot')
 ```
 
