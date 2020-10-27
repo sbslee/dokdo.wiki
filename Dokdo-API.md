@@ -75,6 +75,8 @@ with sns.axes_style('darkgrid'):
                              figsize=(7, 5))
 ```
 
+[[images/Controlling-Figure-Aesthetics-1.png]]
+
 Similar to `matplotlib`, the `seaborn` package should have been already installed with QIIME 2. I heavily use `seaborn` in Dokdo for plotting, and personally plots look way better with extra styling.
 
 
@@ -90,6 +92,8 @@ with plt.style.context('ggplot'):
                              figsize=(7, 5))
 ```
 
+[[images/Controlling-Figure-Aesthetics-2.png]]
+
 Note that in both cases, the styling is set locally. If you are planning to make many plots and if you want to set the style for all of them (i.e. globally), use the following:
 
 ```
@@ -99,7 +103,7 @@ sns.set()
 # plt.style.use('ggplot')
 ```
 
-[[images/Controlling-Figure-Aesthetics-1.png]]
+
 
 Finally, if you want to turn off the styling at any point after setting it globally, use the following:
 
@@ -108,8 +112,6 @@ import matplotlib
 
 matplotlib.rc_file_defaults()
 ```
-
-[[images/Controlling-Figure-Aesthetics-2.png]]
 
 
 
