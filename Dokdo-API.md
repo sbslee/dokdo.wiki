@@ -121,7 +121,6 @@ Finally, if you want to turn off the styling at any point after setting it globa
 
 ```
 import matplotlib
-
 matplotlib.rc_file_defaults()
 ```
 
