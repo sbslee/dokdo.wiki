@@ -1,6 +1,10 @@
 # Table of Contents
 
+# Table of Contents
+
 * [Introduction](#Introduction)
+* [Tips](#Tips)
+    * [Controlling Figure Aesthetics](#Controlling-Figure-Aesthetics)
 * [General Methods](#General-Methods)
     * [get_mf](#get_mf)
 * [Plotting Methods](#Plotting-Methods)
@@ -61,6 +65,60 @@ Similar to `matplotlib`, the `seaborn` package should have been already installe
 
 
 
+
+
+
+# Tips <a name="Tips"></a>
+
+## Controlling Figure Aesthetics <a name="Controlling-Figure-Aesthetics"></a>
+
+At this point, you are ready to make some pretty plots. To make them even more attractive, you can change the figure style.
+
+```
+import seaborn as sns
+
+with sns.axes_style('darkgrid'):
+    api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                             'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                             'transect-name',
+                             figsize=(7, 5))
+```
+
+Similar to `matplotlib`, the `seaborn` package should have been already installed with QIIME 2. I heavily use `seaborn` in Dokdo for plotting, and personally plots look way better with extra styling.
+
+
+If you are coming from the world of the R software, you may find the `ggplot` style more soothing for your eyes.
+
+```
+import matplotlib.pyplot as plt
+
+with plt.style.context('ggplot'):
+    api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                             'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                             'transect-name',
+                             figsize=(7, 5))
+```
+
+Note that in both cases, the styling is set locally. If you are planning to make many plots and if you want to set the style for all of them (i.e. globally), use the following:
+
+```
+import seaborn as sns
+
+sns.set()
+# plt.style.use('ggplot')
+```
+
+[[images/Controlling-Figure-Aesthetics-1.png]]
+
+Finally, if you want to turn off the styling at any point after setting it globally, use the following:
+
+```
+import matplotlib
+
+matplotlib.rc_file_defaults()
+```
+
+[[images/Controlling-Figure-Aesthetics-2.png]]
 
 
 
