@@ -63,7 +63,18 @@ You should have the `matplotlib` package already installed in your environment b
 
 ## Controlling Figure Aesthetics <a name="Controlling-Figure-Aesthetics"></a>
 
-At this point, you are ready to make some pretty plots. To make them even more attractive, you can change the figure style.
+At this point, you are ready to make some pretty plots. Below I will show an example plot using the `denoising_stats_plot` method.
+
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5))
+```
+
+[[images/Controlling-Figure-Aesthetics-A1.png]]
+
+To make plots even more attractive, you can change the figure style.
 
 ```
 import seaborn as sns
@@ -75,7 +86,7 @@ with sns.axes_style('darkgrid'):
                              figsize=(7, 5))
 ```
 
-[[images/Controlling-Figure-Aesthetics-1.png]]
+[[images/Controlling-Figure-Aesthetics-A2.png]]
 
 Similar to `matplotlib`, the `seaborn` package should have been already installed with QIIME 2. I heavily use `seaborn` in Dokdo for plotting, and personally plots look way better with extra styling.
 
@@ -92,7 +103,7 @@ with plt.style.context('ggplot'):
                              figsize=(7, 5))
 ```
 
-[[images/Controlling-Figure-Aesthetics-2.png]]
+[[images/Controlling-Figure-Aesthetics-A3.png]]
 
 Note that in both cases, the styling is set locally. If you are planning to make many plots and if you want to set the style for all of them (i.e. globally), use the following:
 
@@ -874,13 +885,18 @@ api.distance_matrix_plot(distance_matrix,
 ## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None)
+taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, title=None, **kwargs)
     This method creates a taxa abundance plot.
+    
+    Although the input visualization file should contain medatadata already, 
+    you can replace it with new metadata by using the 'metadata' option.
     
     Parameters
     ----------
     taxa : str
         Path to the visualization file from the 'qiime taxa barplot'.
+    metadata : str or qiime2.metadata.metadata.Metadata
+        Metadata file or object.
     level : int
         Taxonomic level at which the features should be collapsed.
     by : list of str
@@ -896,9 +912,12 @@ taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         The width of the bars.
     count : int, default: 0
         The number of taxa to display. When 0, display all.
-    exclude_samples : dict
-        Dictionary of column name(s) to list(s) of column value(s) to use to 
-        exclude samples.
+    exclude_samples : dict, optional
+        Filtering logic used for sample exclusion.
+        Format: {'col': ['item', ...], ...}.
+    include_samples : dict, optional
+        Filtering logic used for sample inclusion.
+        Format: {'col': ['item', ...], ...}.
     exclude_taxa : list
         The taxa names to be excluded when matched. Case insenstivie.
     show_legend : bool, default: False
@@ -930,6 +949,10 @@ taxa_abundance_bar_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         List of the x-axis labels.
     taxa_names : list, optional
         List of taxa names to be displayed.
+    title : str, optional
+        Plot title.
+    kwargs : dict, optional
+        Additional keyword arguments are documented in DataFrame.plot.
     
     Returns
     -------
@@ -1115,6 +1138,9 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None)
     This method creates a taxa abundance box plot.
     
+    The y-axis can be drawn at log scale with the 'log_scale' option, in 
+    which case a pseudocount of 1 will be added to remove 0 values.
+    
     Parameters
     ----------
     taxa : str
@@ -1190,7 +1216,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             size=3)
 ```
 
-[[images/taxa_abundance_box_plot-1.png]]
+[[images/taxa_abundance_box_plot-A1.png]]
 
 You can control how many taxa to display.
 
@@ -1202,7 +1228,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             count=8)
 ```
 
-[[images/taxa_abundance_box_plot-2.png]]
+[[images/taxa_abundance_box_plot-A2.png]]
 
 You can change the x-labels.
 
@@ -1215,7 +1241,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])
 ```
 
-[[images/taxa_abundance_box_plot-3.png]]
+[[images/taxa_abundance_box_plot-A3.png]]
 
 You can change the y-axis limits.
 
@@ -1229,7 +1255,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ylimits=[0, 100])
 ```
 
-[[images/taxa_abundance_box_plot-4.png]]
+[[images/taxa_abundance_box_plot-A4.png]]
 
 You can draw the y-axis in log scale instead.
 
@@ -1244,7 +1270,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ylimits=[0.8, 120])
 ```
 
-[[images/taxa_abundance_box_plot-5.png]]
+[[images/taxa_abundance_box_plot-A5.png]]
 
 
 
