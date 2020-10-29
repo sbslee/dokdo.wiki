@@ -3,24 +3,37 @@
 * [Introduction](#Introduction)
 * [Removal of Adapters and Primers](#Removal-of-Adapters-and-Primers)
 * [Identification of ASVs](#Identification-of-ASVs)
-* [Taxonomy Classification](#Taxonomy-Classification)
 * [Alpha Rarefaction](#Alpha-Rarefaction)
 * [Beta Rarefaction](#Beta-Rarefaction)
-* [Differential Abundance](#Differential-Abundance)
 * [Compute Core Metrics](#Compute-Core-Metrics)
 * [Alpha Diversity](#Alpha-Diversity)
 * [Merge Multiple Sequencing Runs](#Merge-Multiple-Sequencing-Runs)
 * [Phylogenetic Tree](#Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
+* [Taxonomy Classification](#Taxonomy-Classification)
+* [Differential Abundance](#Differential-Abundance)
+
+
+
+
+
+
+
+
+
 
 # Introduction <a name="Introduction"></a>
 
-This page documents select information and resources pertaining to the QIIME2 command line interface (CLI) that I find particularly useful. That said, any materials on this page may not be applicable, or even appropriate, for your specific case (you've been warned!). For full description and details on the QIIME2 CLI, I highly recommend that you visit the QIIME2 Docs and/or Forum [1].
+This page documents select information and resources pertaining to the QIIME2 CLI that I find particularly useful. That said, any materials on this page may not be applicable, or even appropriate, for your specific case (you've been warned!). For full description and details on the QIIME2 CLI, I highly recommend that you visit the QIIME2 Docs and/or Forum.
 
-```
-References
-[1] https://qiime2.org/
-```
+
+
+
+
+
+
+
+
 
 # Removal of Adapters and Primers <a name="Removal-of-Adapters-and-Primers"></a>
 
@@ -42,6 +55,15 @@ qiime cutadapt trim-paired \
 References:
 https://teichlab.github.io/scg_lib_structs/methods_html/SMART-seq_family.html
 ```
+
+
+
+
+
+
+
+
+
 
 # Identification of ASVs <a name="Identification-of-ASVs"></a>
 
@@ -88,6 +110,243 @@ qiime metadata tabulate \
 --o-visualization denoising-stats.qzv
 ```
 
+
+
+
+
+
+
+
+
+
+# Alpha Rarefaction <a name="Alpha-Rarefaction"></a>
+
+```
+qiime diversity alpha-rarefaction \
+--i-table table.qza \
+--i-phylogeny rooted-tree.qza \
+--p-max-depth 57349 \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization alpha-rarefaction.qzv
+```
+
+
+
+
+
+
+
+
+
+
+# Beta Rarefaction <a name="Beta-Rarefaction"></a>
+
+```
+qiime diversity beta-rarefaction \
+--i-table table.qza \
+--i-phylogeny rooted-tree.qza \
+--p-metric weighted_unifrac \
+--p-clustering-method upgma \
+--m-metadata-file sample-metadata-updated.tsv \
+--p-sampling-depth 7318 \
+--o-visualization beta-rarefaction.qza
+```
+
+
+
+
+
+
+
+
+
+
+# Compute Core Metrics <a name="Compute-Core-Metrics"></a>
+
+The `qiime diversity core-metrics-phylogenetic` command is essentially a convenience command which automatically runs multiple QIIME commands for you. I use this command to perform alpha and beta diversity analyses.
+
+```
+qiime diversity core-metrics-phylogenetic \
+--i-phylogeny rooted-tree.qza \
+--i-table table.qza \
+--p-sampling-depth 7318 \
+--m-metadata-file sample-metadata.tsv \
+--output-dir core-metrics-results
+```
+
+To give:
+
+```
+Saved FeatureTable[Frequency] to: core-metrics-results/rarefied_table.qza
+Saved SampleData[AlphaDiversity] to: core-metrics-results/faith_pd_vector.qza
+Saved SampleData[AlphaDiversity] to: core-metrics-results/observed_features_vector.qza
+Saved SampleData[AlphaDiversity] to: core-metrics-results/shannon_vector.qza
+Saved SampleData[AlphaDiversity] to: core-metrics-results/evenness_vector.qza
+Saved DistanceMatrix to: core-metrics-results/unweighted_unifrac_distance_matrix.qza
+Saved DistanceMatrix to: core-metrics-results/weighted_unifrac_distance_matrix.qza
+Saved DistanceMatrix to: core-metrics-results/jaccard_distance_matrix.qza
+Saved DistanceMatrix to: core-metrics-results/bray_curtis_distance_matrix.qza
+Saved PCoAResults to: core-metrics-results/unweighted_unifrac_pcoa_results.qza
+Saved PCoAResults to: core-metrics-results/weighted_unifrac_pcoa_results.qza
+Saved PCoAResults to: core-metrics-results/jaccard_pcoa_results.qza
+Saved PCoAResults to: core-metrics-results/bray_curtis_pcoa_results.qza
+Saved Visualization to: core-metrics-results/unweighted_unifrac_emperor.qzv
+Saved Visualization to: core-metrics-results/weighted_unifrac_emperor.qzv
+Saved Visualization to: core-metrics-results/jaccard_emperor.qzv
+Saved Visualization to: core-metrics-results/bray_curtis_emperor.qzv
+```
+
+
+
+
+
+
+
+
+
+
+# Alpha Diversity <a name="Alpha-Diversity"></a>
+
+When you compute the core metrics as shown above, you will have already produced alpha diversity measurements. All you need to do is create the visualization files.
+
+```
+qiime diversity alpha-group-significance \
+--i-alpha-diversity core-metrics-results/faith_pd_vector.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/faith_pd_group-significance.qzv
+
+qiime diversity alpha-group-significance \
+--i-alpha-diversity core-metrics-results/evenness_vector.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/evenness_group-significance.qzv
+
+qiime diversity alpha-group-significance \
+--i-alpha-diversity core-metrics-results/shannon_vector.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/shannon_group-significance.qzv
+```
+
+Each visualization comes with p-values and q-values (p-values adjusted by the Benjamini-Hochberg correction) from Kruskal-Wallis testing. Kruskal-Wallis is a non-parametric version of the one-way ANOVA test. Just as ANOVA can be applied to 2+ groups and is a generalization of the t-test (which works with 2 groups only), Kruskal-Wallis can be applied to 2+ groups and is a generalization of the Mann-Whitney U test.
+
+q-value = adjusted p-value = p-value * (total number of hypotheses tested) / (rank of the p-value)
+
+
+
+
+
+
+
+
+
+
+# Merge Multiple Sequencing Runs <a name="Merge-Multiple-Sequencing-Runs"></a>
+
+```
+qiime feature-table merge \
+--i-tables table-1.qza \
+--i-tables table-2.qza \
+--i-tables table-3.qza \
+--o-merged-table table.qza
+
+qiime feature-table merge-seqs \
+--i-data rep-seqs-1.qza \
+--i-data rep-seqs-2.qza \
+--i-data rep-seqs-3.qza \
+--o-merged-data rep-seqs.qza
+```
+
+
+
+
+
+
+
+
+
+
+# Phylogenetic Tree <a name="Phylogenetic-Tree"></a>
+
+Phylogenetic trees are important for many downstream analyses. We can construct a phylogenetic tree by following the four steps described below.
+
+Step 1: Carry out multiple sequence alignment using the Mafft program.
+
+```
+qiime alignment mafft \
+--i-sequences rep-seqs.qza \
+--o-alignment aligned-rep-seqs.qza
+```
+
+Step 2: Mask unconserved and highly gapped positions from an alignment. These positions are generally considered to add noise to a resulting phylogenetic tree.
+
+```
+qiime alignment mask \
+--i-alignment aligned-rep-seqs.qza \
+--o-masked-alignment masked-aligned-rep-seqs.qza
+```
+
+Step 3: Create the tree using the Fasttree program
+
+```
+qiime phylogeny fasttree \
+--i-alignment masked-aligned-rep-seqs.qza \
+--o-tree unrooted-tree.qza
+```
+
+Step 4: Root the tree using the longest root
+
+```
+qiime phylogeny midpoint-root \
+--i-tree unrooted-tree.qza \
+--o-rooted-tree rooted-tree.qza
+```
+
+
+
+
+
+
+
+
+
+
+# Filtering Data <a name="Filtering-Data"></a>
+
+In QIIME 2, we can perform filtering on ASV tables, sequences, and even distance matrices.
+
+```
+# Filter out the ASVs that show up in only one sample.
+
+qiime feature-table filter-features \
+--i-table table.qza \
+--p-min-samples 2 \
+--o-filtered-table filtered-table.qza
+
+# Filter out the ASVs with a total abundance of less than 10.
+
+qiime feature-table filter-features \
+--i-table table.qza \
+--p-min-frequency 10 \
+--o-filtered-table filtered-table.qza
+
+# Filter sequences based on an already filtered ASV table.
+
+qiime feature-table filter-seqs \
+--i-data rep-seqs.qza \
+--i-table filtered-table.qza \
+--o-filtered-data filtered-rep-seqs.qza
+```
+
+Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a comprehensive QIIME2 tutorial related to filtering data.
+
+
+
+
+
+
+
+
+
+
 # Taxonomy Classification <a name="Taxonomy-Classification"></a>
 
 I perform taxonomy classification with the `qiime feature-classifier classify-sklearn` command (click [here](https://docs.qiime2.org/2020.8/plugins/available/feature-classifier/classify-sklearn/) to see the official docs).
@@ -127,30 +386,6 @@ qiime taxa barplot \
 --i-taxonomy taxonomy.qza \
 --m-metadata-file sample-metadata.tsv \
 --o-visualization taxa-bar-plots.qzv
-```
-
-# Alpha Rarefaction <a name="Alpha-Rarefaction"></a>
-
-```
-qiime diversity alpha-rarefaction \
---i-table table.qza \
---i-phylogeny rooted-tree.qza \
---p-max-depth 57349 \
---m-metadata-file sample-metadata.tsv \
---o-visualization alpha-rarefaction.qzv
-```
-
-# Beta Rarefaction <a name="Beta-Rarefaction"></a>
-
-```
-qiime diversity beta-rarefaction \
---i-table table.qza \
---i-phylogeny rooted-tree.qza \
---p-metric weighted_unifrac \
---p-clustering-method upgma \
---m-metadata-file sample-metadata-updated.tsv \
---p-sampling-depth 7318 \
---o-visualization beta-rarefaction.qza
 ```
 
 
@@ -203,145 +438,3 @@ qiime composition ancom \
 --m-metadata-column SelfCluster \
 --o-visualization ancom-SelfCluster.qzv
 ```
-
-# Compute Core Metrics <a name="Compute-Core-Metrics"></a>
-
-The `qiime diversity core-metrics-phylogenetic` command is essentially a convenience command which automatically runs multiple QIIME commands for you. I use this command to perform alpha and beta diversity analyses.
-
-```
-qiime diversity core-metrics-phylogenetic \
---i-phylogeny rooted-tree.qza \
---i-table table.qza \
---p-sampling-depth 7318 \
---m-metadata-file sample-metadata.tsv \
---output-dir core-metrics-results
-```
-
-To give:
-
-```
-Saved FeatureTable[Frequency] to: core-metrics-results/rarefied_table.qza
-Saved SampleData[AlphaDiversity] to: core-metrics-results/faith_pd_vector.qza
-Saved SampleData[AlphaDiversity] to: core-metrics-results/observed_features_vector.qza
-Saved SampleData[AlphaDiversity] to: core-metrics-results/shannon_vector.qza
-Saved SampleData[AlphaDiversity] to: core-metrics-results/evenness_vector.qza
-Saved DistanceMatrix to: core-metrics-results/unweighted_unifrac_distance_matrix.qza
-Saved DistanceMatrix to: core-metrics-results/weighted_unifrac_distance_matrix.qza
-Saved DistanceMatrix to: core-metrics-results/jaccard_distance_matrix.qza
-Saved DistanceMatrix to: core-metrics-results/bray_curtis_distance_matrix.qza
-Saved PCoAResults to: core-metrics-results/unweighted_unifrac_pcoa_results.qza
-Saved PCoAResults to: core-metrics-results/weighted_unifrac_pcoa_results.qza
-Saved PCoAResults to: core-metrics-results/jaccard_pcoa_results.qza
-Saved PCoAResults to: core-metrics-results/bray_curtis_pcoa_results.qza
-Saved Visualization to: core-metrics-results/unweighted_unifrac_emperor.qzv
-Saved Visualization to: core-metrics-results/weighted_unifrac_emperor.qzv
-Saved Visualization to: core-metrics-results/jaccard_emperor.qzv
-Saved Visualization to: core-metrics-results/bray_curtis_emperor.qzv
-```
-
-# Alpha Diversity <a name="Alpha-Diversity"></a>
-
-When you compute the core metrics as shown above, you will have already produced alpha diversity measurements. All you need to do is create the visualization files.
-
-```
-qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results/faith_pd_vector.qza \
---m-metadata-file sample-metadata.tsv \
---o-visualization core-metrics-results/faith_pd_group-significance.qzv
-
-qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results/evenness_vector.qza \
---m-metadata-file sample-metadata.tsv \
---o-visualization core-metrics-results/evenness_group-significance.qzv
-
-qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results/shannon_vector.qza \
---m-metadata-file sample-metadata.tsv \
---o-visualization core-metrics-results/shannon_group-significance.qzv
-```
-
-Each visualization comes with p-values and q-values (p-values adjusted by the Benjamini-Hochberg correction) from Kruskal-Wallis testing. Kruskal-Wallis is a non-parametric version of the one-way ANOVA test. Just as ANOVA can be applied to 2+ groups and is a generalization of the t-test (which works with 2 groups only), Kruskal-Wallis can be applied to 2+ groups and is a generalization of the Mann-Whitney U test.
-
-q-value = adjusted p-value = p-value * (total number of hypotheses tested) / (rank of the p-value)
-
-
-# Merge Multiple Sequencing Runs <a name="Merge-Multiple-Sequencing-Runs"></a>
-
-```
-qiime feature-table merge \
---i-tables table-1.qza \
---i-tables table-2.qza \
---i-tables table-3.qza \
---o-merged-table table.qza
-
-qiime feature-table merge-seqs \
---i-data rep-seqs-1.qza \
---i-data rep-seqs-2.qza \
---i-data rep-seqs-3.qza \
---o-merged-data rep-seqs.qza
-```
-
-# Phylogenetic Tree <a name="Phylogenetic-Tree"></a>
-
-Phylogenetic trees are important for many downstream analyses. We can construct a phylogenetic tree by following the four steps described below.
-
-Step 1: Carry out multiple sequence alignment using the Mafft program.
-
-```
-qiime alignment mafft \
---i-sequences rep-seqs.qza \
---o-alignment aligned-rep-seqs.qza
-```
-
-Step 2: Mask unconserved and highly gapped positions from an alignment. These positions are generally considered to add noise to a resulting phylogenetic tree.
-
-```
-qiime alignment mask \
---i-alignment aligned-rep-seqs.qza \
---o-masked-alignment masked-aligned-rep-seqs.qza
-```
-
-Step 3: Create the tree using the Fasttree program
-
-```
-qiime phylogeny fasttree \
---i-alignment masked-aligned-rep-seqs.qza \
---o-tree unrooted-tree.qza
-```
-
-Step 4: Root the tree using the longest root
-
-```
-qiime phylogeny midpoint-root \
---i-tree unrooted-tree.qza \
---o-rooted-tree rooted-tree.qza
-```
-
-# Filtering Data <a name="Filtering-Data"></a>
-
-In QIIME 2, we can perform filtering on ASV tables, sequences, and even distance matrices.
-
-```
-# Filter out the ASVs that show up in only one sample.
-
-qiime feature-table filter-features \
---i-table table.qza \
---p-min-samples 2 \
---o-filtered-table filtered-table.qza
-
-# Filter out the ASVs with a total abundance of less than 10.
-
-qiime feature-table filter-features \
---i-table table.qza \
---p-min-frequency 10 \
---o-filtered-table filtered-table.qza
-
-# Filter sequences based on an already filtered ASV table.
-
-qiime feature-table filter-seqs \
---i-data rep-seqs.qza \
---i-table filtered-table.qza \
---o-filtered-data filtered-rep-seqs.qza
-```
-
-Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a comprehensive QIIME2 tutorial related to filtering data.
