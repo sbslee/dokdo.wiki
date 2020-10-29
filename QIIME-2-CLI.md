@@ -3,11 +3,11 @@
 * [Introduction](#Introduction)
 * [Removal of Adapters and Primers](#Removal-of-Adapters-and-Primers)
 * [Identification of ASVs](#Identification-of-ASVs)
+* [Merge Multiple Sequencing Runs](#Merge-Multiple-Sequencing-Runs)
 * [Alpha Rarefaction](#Alpha-Rarefaction)
 * [Beta Rarefaction](#Beta-Rarefaction)
 * [Compute Core Metrics](#Compute-Core-Metrics)
 * [Alpha Diversity](#Alpha-Diversity)
-* [Merge Multiple Sequencing Runs](#Merge-Multiple-Sequencing-Runs)
 * [Phylogenetic Tree](#Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
 * [Taxonomy Classification](#Taxonomy-Classification)
@@ -108,6 +108,31 @@ qiime feature-table tabulate-seqs \
 qiime metadata tabulate \
 --m-input-file denoising-stats.qza \
 --o-visualization denoising-stats.qzv
+```
+
+
+
+
+
+
+
+
+
+
+# Merge Multiple Sequencing Runs <a name="Merge-Multiple-Sequencing-Runs"></a>
+
+```
+qiime feature-table merge \
+--i-tables table-1.qza \
+--i-tables table-2.qza \
+--i-tables table-3.qza \
+--o-merged-table table.qza
+
+qiime feature-table merge-seqs \
+--i-data rep-seqs-1.qza \
+--i-data rep-seqs-2.qza \
+--i-data rep-seqs-3.qza \
+--o-merged-data rep-seqs.qza
 ```
 
 
@@ -229,31 +254,6 @@ qiime diversity alpha-group-significance \
 Each visualization comes with p-values and q-values (p-values adjusted by the Benjamini-Hochberg correction) from Kruskal-Wallis testing. Kruskal-Wallis is a non-parametric version of the one-way ANOVA test. Just as ANOVA can be applied to 2+ groups and is a generalization of the t-test (which works with 2 groups only), Kruskal-Wallis can be applied to 2+ groups and is a generalization of the Mann-Whitney U test.
 
 q-value = adjusted p-value = p-value * (total number of hypotheses tested) / (rank of the p-value)
-
-
-
-
-
-
-
-
-
-
-# Merge Multiple Sequencing Runs <a name="Merge-Multiple-Sequencing-Runs"></a>
-
-```
-qiime feature-table merge \
---i-tables table-1.qza \
---i-tables table-2.qza \
---i-tables table-3.qza \
---o-merged-table table.qza
-
-qiime feature-table merge-seqs \
---i-data rep-seqs-1.qza \
---i-data rep-seqs-2.qza \
---i-data rep-seqs-3.qza \
---o-merged-data rep-seqs.qza
-```
 
 
 
@@ -437,4 +437,24 @@ qiime composition ancom \
 --m-metadata-file sample-metadata-3.tsv \
 --m-metadata-column SelfCluster \
 --o-visualization ancom-SelfCluster.qzv
+```
+
+If you want to perform a differential abundance test at a specific taxonomic level, use the following:
+
+```
+qiime taxa collapse \
+  --i-table gut-table.qza \
+  --i-taxonomy taxonomy.qza \
+  --p-level 6 \
+  --o-collapsed-table gut-table-l6.qza
+
+qiime composition add-pseudocount \
+  --i-table gut-table-l6.qza \
+  --o-composition-table comp-gut-table-l6.qza
+
+qiime composition ancom \
+  --i-table comp-gut-table-l6.qza \
+  --m-metadata-file sample-metadata.tsv \
+  --m-metadata-column subject \
+  --o-visualization l6-ancom-subject.qzv
 ```
