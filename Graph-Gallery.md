@@ -14,8 +14,7 @@
 
 # Introduction <a name="Introduction"></a>
 
-The main purpose of this section is to display many example charts produced 
-with the Dokdo API.
+The main purpose of this section is to showcase the awesome data visualization potentials of Dokdo.
 
 
 
