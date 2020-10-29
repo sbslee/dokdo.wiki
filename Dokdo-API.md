@@ -1,7 +1,5 @@
 # Table of Contents
 
-# Table of Contents
-
 * [Introduction](#Introduction)
 * [Tips](#Tips)
     * [Controlling Figure Aesthetics](#Controlling-Figure-Aesthetics)

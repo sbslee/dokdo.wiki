@@ -1,3 +1,33 @@
+# Table of Contents
+
+* [Introduction](#Introduction)
+* [Grouped Box Chart for Taxa Abundance](#Grouped-Box-Chart-for-Taxa-Abundance)
+
+
+
+
+
+
+
+
+
+
+# Introduction <a name="Introduction"></a>
+
+The main purpose of this section is to display many example charts produced 
+with the Dokdo API.
+
+
+
+
+
+
+
+
+
+
+# Grouped Box Chart for Taxa Abundance <a name="Grouped-Box-Chart-for-Taxa-Abundance"></a>
+
 ```
 import matplotlib.gridspec as gridspec
 
