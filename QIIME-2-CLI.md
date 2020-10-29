@@ -409,7 +409,13 @@ where the x-axis is centered log-ratio (CLR) of relative abundance and the y-axi
 
 where *x* is the observed frequencies and *G(x)* is their geometric mean.
 
-This [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) by Jamie Morton in QIIME 2 Forum gives a great summary of ANCOM (I am just copying and pasting below):
+This [post](https://forum.qiime2.org/t/ancom-clr-results-confusion/8794/3) by Jamie Morton in QIIME 2 Forum gives a great summary of the meaning of CLR (I am just copying and pasting below):
+
+clr coordinate do not necessarily imply increase / decrease (since it is not possible do this in the first place). Instead, these coordinates represent log-fold change relative to the average microbe.
+
+So it is possible that both taxa are higher, but one of them is increased greater than the average microbe and the other is increased less than the average microbe (provided that the average microbe is also increased between these two conditions).
+
+Additionally, this [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom/1844/10) by Jamie Morton in QIIME 2 Forum gives a great summary of ANCOM (I am just copying and pasting below):
 
 The W value is essentially a count of the number of sub-hypotheses that have passed for a given species. Underneath the hood, ANCOM is just running bunch of pairwise tests. Each sub-hypothesis is structured something like follows (for the 2 class case).
 
