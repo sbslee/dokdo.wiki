@@ -439,6 +439,11 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
         Specify the order of categorical levels of the 'hue' semantic.
     kwargs : dict, optional
         Other keyword arguments passed down to matplotlib.axes.Axes.scatter.
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 Below is a simple example.
@@ -560,14 +565,14 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 ## beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', title=None, hue_order=None, style_order=None, legend_ncol=1, legend_type='brief', **kwargs)
+beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', title=None, hue_order=None, style_order=None, legend_ncol=1, legend_type='brief', **kwargs)
     This method creates a 2D beta diversity plot.
     
     Parameters
     ----------
     ordination : str or qiime2.sdk.result.Artifact
         Artifact file or object from ordination.
-    metadata : str or qiime2.metadata.metadata.Metadata
+    metadata : str or qiime2.metadata.metadata.Metadata, optional
         Metadata file or object.
     hue : str, optional
         Grouping variable that will produce points with different colors.
@@ -678,7 +683,7 @@ api.beta_2d_plot(pcoa,
 ## beta_2d_plot_gallery <a name="beta_2d_plot_gallery"></a>
 
 ```
-beta_2d_plot_gallery(ordination, metadata, targets, prefix, nrows=3, ncols=4, figsize=None, **kwargs)
+beta_2d_plot_gallery(ordination, metadata, prefix, targets=None, nrows=3, ncols=4, figsize=None, **kwargs)
     This method extends the 'beta_2d_plot' method and allows the user to 
     automatically create multiple figures of 2D beta diversity plot. This 
     method is useful when there are multiple variables to be tested.
@@ -691,6 +696,8 @@ beta_2d_plot_gallery(ordination, metadata, targets, prefix, nrows=3, ncols=4, fi
         Metadata file or object.
     prefix : str
         File prefix.
+    targets: list, optional
+        List of targeted columns. Otherwise, use all columns in the metadata.
     nrows : int, default: 3
         Number of rows of the subplot grid.
     ncols : int, default: 4
@@ -1133,7 +1140,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 ## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
-taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples={}, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None)
+taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None, title=None)
     This method creates a taxa abundance box plot.
     
     The y-axis can be drawn at log scale with the 'log_scale' option, in 
@@ -1158,9 +1165,12 @@ taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         The width of the bars.
     count : int, default: 0
         The number of taxa to display. When 0, display all.
-    exclude_samples : dict
-        Dictionary of column name(s) to list(s) of column value(s) to use to 
-        exclude samples.
+    exclude_samples : dict, optional
+        Filtering logic used for sample exclusion.
+        Format: {'col': ['item', ...], ...}.
+    include_samples : dict, optional
+        Filtering logic used for sample inclusion.
+        Format: {'col': ['item', ...], ...}.
     exclude_taxa : list
         The taxa names to be excluded when matched. Case insenstivie.
     show_legend : bool, default: False
@@ -1198,6 +1208,8 @@ taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         List of taxa names to be displayed.
     ylimits : list, optional
         Y-axis limits. Format: [float, float].
+    title : str, optional
+        Plot title.
     
     Returns
     -------
