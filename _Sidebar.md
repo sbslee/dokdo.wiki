@@ -10,4 +10,6 @@
 
 [QIIME 2 API](QIIME-2-API)
 
+[Graph Gallery](Graph-Gallery)
+
 [Common Issues](Common-Issues)
