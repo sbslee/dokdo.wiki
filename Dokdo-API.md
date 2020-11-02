@@ -1305,7 +1305,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             size=3)
 ```
 
-[[images/taxa_abundance_box_plot-A1.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-A1.png]]
 
 You can control how many taxa to display.
 
@@ -1317,7 +1317,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             count=8)
 ```
 
-[[images/taxa_abundance_box_plot-A2.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-A2.png]]
 
 You can change the x-labels.
 
@@ -1330,7 +1330,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])
 ```
 
-[[images/taxa_abundance_box_plot-A3.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-A3.png]]
 
 You can change the y-axis limits.
 
@@ -1344,7 +1344,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ylimits=[0, 100])
 ```
 
-[[images/taxa_abundance_box_plot-A4.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-A4.png]]
 
 You can draw the y-axis in log scale instead.
 
@@ -1359,7 +1359,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ylimits=[0.8, 120])
 ```
 
-[[images/taxa_abundance_box_plot-A5.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-A5.png]]
 
 
 
@@ -1434,6 +1434,15 @@ addsig(x1, x2, y, t='', h=1.0, lw=1.0, lc='black', tc='black')
         Line color.
     tc : str, default: 'black'
         Text color.
+```
+
+Below is a simple example.
+
+```
+api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
+                         'body-site',
+                         figsize=(8, 5))
+api.addsig(0, 1, 20, t='***')
 ```
 
 [[images/Dokdo-API/addsig-1.png]]
