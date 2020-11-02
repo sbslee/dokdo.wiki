@@ -18,6 +18,7 @@
     * [taxa_abundance_bar_plot](#taxa_abundance_bar_plot)
     * [taxa_abundance_box_plot](#taxa_abundance_box_plot)
     * [ancom_volcano_plot](#ancom_volcano_plot)
+    * [addsig](#addsig)
 
 
 
@@ -603,7 +604,7 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
                          figsize=(8, 5))
 ```
 
-[[images/alpha_diversity_plot-1.png]]
+[[images/Dokdo-API/alpha_diversity_plot-1.png]]
 
 You can specify the order of x-axis labels.
 
@@ -614,7 +615,18 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
                          order=['left palm', 'right palm', 'gut', 'tongue'])
 ```
 
-[[images/alpha_diversity_plot-2.png]]
+[[images/Dokdo-API/alpha_diversity_plot-2.png]]
+
+You can add significance annotation with the `addsig` [method](#addsig).
+
+```
+api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
+                         'body-site',
+                         figsize=(8, 5))
+api.addsig(0, 1, 20, t='***')
+```
+
+[[images/Dokdo-API/Dokdo-APIalpha_diversity_plot-3.png]]
 
 
 
@@ -1388,6 +1400,43 @@ api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv',
 ```
 
 [[images/ancom_volcano_plot-A1.png]]
+
+
+
+
+
+
+
+
+
+
+## addsig <a name="addsig"></a>
+
+```
+addsig(x1, x2, y, t='', h=1.0, lw=1.0, lc='black', tc='black')
+    This method adds a signifiance annotation between two groups in a box plot.
+    
+    Parameters
+    ----------
+    x1 : float
+        Position of the first box.
+    x2 : float
+        Position of the second box.
+    y : float
+        Bottom position of the drawing.
+    t : str, default: ''
+        Text.
+    h : float, default: 1.0
+        Height of the drawing.
+    lw : float, default: 1.0
+        Line width.
+    lc : str, default: 'black'
+        Line color.
+    tc : str, default: 'black'
+        Text color.
+```
+
+[[images/Dokdo-API/addsig-A1.png]]
 
 
 
