@@ -1399,7 +1399,7 @@ api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv',
                        figsize=(8, 5))
 ```
 
-[[images/ancom_volcano_plot-A1.png]]
+[[images/Dokdo-API/ancom_volcano_plot-A1.png]]
 
 
 
@@ -1436,7 +1436,7 @@ addsig(x1, x2, y, t='', h=1.0, lw=1.0, lc='black', tc='black')
         Text color.
 ```
 
-[[images/Dokdo-API/addsig-A1.png]]
+[[images/Dokdo-API/addsig-1.png]]
 
 
 
