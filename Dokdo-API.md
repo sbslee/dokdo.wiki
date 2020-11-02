@@ -72,7 +72,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          figsize=(7, 5))
 ```
 
-[[images/Controlling-Figure-Aesthetics-A1.png]]
+[[images/Dokdo-API/Controlling-Figure-Aesthetics-A1.png]]
 
 To make plots even more attractive, you can change the figure style.
 
@@ -86,7 +86,7 @@ with sns.axes_style('darkgrid'):
                              figsize=(7, 5))
 ```
 
-[[images/Controlling-Figure-Aesthetics-A2.png]]
+[[images/Dokdo-API/Dokdo-APIControlling-Figure-Aesthetics-A2.png]]
 
 Similar to `matplotlib`, the `seaborn` package should have been already installed with QIIME 2. I heavily use `seaborn` in Dokdo for plotting, and personally plots look way better with extra styling.
 
@@ -103,7 +103,7 @@ with plt.style.context('ggplot'):
                              figsize=(7, 5))
 ```
 
-[[images/Controlling-Figure-Aesthetics-A3.png]]
+[[images/Dokdo-API/Controlling-Figure-Aesthetics-A3.png]]
 
 Note that in both cases, the styling is set locally. If you are planning to make many plots and if you want to set the style for all of them (i.e. globally), use the following:
 
@@ -355,7 +355,7 @@ api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'f
 api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'reverse', ax=ax2)
 ```
 
-[[images/read_quality_plot-A1.png]]
+[[images/Dokdo-API/read_quality_plot-A1.png]]
 
 
 
@@ -519,7 +519,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            legend_ncol=5)
 ```
 
-[[images/alpha_rarefaction_plot-1.png]]
+[[images/Dokdo-API/alpha_rarefaction_plot-1.png]]
 
 We can use observed ASV frequencies as the y-axis instead of Shannon Index with `metric='observed_features'`.
 
@@ -529,7 +529,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            figsize=(9, 7))
 ```
 
-[[images/alpha_rarefaction_plot-2.png]]
+[[images/Dokdo-API/alpha_rarefaction_plot-2.png]]
 
 We can also group the samples by body-site.
 
@@ -541,7 +541,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            show_legend=True)
 ```
 
-[[images/alpha_rarefaction_plot-3.png]]
+[[images/Dokdo-API/alpha_rarefaction_plot-3.png]]
 
 If you used the QIIME 2 API to perform alpha rarefaction, you can directly supply the Visualization object (`rarefaction`) as shown below. Click [here](QIIME-2-API#alpha-rarefaction-) to learn how to create such Visualization objects.
 
@@ -557,7 +557,7 @@ api.alpha_rarefaction_plot(rarefaction,
                            show_legend=True)
 ```
 
-[[images/alpha_rarefaction_plot-4.png]]
+[[images/Dokdo-API/alpha_rarefaction_plot-4.png]]
 
 
 
@@ -697,7 +697,7 @@ api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  legend_loc='upper left')
 ```
 
-[[images/beta_2d_plot-1.png]]
+[[images/Dokdo-API/beta_2d_plot-1.png]]
 
 We can simultaneously group the data points by `body-site` and `subject`.
 
@@ -711,7 +711,7 @@ api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  legend_loc='upper left')
 ```
 
-[[images/beta_2d_plot-2.png]]
+[[images/Dokdo-API/beta_2d_plot-2.png]]
 
 We can add one more grouping by `days-since-experiment-start`.
 
@@ -726,7 +726,7 @@ api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  legend_loc='upper left')
 ```
 
-[[images/beta_2d_plot-3.png]]
+[[images/Dokdo-API/beta_2d_plot-3.png]]
 
 If you used the QIIME 2 API to perform ordination, you can directly supply the Artifact object (`pcoa`) as shown below. Click [here](QIIME-2-API#visualize-ordination-) to learn how to create such Artifact objects.
 
@@ -744,7 +744,7 @@ api.beta_2d_plot(pcoa,
                  show_legend=True)
 ```
 
-[[images/beta_2d_plot-4.png]]
+[[images/Dokdo-API/beta_2d_plot-4.png]]
 
 
 
@@ -814,15 +814,15 @@ Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-2.png
 
 Open `beta_2d_plot_gallery-0.png`:
 
-[[images/beta_2d_plot_gallery-0.png]]
+[[images/Dokdo-API/beta_2d_plot_gallery-0.png]]
 
 Open `beta_2d_plot_gallery-1.png`:
 
-[[images/beta_2d_plot_gallery-1.png]]
+[[images/Dokdo-API/beta_2d_plot_gallery-1.png]]
 
 Open `beta_2d_plot_gallery-2.png`:
 
-[[images/beta_2d_plot_gallery-2.png]]
+[[images/Dokdo-API/beta_2d_plot_gallery-2.png]]
 
 
 
@@ -884,7 +884,7 @@ api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  azim=60)
 ```
 
-[[images/beta_3d_plot-A1.png]]
+[[images/Dokdo-API/beta_3d_plot-A1.png]]
 
 
 
