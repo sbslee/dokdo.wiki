@@ -5,6 +5,7 @@
     * [Controlling Figure Aesthetics](#Controlling-Figure-Aesthetics)
 * [General Methods](#General-Methods)
     * [get_mf](#get_mf)
+    * [ordinate](#ordinate)
 * [Plotting Methods](#Plotting-Methods)
     * [read_quality_plot](#read_quality_plot)
     * [denoising_stats_plot](#denoising_stats_plot)
@@ -113,13 +114,11 @@ sns.set()
 # plt.style.use('ggplot')
 ```
 
-
-
 Finally, if you want to turn off the styling at any point after setting it globally, use the following:
 
 ```
-import matplotlib
-matplotlib.rc_file_defaults()
+# import matplotlib
+# matplotlib.rc_file_defaults()
 ```
 
 
@@ -245,6 +244,70 @@ mf.head()
 </div>
 
 
+
+
+
+
+
+
+
+
+## ordinate <a name="ordinate"></a>
+
+```
+ordinate(table, metadata=None, where=None, metric='jaccard', phylogeny=None)
+    This method wraps multiple QIIME 2 methods to perform ordination and 
+    returns Artifact object containing PCoA results.
+    
+    Under the hood, this method performs sample filtration, rarefaction, 
+    distance matrix computation, and PCoA analysis.
+    
+    Parameters
+    ----------
+    table : str
+        Table file.
+    metadata : str, optional
+        Metadata file.
+    where : str, optional
+        SQLite WHERE clause specifying sample metadata criteria.
+    metric : str, default: 'jaccard'
+        Metric used for distance matrix computation ('jaccard',
+        'bray_curtis', 'unweighted_unifrac', or 'weighted_unifrac').
+    phylogeny : str, optional
+        Rooted tree file. Required if using 'unweighted_unifrac', or 
+        'weighted_unifrac' as metric.
+    
+    Returns
+    -------
+    qiime2.sdk.result.Artifact
+        Artifact containing PCoA results from 'diversity.methods.pcoa'.
+```
+
+Below is a simple examples. Note that the default distance metric used is 'jaccard'.
+
+```
+pcoa = api.ordinate('moving-pictures-tutorial/table.qza')
+api.beta_2d_plot(pcoa,
+                 metadata='moving-pictures-tutorial/sample-metadata.tsv',
+                 hue='body-site',
+                 show_legend=True)
+```
+
+[[images/Dokdo-API/ordinate-1.png]]
+
+You can choose a subset of samples.
+
+```
+pcoa = api.ordinate('moving-pictures-tutorial/table.qza',
+                    metadata='moving-pictures-tutorial/sample-metadata.tsv',
+                    where="[body-site] IN ('gut', 'left palm')")
+api.beta_2d_plot(pcoa,
+                 metadata='moving-pictures-tutorial/sample-metadata.tsv',
+                 hue='body-site',
+                 show_legend=True)
+```
+
+[[images/Dokdo-API/ordinate-2.png]]
 
 
 
@@ -890,7 +953,7 @@ api.distance_matrix_plot(distance_matrix,
 ## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, title=None, **kwargs)
+taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, title=None, sort_by_mean1=True, sort_by_mean2=True, **kwargs)
     This method creates a taxa abundance plot.
     
     Although the input visualization file should contain medatadata already, 
@@ -956,6 +1019,10 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
         List of taxa names to be displayed.
     title : str, optional
         Plot title.
+    sort_by_mean1 : bool, default: True
+        Sort taxa by their mean abundance before sample filtration.
+    sort_by_mean2 : bool, default: True
+        Sort taxa by their mean abundance after sample filtration.
     kwargs : dict, optional
         Additional keyword arguments are documented in DataFrame.plot.
     
