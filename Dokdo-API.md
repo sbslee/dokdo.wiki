@@ -86,7 +86,7 @@ with sns.axes_style('darkgrid'):
                              figsize=(7, 5))
 ```
 
-[[images/Dokdo-API/Dokdo-APIControlling-Figure-Aesthetics-A2.png]]
+[[images/Dokdo-API/Controlling-Figure-Aesthetics-A2.png]]
 
 Similar to `matplotlib`, the `seaborn` package should have been already installed with QIIME 2. I heavily use `seaborn` in Dokdo for plotting, and personally plots look way better with extra styling.
 
@@ -626,7 +626,7 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 api.addsig(0, 1, 20, t='***')
 ```
 
-[[images/Dokdo-API/Dokdo-APIalpha_diversity_plot-3.png]]
+[[images/Dokdo-API/alpha_diversity_plot-3.png]]
 
 
 
