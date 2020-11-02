@@ -409,7 +409,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          figsize=(7, 5))
 ```
 
-[[images/denoising_stats_plot-1.png]]
+[[images/Dokdo-API/denoising_stats_plot-1.png]]
 
 
 You can draw the y-axis in log scale instead.
@@ -422,7 +422,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          log_scale=True)
 ```
 
-[[images/denoising_stats_plot-2.png]]
+[[images/Dokdo-API/denoising_stats_plot-2.png]]
 
 You can change the y-axis limits.
 
@@ -435,7 +435,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          ylimits=[1E1, 1E4])
 ```
 
-[[images/denoising_stats_plot-3.png]]
+[[images/Dokdo-API/denoising_stats_plot-3.png]]
 
 You can specify the order of x-axis labels.
 
@@ -449,7 +449,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          order=['Yungay', 'Baquedano'])
 ```
 
-[[images/denoising_stats_plot-4.png]]
+[[images/Dokdo-API/denoising_stats_plot-4.png]]
 
 You can hide the sample sizes.
 
@@ -464,7 +464,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          hide_nsizes=True)
 ```
 
-[[images/denoising_stats_plot-5.png]]
+[[images/Dokdo-API/denoising_stats_plot-5.png]]
 
 
 
@@ -927,7 +927,7 @@ api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_m
                          figsize=(6, 4))
 ```
 
-[[images/distance_matrix_plot-1.png]]
+[[images/Dokdo-API/distance_matrix_plot-1.png]]
 
 We can separately indicate the distance between any two samples on top of the histogram using `pairs`. 
 
@@ -937,7 +937,7 @@ api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_m
                          pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
 ```
 
-[[images/distance_matrix_plot-2.png]]
+[[images/Dokdo-API/distance_matrix_plot-2.png]]
 
 If you used the QIIME 2 API to perform distance matrix computation, you can directly supply the Artifact object (`distance_matrix`) as shown below. Click [here](QIIME-2-API#compute-distance-matrix-) to learn how to create such Artifact objects.
 
@@ -951,7 +951,7 @@ api.distance_matrix_plot(distance_matrix,
                          pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
 ```
 
-[[images/distance_matrix_plot-3.png]]
+[[images/Dokdo-API/distance_matrix_plot-3.png]]
 
 
 
