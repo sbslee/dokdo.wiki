@@ -21,7 +21,7 @@ As illustrated in the [Dokdo API page](https://github.com/sbslee/dokdo/wiki/Dokd
 
 ```
 import sys
-sys.path.append('/Users/seungbeenlee/Desktop/dokdo')
+sys.path.append('/path/to/dokdo')
 import api
 
 import matplotlib.pyplot as plt
