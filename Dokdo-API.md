@@ -3,6 +3,7 @@
 * [Introduction](#Introduction)
 * [Tips](#Tips)
     * [Controlling Figure Aesthetics](#Controlling-Figure-Aesthetics)
+    * [Controlling Figure Legend](#Controlling-Figure-Legend)
 * [General Methods](#General-Methods)
     * [get_mf](#get_mf)
     * [ordinate](#ordinate)
@@ -121,6 +122,24 @@ Finally, if you want to turn off the styling at any point after setting it globa
 # import matplotlib
 # matplotlib.rc_file_defaults()
 ```
+
+
+
+
+
+
+
+
+
+
+## Controlling Figure Legend <a name="Controlling-Figure-Legend"></a>
+
+You can control various aspects of a figure legend with the following options:
+* `show_legend` (default: False) : Show the legend.
+* `legend_loc` (default: 'best') : Legend location specified as in the `matplotlib.pyplot.legend()` [method](https://matplotlib.org/3.3.2/api/_as_gen/matplotlib.pyplot.legend.html).
+* `legend_ncol` (default: 1) : Number of columns in the legend.
+* `legend_labels` : List of texts to display in the legend.
+* `legend_only` (default: False) : Plot the legend only.
 
 
 
