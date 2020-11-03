@@ -1080,6 +1080,13 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 
 [[images/Dokdo-API/taxa_abundance_bar_plot-A3.png]]
 
+```
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            level=7,
+                            count=8,
+                            legend_only=True)
+```
+
 [[images/Dokdo-API/taxa_abundance_bar_plot-A4.png]]
 
 If you wish to combine the figure and the legend in one plot, use the following.
