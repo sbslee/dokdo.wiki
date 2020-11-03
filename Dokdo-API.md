@@ -1262,7 +1262,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 ## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
-taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None, title=None)
+taxa_abundance_box_plot(taxa, hue=None, add_datapoints=False, level=1, by=[], ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], sort_by_names=False, hide_xlabels=False, hide_ylabels=False, orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None, title=None, brief_xlabels=False, show_legend=False, legend_loc='best', show_means=False, meanprops=None)
     This method creates a taxa abundance box plot.
     
     The y-axis can be drawn at log scale with the 'log_scale' option, in 
@@ -1272,6 +1272,10 @@ taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
     ----------
     taxa : str
         Path to the visualization file from the 'qiime taxa barplot'.
+    hue : str, optional
+        Grouping variable that will produce boxes with different colors.
+    add_datapoints : bool, default: False
+        Show datapoints on top of the boxes.
     level : int
         Taxonomic level at which the features should be collapsed.
     by : list of str
@@ -1283,8 +1287,6 @@ taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    width : float
-        The width of the bars.
     count : int, default: 0
         The number of taxa to display. When 0, display all.
     exclude_samples : dict, optional
@@ -1295,22 +1297,12 @@ taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         Format: {'col': ['item', ...], ...}.
     exclude_taxa : list
         The taxa names to be excluded when matched. Case insenstivie.
-    show_legend : bool, default: False
-        Show the legend.
-    legend_short : bool
-        If true, only display the smallest taxa rank in the legend.
-    legend_loc : str, default: 'best'
-        Legend location specified as in matplotlib.pyplot.legend.
     sort_by_names : bool
         If true, sort the columns (i.e. species) to be displayed by name.
-    colors : list
-        The bar colors.
     hide_xlabels : bool, default: False
         Hide all the x-axis labels.
     hide_ylabels : bool, default: False
         Hide all the y-axis labels.
-    label_columns : list
-        The column names to be used as the x-axis labels.
     orders : dict
         Dictionary of {column1: [element1, element2, ...], column2: 
         [element1, element2...], ...} to indicate the order of items. Used to 
@@ -1332,6 +1324,16 @@ taxa_abundance_box_plot(taxa, level=1, by=[], ax=None, figsize=None, width=0.8, 
         Y-axis limits. Format: [float, float].
     title : str, optional
         Plot title.
+    brief_xlabels : bool, default: False
+        If true, only display the smallest taxa rank in the x-axis labels.
+    show_legend : bool, default: False
+        Show the legend.
+    legend_loc : str, default: 'best'
+        Legend location specified as in matplotlib.pyplot.legend.
+    show_means : bool, default: False
+        Add means to the boxes.
+    meanprops : dict, optional
+        The meanprops argument as in matplotlib.pyplot.boxplot.
     
     Returns
     -------
@@ -1344,11 +1346,10 @@ Below is a simple example.
 ```
 api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
-                            figsize=(10, 5),
-                            size=3)
+                            figsize=(10, 5))
 ```
 
-[[images/Dokdo-API/taxa_abundance_box_plot-1.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-A1.png]]
 
 You can control how many taxa to display.
 
@@ -1356,11 +1357,10 @@ You can control how many taxa to display.
 api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
                             figsize=(10, 5),
-                            size=3,
                             count=8)
 ```
 
-[[images/Dokdo-API/taxa_abundance_box_plot-2.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-A2.png]]
 
 You can change the x-labels.
 
@@ -1368,12 +1368,11 @@ You can change the x-labels.
 api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
                             figsize=(10, 5),
-                            size=3,
                             count=8,
                             xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])
 ```
 
-[[images/Dokdo-API/taxa_abundance_box_plot-3.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-A3.png]]
 
 You can change the y-axis limits.
 
@@ -1384,10 +1383,10 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             size=3,
                             count=8,
                             xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-                            ylimits=[0, 100])
+                            ylimits=[-10, 100])
 ```
 
-[[images/Dokdo-API/taxa_abundance_box_plot-4.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-A4.png]]
 
 You can draw the y-axis in log scale instead.
 
@@ -1399,10 +1398,58 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             count=8,
                             xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
                             log_scale=True,
-                            ylimits=[0.8, 120])
+                            ylimits=[0.009, 120])
 ```
 
-[[images/Dokdo-API/taxa_abundance_box_plot-5.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-A5.png]]
+
+You can add the datapoints.
+
+```
+api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            level=2,
+                            figsize=(10, 5),
+                            add_datapoints=True,
+                            size=3,
+                            count=8,
+                            xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+                            log_scale=True,
+                            ylimits=[0.009, 120])
+```
+
+[[images/Dokdo-API/taxa_abundance_box_plot-A6.png]]
+
+You can add the means.
+
+```
+api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            level=2,
+                            figsize=(10, 5),
+                            add_datapoints=True,
+                            size=3,
+                            count=8,
+                            show_means=True,
+                            xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+                            log_scale=True,
+                            ylimits=[0.009, 120])
+```
+
+[[images/Dokdo-API/taxa_abundance_box_plot-A7.png]]
+
+You can group the boxes by a metadata column.
+
+```
+api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            level=2,
+                            figsize=(10, 5),
+                            hue='body-site',
+                            size=3,
+                            count=4,
+                            log_scale=True,
+                            ylimits=[0.009, 120])
+```
+
+[[images/Dokdo-API/taxa_abundance_box_plot-A8.png]]
 
 
 
