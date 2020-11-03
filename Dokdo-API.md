@@ -965,7 +965,7 @@ api.distance_matrix_plot(distance_matrix,
 ## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, title=None, sort_by_mean1=True, sort_by_mean2=True, **kwargs)
+taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, title=None, sort_by_mean1=True, sort_by_mean2=True, legend_labels=None, legend_only=False, **kwargs)
     This method creates a taxa abundance plot.
     
     Although the input visualization file should contain medatadata already, 
@@ -1035,6 +1035,10 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
         Sort taxa by their mean abundance before sample filtration.
     sort_by_mean2 : bool, default: True
         Sort taxa by their mean abundance after sample filtration.
+    legend_labels : list, optional
+        Legend texts.
+    legend_only : bool, default: False
+        Plot the legend only.
     kwargs : dict, optional
         Additional keyword arguments are documented in DataFrame.plot.
     
@@ -1053,7 +1057,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_loc='upper right')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-1.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-A1.png]]
 
 We can increase the taxonomic rank to species by setting `level=7`.
 
@@ -1063,9 +1067,41 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=7)
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-2.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-A2.png]]
 
-We can only display the top eight most abundant species with `count=8`.
+There are too many bacteria to display. We can only show the top eight most abundant species with count=8. Also, since the species names are long, we will plot the figure and the legend separately.
+
+```
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            figsize=(10, 5),
+                            level=7,
+                            count=8)
+```
+
+[[images/Dokdo-API/taxa_abundance_bar_plot-A3.png]]
+
+[[images/Dokdo-API/taxa_abundance_bar_plot-A4.png]]
+
+If you wish to combine the figure and the legend in one plot, use the following.
+
+```
+fig, [ax1, ax2] = plt.subplots(2, 1, figsize=(12, 10))
+
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            ax=ax1,
+                            level=7,
+                            count=8)
+
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            ax=ax2,
+                            level=7,
+                            count=8,
+                            legend_only=True)
+```
+
+[[images/Dokdo-API/taxa_abundance_bar_plot-A5.png]]
+
+Alternatively, we can shorten the texts in a legend with `legend_short=True`.
 
 ```
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
@@ -1077,7 +1113,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-3.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-A6.png]]
 
 To sort the samples by body-site, use `by=['body-site']`.
 
@@ -1092,7 +1128,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-4.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-A7.png]]
 
 We can change the x-axis labels to include sample metadata with the `label_columns` option.
 
@@ -1109,7 +1145,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-5.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-A8.png]]
 
 If you want to sort the samples in a certain order instead of ordering numerically or alphabetically, use the `orders` option.
 
@@ -1127,7 +1163,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             orders={'body-site': ['tongue', 'gut', 'left palm', 'right palm']})
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-6.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-A9.png]]
 
 We can only display the 'gut' and 'tongue' samples with `exclude_samples={'body-site': ['gut', 'tongue']}`.
 
@@ -1145,7 +1181,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-7.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-A10.png]]
 
 We can also control the bar colors with the `colors` option.
 
@@ -1164,7 +1200,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-8.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-A11.png]]
 
 If you only want to include specific samples, use the `sample_names` option.
 
@@ -1184,7 +1220,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             sample_names=['L2S382', 'L4S112'])
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-9.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-A12.png]]
 
 You can change the x-labels.
 
@@ -1205,7 +1241,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             xlabels=['A', 'B'])
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-10.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-A13.png]]
 
 
 
