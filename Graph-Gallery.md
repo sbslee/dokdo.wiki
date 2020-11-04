@@ -1,8 +1,11 @@
 # Table of Contents
 
 * [Introduction](#Introduction)
-* [Grouped Stacked Bar Chart for Relative Taxa Abundance](#Grouped-Stacked-Bar-Chart-for-Relative-Taxa-Abundance)
-* [Grouped Box Chart for Relative Taxa Abundance](#Grouped-Box-Chart-for-Relative-Taxa-Abundance)
+* [Relative Taxa Abundance](#Relative-Taxa-Abundance)
+    * [Stacked Bar Chart](#Stacked-Bar-Chart)
+    * [Grouped Stacked Bar Chart](#Grouped-Stacked-Bar-Chart)
+    * [Box Chart](#Box-Chart)
+    * [Grouped Box Chart](#Grouped-Box-Chart)
 
 
 
@@ -40,52 +43,22 @@ sns.set()
 
 
 
-## Grouped Stacked Bar Chart for Relative Taxa Abundance <a name="Grouped-Stacked-Bar-Chart-for-Relative-Taxa-Abundance"></a>
+# Relative Taxa Abundance <a name="Relative-Taxa-Abundance"></a>
+
+## Stacked Bar Chart <a name="Stacked-Bar-Chart"></a>
 
 ```
-fig, [ax1, ax2, ax3, ax4] = plt.subplots(1, 4, figsize=(12, 7))
-
 qzv_file = 'moving-pictures-tutorial/taxa-bar-plots.qzv'
 
-kwargs = {'level': 6,
-          'count': 8,
-          'label_columns': ['sample-id'],
-          'sort_by_mean2': False}
-
 api.taxa_abundance_bar_plot(qzv_file,
-                            ax=ax1,
-                            include_samples={'body-site': ['gut']},
-                            title='gut',
-                            **kwargs)
-
-api.taxa_abundance_bar_plot(qzv_file,
-                            ax=ax2,
-                            include_samples={'body-site': ['tongue']},
-                            title='tongue',
-                            hide_ylabels=True,
-                            **kwargs)
-
-api.taxa_abundance_bar_plot(qzv_file,
-                            ax=ax3,
-                            include_samples={'body-site': ['left palm']},
-                            title='left palm',
-                            hide_ylabels=True,
-                            **kwargs)
-
-api.taxa_abundance_bar_plot(qzv_file,
-                            ax=ax4,
-                            include_samples={'body-site': ['right palm']},
-                            title='right palm',
+                            level=6,
+                            count=8,
+                            figsize=(14, 7),
                             show_legend=True,
-                            legend_short=True,
-                            hide_ylabels=True,
-                            legend_loc='upper right',
-                            **kwargs)
-
-plt.tight_layout()
+                            legend_short=True)
 ```
 
-[[images/Graph-Gallery/output_5_0.png]]
+[[images/Graph-Gallery/output_6_1.png]]
 
 
 
@@ -96,120 +69,89 @@ plt.tight_layout()
 
 
 
-## Grouped Box Chart for Relative Taxa Abundance <a name="Grouped-Box-Chart-for-Relative-Taxa-Abundance"></a>
+## Grouped Stacked Bar Chart <a name="Grouped-Stacked-Bar-Chart"></a>
 
 ```
-import matplotlib.gridspec as gridspec
+fig, axes = plt.subplots(1, 5, figsize=(16, 7))
 
 qzv_file = 'moving-pictures-tutorial/taxa-bar-plots.qzv'
+kwargs = {'level': 6, 'count': 8, 'label_columns': ['sample-id'], 'sort_by_mean2': False, 'hide_ylabels': True}
+body_sites = ['gut', 'tongue', 'left palm', 'right palm']
 
-kwargs = {
-    'level': 7,
-    'ylimits': [0.0002, 200],
-    'log_scale': True,
-}
+for i in range(4):
+    api.taxa_abundance_bar_plot(qzv_file,
+                                ax=axes[i],
+                                include_samples={'body-site': [body_sites[i]]},
+                                title=body_sites[i],
+                                **kwargs)
 
-f = plt.figure(figsize=(9, 6))
-gs0 = gridspec.GridSpec(1, 3)
-
-gs1 = gridspec.GridSpecFromSubplotSpec(1, 3, subplot_spec=gs0[0], wspace=0)
-gs2 = gridspec.GridSpecFromSubplotSpec(1, 3, subplot_spec=gs0[1], wspace=0)
-gs3 = gridspec.GridSpecFromSubplotSpec(1, 3, subplot_spec=gs0[2], wspace=0)
-
-ax1 = f.add_subplot(gs1[0])
-ax2 = f.add_subplot(gs1[1])
-ax3 = f.add_subplot(gs1[2])
-ax4 = f.add_subplot(gs2[0])
-ax5 = f.add_subplot(gs2[1])
-ax6 = f.add_subplot(gs2[2])
-ax7 = f.add_subplot(gs3[0])
-ax8 = f.add_subplot(gs3[1])
-ax9 = f.add_subplot(gs3[2])
-
-taxon = 'k__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Pasteurellales;f__Pasteurellaceae;g__Haemophilus;s__parainfluenzae'
-
-api.taxa_abundance_box_plot(qzv_file,
-                            ax=ax1,
-                            taxa_names=[taxon],
-                            include_samples={'body-site': ['gut']},
-                            xlabels=['gut'],
-                            **kwargs)
-
-api.taxa_abundance_box_plot(qzv_file,
-                            ax=ax2,
-                            taxa_names=[taxon],
-                            include_samples={'body-site': ['tongue']},
-                            xlabels=['tongue'],
-                            hide_ylabels=True,
-                            title='Haemophilus parainfluenzae',
-                            **kwargs)
-
-api.taxa_abundance_box_plot(qzv_file,
-                            ax=ax3,
-                            taxa_names=[taxon],
-                            include_samples={'body-site': ['left palm']},
-                            xlabels=['left palm'],
-                            hide_ylabels=True,
-                            **kwargs)
-
-taxon = 'k__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas;s__veronii'
-
-api.taxa_abundance_box_plot(qzv_file,
-                            ax=ax4,
-                            taxa_names=[taxon],
-                            include_samples={'body-site': ['gut']},
-                            xlabels=['gut'],
-                            hide_ylabels=True,
-                            **kwargs)
-
-api.taxa_abundance_box_plot(qzv_file,
-                            ax=ax5,
-                            taxa_names=[taxon],
-                            include_samples={'body-site': ['tongue']},
-                            xlabels=['tongue'],
-                            hide_ylabels=True,
-                            title='Pseudomonas veronii',
-                            **kwargs)
-
-api.taxa_abundance_box_plot(qzv_file,
-                            ax=ax6,
-                            taxa_names=[taxon],
-                            include_samples={'body-site': ['left palm']},
-                            xlabels=['left palm'],
-                            hide_ylabels=True,
-                            **kwargs)
-
-taxon = 'k__Bacteria;p__Bacteroidetes;c__Bacteroidia;o__Bacteroidales;f__Prevotellaceae;g__Prevotella;s__melaninogenica'
-
-api.taxa_abundance_box_plot(qzv_file,
-                            ax=ax7,
-                            taxa_names=[taxon],
-                            include_samples={'body-site': ['gut']},
-                            xlabels=['gut'],
-                            hide_ylabels=True,
-                            **kwargs)
-
-api.taxa_abundance_box_plot(qzv_file,
-                            ax=ax8,
-                            taxa_names=[taxon],
-                            include_samples={'body-site': ['tongue']},
-                            xlabels=['tongue'],
-                            hide_ylabels=True,
-                            title='Prevotella melaninogenica',
-                            **kwargs)
-
-api.taxa_abundance_box_plot(qzv_file,
-                            ax=ax9,
-                            taxa_names=[taxon],
-                            include_samples={'body-site': ['left palm']},
-                            xlabels=['left palm'],
-                            hide_ylabels=True,
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=axes[-1],
+                            legend_short=True,
+                            legend_only=True,
+                            legend_loc='upper left',
                             **kwargs)
 
 plt.tight_layout()
 ```
 
-[[images/Graph-Gallery/output_7_0.png]]
+[[images/Graph-Gallery/output_8_0.png]]
+
+
+
+
+
+
+
+
+
+
+## Box Chart <a name="Box-Chart"></a>
+
+```
+qzv_file = 'moving-pictures-tutorial/taxa-bar-plots.qzv'
+
+api.taxa_abundance_box_plot(qzv_file,
+                            figsize=(10, 6),
+                            level=2,
+                            count=8,
+                            brief_xlabels=True)
+```
+
+[[images/Graph-Gallery/output_10_1.png]]
+
+
+
+
+
+
+
+
+
+
+## Grouped Box Chart <a name="Grouped-Box-Chart"></a>
+
+```
+qzv_file = 'moving-pictures-tutorial/taxa-bar-plots.qzv'
+
+taxa_names = [
+    'k__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Pasteurellales;f__Pasteurellaceae;g__Haemophilus;s__parainfluenzae',
+    'k__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas;s__veronii',
+    'k__Bacteria;p__Bacteroidetes;c__Bacteroidia;o__Bacteroidales;f__Prevotellaceae;g__Prevotella;s__melaninogenica',
+]
+
+api.taxa_abundance_box_plot(qzv_file,
+                            hue='body-site',
+                            level=7,
+                            taxa_names=taxa_names,
+                            brief_xlabels=True,
+                            figsize=(10, 9),
+                            ylimits=[0.005, 200],
+                            log_scale=True,
+                            show_legend=True)
+```
+
+[[images/Graph-Gallery/output_12_1.png]]
 
 
 
