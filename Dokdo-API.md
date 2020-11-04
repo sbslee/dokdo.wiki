@@ -1533,10 +1533,11 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             size=3,
                             count=4,
                             log_scale=True,
+                            show_legend=True,
                             ylimits=[0.009, 120])
 ```
 
-[[images/Dokdo-API/taxa_abundance_box_plot-A8.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-8.png]]
 
 
 
