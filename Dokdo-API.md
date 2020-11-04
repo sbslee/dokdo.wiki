@@ -4,6 +4,7 @@
 * [Tips](#Tips)
     * [Controlling Figure Aesthetics](#Controlling-Figure-Aesthetics)
     * [Controlling Figure Legend](#Controlling-Figure-Legend)
+        * [Plotting Legend Separately](#Plotting-Legend-Separately)
 * [General Methods](#General-Methods)
     * [get_mf](#get_mf)
     * [ordinate](#ordinate)
@@ -140,6 +141,71 @@ You can control various aspects of a figure legend with the following options:
 * `legend_ncol` (default: 1) : Number of columns in the legend.
 * `legend_labels` : List of texts to display in the legend.
 * `legend_only` (default: False) : Plot the legend only.
+
+### Plotting Legend Separately <a name="Plotting-Legend-Separately"></a>
+
+For some figures, you may want to plot the graph and the legend separately. For example, box charts created by the `taxa_abundance_bar_plot` method, by default, displays the whole taxa names as shown below, which can be quite long and disrupting.
+
+```
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            level=7,
+                            count=8,
+                            figsize=(14, 5),
+                            show_legend=True)
+```
+
+[[images/Dokdo-API/Controlling-Figure-Aesthetics-A1.png]]
+
+To address this, we can plot the graph and the legend separately.
+
+```
+fig, [ax1, ax2] = plt.subplots(2, 1, figsize=(14, 10))
+
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            ax=ax1,
+                            level=7,
+                            count=8)
+
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            ax=ax2,
+                            level=7,
+                            count=8,
+                            legend_only=True)
+```
+
+[[images/Dokdo-API/Controlling-Figure-Aesthetics-A2.png]]
+
+Here is another example using the `alpha_rarefaction_plot` method.
+
+```
+fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(20, 7))
+
+api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
+                           ax=ax1)
+
+api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
+                           ax=ax2,
+                           show_legend=True,
+                           legend_only=True,
+                           legend_loc='center left',
+                           legend_ncol=2)
+```
+
+[[images/Dokdo-API/Controlling-Figure-Aesthetics-A3.png]]
+
+Note that for `taxa_abundance_bar_plot`, if you want to keep only one figure, we can simply shorten the taxa names with `legend_short=True`.
+
+```
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            level=7,
+                            count=8,
+                            figsize=(14, 5),
+                            show_legend=True,
+                            legend_short=True,
+                            legend_loc='upper left')
+```
+
+[[images/Dokdo-API/Controlling-Figure-Aesthetics-A4.png]]
 
 
 
