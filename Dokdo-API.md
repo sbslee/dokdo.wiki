@@ -144,7 +144,7 @@ You can control various aspects of a figure legend with the following options:
 
 ### Plotting Legend Separately <a name="Plotting-Legend-Separately"></a>
 
-For some figures, you may want to plot the graph and the legend separately. For example, box charts created by the `taxa_abundance_bar_plot` method, by default, displays the whole taxa names as shown below, which can be quite long and disrupting.
+For some figures, you may want to plot the graph and the legend separately. For example, box charts created by the `taxa_abundance_bar_plot` method, by default, display the whole taxa names as shown below, which can be quite long and disrupting.
 
 ```
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
