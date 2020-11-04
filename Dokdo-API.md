@@ -563,7 +563,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
 ## alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
-alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, show_legend=False, legend_loc='best', legend_ncol=1, hue_order=None, **kwargs)
+alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, show_legend=False, legend_loc='best', legend_ncol=1, legend_only=False, hue_order=None, **kwargs)
     This method creates an alpha rarefaction plot.
     
     Parameters
@@ -584,6 +584,8 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
         Legend location specified as in matplotlib.pyplot.legend.
     legend_ncol : int, default: 1
         The number of columns that the legend has.
+    legend_only : bool, default: False
+        Plot the legend only.
     hue_order : list, optional
         Specify the order of categorical levels of the 'hue' semantic.
     kwargs : dict, optional
@@ -1050,7 +1052,7 @@ api.distance_matrix_plot(distance_matrix,
 ## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, title=None, sort_by_mean1=True, sort_by_mean2=True, legend_labels=None, legend_only=False, **kwargs)
+taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', legend_labels=None, legend_only=False, sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, title=None, sort_by_mean1=True, sort_by_mean2=True, **kwargs)
     This method creates a taxa abundance plot.
     
     Although the input visualization file should contain medatadata already, 
@@ -1091,6 +1093,10 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
         If true, only display the smallest taxa rank in the legend.
     legend_loc : str, default: 'best'
         Legend location specified as in matplotlib.pyplot.legend.
+    legend_labels : list, optional
+        Legend texts.
+    legend_only : bool, default: False
+        Plot the legend only.
     sort_by_names : bool
         If true, sort the columns (i.e. species) to be displayed by name.
     colors : list
@@ -1120,10 +1126,6 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
         Sort taxa by their mean abundance before sample filtration.
     sort_by_mean2 : bool, default: True
         Sort taxa by their mean abundance after sample filtration.
-    legend_labels : list, optional
-        Legend texts.
-    legend_only : bool, default: False
-        Plot the legend only.
     kwargs : dict, optional
         Additional keyword arguments are documented in DataFrame.plot.
     
