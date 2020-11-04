@@ -154,7 +154,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             show_legend=True)
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Aesthetics-A1.png]]
+[[images/Dokdo-API/Controlling-Figure-Legend-1.png]]
 
 To address this, we can plot the graph and the legend separately.
 
@@ -173,7 +173,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_only=True)
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Aesthetics-A2.png]]
+[[images/Dokdo-API/Controlling-Figure-Legend-2.png]]
 
 Here is another example using the `alpha_rarefaction_plot` method.
 
@@ -191,7 +191,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            legend_ncol=2)
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Aesthetics-A3.png]]
+[[images/Dokdo-API/Controlling-Figure-Legend-3.png]]
 
 Note that for `taxa_abundance_bar_plot`, if you want to keep only one figure, we can simply shorten the taxa names with `legend_short=True`.
 
@@ -205,7 +205,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_loc='upper left')
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Aesthetics-A4.png]]
+[[images/Dokdo-API/Controlling-Figure-Legend-4.png]]
 
 
 
