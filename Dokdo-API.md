@@ -156,7 +156,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 
 [[images/Dokdo-API/Controlling-Figure-Legend-1.png]]
 
-To address this, we can plot the graph and the legend separately.
+To address this, we can plot the graph and the legend separately with `legend_only=True`.
 
 ```
 fig, [ax1, ax2] = plt.subplots(2, 1, figsize=(14, 10))
