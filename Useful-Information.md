@@ -62,7 +62,7 @@ In any case, the resulting ordination object is called "Udo". An Udo object can 
 ## Bray-Curtis Dissimilarity <a name="Bray-Curtis-Dissimilarity"></a>
 The Bray-Curtis dissimilarity is one of the most popular techniques for quantifying the difference between samples. As much tempting as it sounds, it is not a distance metrics, hence the word "dissimilarity" in the name. This is because it does not satisfy the triangle inequality axiom.
 
-<img src="images/bray-curtis.gif" height="50"/>
+<img src="images/Useful-Information/bray-curtis.gif" height="50"/>
 
 ## UniFrac Distance <a name="UniFrac-Distance"></a>
 
