@@ -3,6 +3,7 @@
 * [Introduction](#Introduction)
 * [Tips](#Tips)
     * [Controlling Figure Aesthetics](#Controlling-Figure-Aesthetics)
+    * [Controlling Figure Properties](#Controlling-Figure-Properties)
     * [Controlling Figure Legend](#Controlling-Figure-Legend)
         * [Plotting Legend Separately](#Plotting-Legend-Separately)
 * [General Methods](#General-Methods)
@@ -123,6 +124,48 @@ Finally, if you want to turn off the styling at any point after setting it globa
 ```
 # import matplotlib
 # matplotlib.rc_file_defaults()
+```
+
+
+
+
+
+
+
+
+
+
+## Controlling Figure Properties <a name="Controlling-Figure-Properties"></a>
+
+For each main plotting method, in addition to the arguments that are described in their section, you can also provide the following options to set various properties of a figure.
+
+```
+    title : str, optional
+        Sets the figure title.
+    hide_xlabel : bool, default: False
+        Hides the x-axis label.
+    hide_ylabel : bool, default: False
+        Hides the y-axis label.
+    hide_xticks : bool, default: False
+        Hides ticks and tick labels for the x-axis.
+    hide_yticks : bool, default: False
+        Hides ticks and tick labels for the y-axis.
+    hide_xticklabels : bool, default: False
+        Hides tick labels for the x-axis.
+    hide_yticklabels : bool, default: False
+        Hides tick labels for the y-axis.
+    xmin : float, optional
+        Minimum value for the x-axis.
+    xmax : float, optional
+        Maximum value for the x-axis.
+    ymin : float, optional
+        Minimum value for the y-axis.
+    ymax : float, optional
+        Maximum value for the x-axis.
+    xlog : bool, default: False
+        Draw the x-axis in log scale.
+    ylog : bool, default: False
+        Draw the y-axis in log scale.
 ```
 
 
