@@ -5,6 +5,7 @@
 * [Beta Diversity](#Beta-Diversity)
     * [Bray-Curtis Dissimilarity](#Bray-Curtis-Dissimilarity)
     * [UniFrac Distance](#UniFrac-Distance)
+    * [Does PCoA Generate Loadings?](#Does-PCoA-Generate-Loadings?)
 * [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
 
 
@@ -91,7 +92,9 @@ Note that ```jaccard``` uses pairwise presence/absence data (i.e. ignores infomr
 
 In any case, the resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting. Below, we will show an example of ordination analysis using PCA, chosen because of its simplicity. However, be aware that PCA is generally not the preferred ordination technique in microbial ecology because it assumes samples are linearly related.
 
-Unlike PCA, PCoA does not output loadings because it is applied to a pairwise dissimilarity matrix, which is symmetric. The loadings are therefore equal to the transpose of the scores and not comparable with loadings from standard PCA.
+## Does PCoA Generate Loadings? <a name="Does-PCoA-Generate-Loadings?"></a>
+
+Unlike principal component analysis (PCA), PCoA does not output loadings because it is applied to a pairwise dissimilarity matrix, which is symmetric. PCoA is computed based on a distance matrix, and distance functions preserve no information about the features that make up the distances.
 
 ## Bray-Curtis Dissimilarity <a name="Bray-Curtis-Dissimilarity"></a>
 The Bray-Curtis dissimilarity is one of the most popular techniques for quantifying the difference between samples. As much tempting as it sounds, it is not a distance metrics, hence the word "dissimilarity" in the name. This is because it does not satisfy the triangle inequality axiom.
