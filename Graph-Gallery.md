@@ -192,9 +192,9 @@ api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_m
                          figsize=(6, 4))
 ```
 
-# Relative Taxa Abundance <a name="Relative-Taxa-Abundance"></a>
-
 [[images/Graph-Gallery/output_21_1.png]]
+
+# Relative Taxa Abundance <a name="Relative-Taxa-Abundance"></a>
 
 
 
