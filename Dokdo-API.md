@@ -8,18 +8,19 @@
 * [General Methods](#General-Methods)
     * [get_mf](#get_mf)
     * [ordinate](#ordinate)
-* [Plotting Methods](#Plotting-Methods)
+* [Main Plotting Methods](#Main-Plotting-Methods)
     * [read_quality_plot](#read_quality_plot)
     * [denoising_stats_plot](#denoising_stats_plot)
     * [alpha_rarefaction_plot](#alpha_rarefaction_plot)
     * [alpha_diversity_plot](#alpha_diversity_plot)
     * [beta_2d_plot](#beta_2d_plot)
-    * [beta_2d_plot_gallery](#beta_2d_plot_gallery)
     * [beta_3d_plot](#beta_3d_plot)
     * [distance_matrix_plot](#distance_matrix_plot)
     * [taxa_abundance_bar_plot](#taxa_abundance_bar_plot)
     * [taxa_abundance_box_plot](#taxa_abundance_box_plot)
     * [ancom_volcano_plot](#ancom_volcano_plot)
+* [Other Plotting Methods](#Other-Plotting-Methods)
+    * [beta_2d_plot_gallery](#beta_2d_plot_gallery)
     * [addsig](#addsig)
 
 
@@ -404,7 +405,7 @@ api.beta_2d_plot(pcoa,
 
 
 
-# Plotting Methods <a name="Plotting-Methods"></a>
+# Main Plotting Methods <a name="Main-Plotting-Methods"></a>
 
 ## read_quality_plot <a name="read_quality_plot"></a>
 
@@ -832,84 +833,6 @@ api.beta_2d_plot(pcoa,
 ```
 
 [[images/Dokdo-API/beta_2d_plot-4.png]]
-
-
-
-
-
-
-
-
-
-
-## beta_2d_plot_gallery <a name="beta_2d_plot_gallery"></a>
-
-```
-beta_2d_plot_gallery(ordination, metadata, prefix, targets=None, nrows=3, ncols=4, figsize=None, **kwargs)
-    This method extends the 'beta_2d_plot' method and allows the user to 
-    automatically create multiple figures of 2D beta diversity plot. This 
-    method is useful when there are multiple variables to be tested.
-    
-    Parameters
-    ----------
-    ordination : str or qiime2.sdk.result.Artifact
-        Artifact file or object from ordination.
-    metadata : str or qiime2.metadata.metadata.Metadata
-        Metadata file or object.
-    prefix : str
-        File prefix.
-    targets: list, optional
-        List of targeted columns. Otherwise, use all columns in the metadata.
-    nrows : int, default: 3
-        Number of rows of the subplot grid.
-    ncols : int, default: 4
-        Number of rows of the subplot grid.
-    figsize : tuple, optional
-        Width, height in inches. Format: (float, float).
-```
-
-Below is a simple example. Since there are only eight variables in the metadata, we will reuse these variables multiple times in order to pretend a situation where there are a large number of variables to be tested.
-
-```
-targets = [
-    'barcode-sequence',
-    'body-site',
-    'year',
-    'month',
-    'day',
-    'subject',
-    'reported-antibiotic-usage',
-    'days-since-experiment-start',
-]
-
-targets = targets * 4
-
-api.beta_2d_plot_gallery('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
-                         'moving-pictures-tutorial/sample-metadata.tsv',
-                         targets,
-                         'dokdo-api-outputs/beta_2d_plot_gallery',
-                         figsize=(16, 12))
-```
-
-To give:
-
-```
-Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-0.png
-Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-1.png
-Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-2.png
-```
-
-Open `beta_2d_plot_gallery-0.png`:
-
-[[images/Dokdo-API/beta_2d_plot_gallery-0.png]]
-
-Open `beta_2d_plot_gallery-1.png`:
-
-[[images/Dokdo-API/beta_2d_plot_gallery-1.png]]
-
-Open `beta_2d_plot_gallery-2.png`:
-
-[[images/Dokdo-API/beta_2d_plot_gallery-2.png]]
 
 
 
@@ -1588,6 +1511,86 @@ api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv',
 
 
 
+# Other Plotting Methods <a name="Other-Plotting-Methods"></a>
+
+## beta_2d_plot_gallery <a name="beta_2d_plot_gallery"></a>
+
+```
+beta_2d_plot_gallery(ordination, metadata, prefix, targets=None, nrows=3, ncols=4, figsize=None, **kwargs)
+    This method extends the 'beta_2d_plot' method and allows the user to 
+    automatically create multiple figures of 2D beta diversity plot. This 
+    method is useful when there are multiple variables to be tested.
+    
+    Parameters
+    ----------
+    ordination : str or qiime2.sdk.result.Artifact
+        Artifact file or object from ordination.
+    metadata : str or qiime2.metadata.metadata.Metadata
+        Metadata file or object.
+    prefix : str
+        File prefix.
+    targets: list, optional
+        List of targeted columns. Otherwise, use all columns in the metadata.
+    nrows : int, default: 3
+        Number of rows of the subplot grid.
+    ncols : int, default: 4
+        Number of rows of the subplot grid.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
+```
+
+Below is a simple example. Since there are only eight variables in the metadata, we will reuse these variables multiple times in order to pretend a situation where there are a large number of variables to be tested.
+
+```
+targets = [
+    'barcode-sequence',
+    'body-site',
+    'year',
+    'month',
+    'day',
+    'subject',
+    'reported-antibiotic-usage',
+    'days-since-experiment-start',
+]
+
+targets = targets * 4
+
+api.beta_2d_plot_gallery('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
+                         'moving-pictures-tutorial/sample-metadata.tsv',
+                         targets,
+                         'dokdo-api-outputs/beta_2d_plot_gallery',
+                         figsize=(16, 12))
+```
+
+To give:
+
+```
+Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-0.png
+Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-1.png
+Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-2.png
+```
+
+Open `beta_2d_plot_gallery-0.png`:
+
+[[images/Dokdo-API/beta_2d_plot_gallery-0.png]]
+
+Open `beta_2d_plot_gallery-1.png`:
+
+[[images/Dokdo-API/beta_2d_plot_gallery-1.png]]
+
+Open `beta_2d_plot_gallery-2.png`:
+
+[[images/Dokdo-API/beta_2d_plot_gallery-2.png]]
+
+
+
+
+
+
+
+
+
+
 ## addsig <a name="addsig"></a>
 
 ```
@@ -1624,12 +1627,3 @@ api.addsig(0, 1, 20, t='***')
 ```
 
 [[images/Dokdo-API/addsig-1.png]]
-
-
-
-
-
-
-
-
-
