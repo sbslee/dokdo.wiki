@@ -1,13 +1,23 @@
 # Table of Contents
 
-* [Introduction](#intro)
-* [collapse](#collapse)
-* [tax2seq](#tax2seq)
-* [make_manifest](#make_manifest)
-* [add_metadata](#add_metadata)
-* [merge_metadata](#merge_metadata)
+* [Introduction](#Introduction)
+* [Commands](#Commands)
+    * [collapse](#collapse)
+    * [tax2seq](#tax2seq)
+    * [make_manifest](#make_manifest)
+    * [add_metadata](#add_metadata)
+    * [merge_metadata](#merge_metadata)
 
-# Introduction <a name="intro"></a>
+
+
+
+
+
+
+
+
+
+# Introduction <a name="Introduction"></a>
 
 Before using the Dokdo command line interface (CLI), you need to activate the conda environment with QIIME2:
 
@@ -65,14 +75,9 @@ optional arguments:
 
 
 
+# Commands <a name="Commands"></a>
 
-
-
-
-
-
-
-# collapse <a name="collapse"></a>
+## collapse <a name="collapse"></a>
 
 ```
 $ python3 /path/to/dokdo/cli.py collapse -h
@@ -99,9 +104,7 @@ optional arguments:
 
 
 
-
-
-# tax2seq <a name="tax2seq"></a>
+## tax2seq <a name="tax2seq"></a>
 
 ```
 $ python3 /path/to/dokdo/cli.py tax2seq -h
@@ -153,11 +156,7 @@ cb2fe0146e2fbcb101050edb996a0ee2,k__Bacteria; p__Firmicutes; c__Bacilli,0.999999
 
 
 
-
-
-
-
-# make_manifest <a name="make_manifest"></a>
+## make_manifest <a name="make_manifest"></a>
 
 ```
 $ python3 /path/to/dokdo/cli.py make_manifest -h
@@ -184,7 +183,8 @@ optional arguments:
 
 
 
-# add_metadata <a name="add_metadata"></a>
+
+## add_metadata <a name="add_metadata"></a>
 
 ```
 $ python3 /path/to/dokdo/cli.py add_metadata -h
@@ -213,7 +213,7 @@ optional arguments:
 
 
 
-# merge_metadata <a name="merge_metadata"></a>
+## merge_metadata <a name="merge_metadata"></a>
 
 ```
 $ python3 /path/to/dokdo/cli.py merge_metadata -h
@@ -229,3 +229,12 @@ positional arguments:
 optional arguments:
   -h, --help  show this help message and exit
 ```
+
+
+
+
+
+
+
+
+
