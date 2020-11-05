@@ -276,7 +276,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_loc='upper left')
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Legend-4.png]]
+[[images/Dokdo-API/Controlling-Figure-Legend-A4.png]]
 
 
 
