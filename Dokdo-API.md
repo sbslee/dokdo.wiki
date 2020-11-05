@@ -1394,68 +1394,6 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 
 [[images/Dokdo-API/taxa_abundance_box_plot-A3.png]]
 
-You can change the y-axis limits.
-
-```
-api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            level=2,
-                            figsize=(10, 5),
-                            size=3,
-                            count=8,
-                            xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-                            ylimits=[-10, 100])
-```
-
-[[images/Dokdo-API/taxa_abundance_box_plot-A4.png]]
-
-You can draw the y-axis in log scale instead.
-
-```
-api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            level=2,
-                            figsize=(10, 5),
-                            size=3,
-                            count=8,
-                            xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-                            log_scale=True,
-                            ylimits=[0.009, 120])
-```
-
-[[images/Dokdo-API/taxa_abundance_box_plot-A5.png]]
-
-You can add the datapoints.
-
-```
-api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            level=2,
-                            figsize=(10, 5),
-                            add_datapoints=True,
-                            size=3,
-                            count=8,
-                            xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-                            log_scale=True,
-                            ylimits=[0.009, 120])
-```
-
-[[images/Dokdo-API/taxa_abundance_box_plot-A6.png]]
-
-You can add the means.
-
-```
-api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            level=2,
-                            figsize=(10, 5),
-                            add_datapoints=True,
-                            size=3,
-                            count=8,
-                            show_means=True,
-                            xlabels=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-                            log_scale=True,
-                            ylimits=[0.009, 120])
-```
-
-[[images/Dokdo-API/taxa_abundance_box_plot-A7.png]]
-
 You can group the boxes by a metadata column.
 
 ```
@@ -1470,7 +1408,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ylimits=[0.009, 120])
 ```
 
-[[images/Dokdo-API/taxa_abundance_box_plot-8.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-A4.png]]
 
 
 
