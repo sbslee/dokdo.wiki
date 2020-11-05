@@ -509,9 +509,12 @@ Below is a simple example.
 ```
 fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(10, 6))
 
-api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'forward', ax=ax1)
-api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'reverse', ax=ax2)
-```
+api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv',
+                      strand='forward',
+                      ax=ax1)
+api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv',
+                      strand='reverse',
+                      ax=ax2)```
 
 [[images/Dokdo-API/read_quality_plot-A1.png]]
 
@@ -568,61 +571,6 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
 ```
 
 [[images/Dokdo-API/denoising_stats_plot-1.png]]
-
-
-You can draw the y-axis in log scale instead.
-
-```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         figsize=(7, 5),
-                         log_scale=True)
-```
-
-[[images/Dokdo-API/denoising_stats_plot-2.png]]
-
-You can change the y-axis limits.
-
-```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         figsize=(7, 5),
-                         log_scale=True,
-                         ylimits=[1E1, 1E4])
-```
-
-[[images/Dokdo-API/denoising_stats_plot-3.png]]
-
-You can specify the order of x-axis labels.
-
-```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         figsize=(7, 5),
-                         log_scale=True,
-                         ylimits=[1E1, 1E4],
-                         order=['Yungay', 'Baquedano'])
-```
-
-[[images/Dokdo-API/denoising_stats_plot-4.png]]
-
-You can hide the sample sizes.
-
-```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         figsize=(7, 5),
-                         log_scale=True,
-                         ylimits=[1E1, 1E4],
-                         order=['Yungay', 'Baquedano'],
-                         hide_nsizes=True)
-```
-
-[[images/Dokdo-API/denoising_stats_plot-5.png]]
 
 
 
