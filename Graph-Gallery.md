@@ -1,6 +1,9 @@
 # Table of Contents
 
 * [Introduction](#Introduction)
+* [Rarefaction Curve](#Rarefaction-Curve)
+    * [Line Chart](#Line-Chart)
+    * [Grouped Line Chart](#Grouped-Line-Chart)
 * [Relative Taxa Abundance](#Relative-Taxa-Abundance)
     * [Stacked Bar Chart](#Stacked-Bar-Chart)
     * [Grouped Stacked Bar Chart](#Grouped-Stacked-Bar-Chart)
@@ -43,6 +46,40 @@ sns.set()
 
 
 
+# Rarefaction Curve <a name="Rarefaction-Curve"></a>
+
+## Line Chart <a name="Line-Chart"></a>
+
+```
+api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
+                           figsize=(12, 7),
+                           show_legend=True,
+                           legend_ncol=5)
+```
+
+[[images/Graph-Gallery/output_6_1.png]]
+
+## Grouped Line Chart <a name="Grouped-Line-Chart"></a>
+
+```
+api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
+                           hue='body-site',
+                           metric='observed_features',
+                           figsize=(12, 7),
+                           show_legend=True)
+```
+
+[[images/Graph-Gallery/output_8_1.png]]
+
+
+
+
+
+
+
+
+
+
 # Relative Taxa Abundance <a name="Relative-Taxa-Abundance"></a>
 
 ## Stacked Bar Chart <a name="Stacked-Bar-Chart"></a>
@@ -58,7 +95,7 @@ api.taxa_abundance_bar_plot(qzv_file,
                             legend_short=True)
 ```
 
-[[images/Graph-Gallery/output_6_1.png]]
+[[images/Graph-Gallery/output_11_1.png]]
 
 
 
@@ -95,7 +132,7 @@ api.taxa_abundance_bar_plot(qzv_file,
 plt.tight_layout()
 ```
 
-[[images/Graph-Gallery/output_8_0.png]]
+[[images/Graph-Gallery/output_13_0.png]]
 
 
 
@@ -118,7 +155,7 @@ api.taxa_abundance_box_plot(qzv_file,
                             brief_xlabels=True)
 ```
 
-[[images/Graph-Gallery/output_10_1.png]]
+[[images/Graph-Gallery/output_15_1.png]]
 
 
 
@@ -151,7 +188,7 @@ api.taxa_abundance_box_plot(qzv_file,
                             show_legend=True)
 ```
 
-[[images/Graph-Gallery/output_12_1.png]]
+[[images/Graph-Gallery/output_17_1.png]]
 
 
 
