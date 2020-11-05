@@ -33,7 +33,7 @@
 
 # Introduction <a name="Introduction"></a>
 
-This section describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Make sure your notebook is open within a conda environment with QIIME 2.
+This page describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Make sure your notebook is open within a conda environment with QIIME 2.
 
 At the beginning of your notebook, enter the following:
 

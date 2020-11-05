@@ -19,7 +19,7 @@
 
 # Introduction <a name="Introduction"></a>
 
-Before using the Dokdo CLI, you need to activate the conda environment with QIIME 2.
+This page describes the Dokdo CLI. Don't forget to activate the conda environment with QIIME 2 before using the Dokdo CLI!
 
 For getting help:
 
