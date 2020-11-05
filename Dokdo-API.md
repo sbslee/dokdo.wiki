@@ -262,7 +262,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            legend_ncol=2)
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Legend-3.png]]
+[[images/Dokdo-API/Controlling-Figure-Legend-A3.png]]
 
 Note that for `taxa_abundance_bar_plot`, if you want to keep only one figure, we can simply shorten the taxa names with `legend_short=True`.
 
