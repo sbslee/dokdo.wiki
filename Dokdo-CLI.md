@@ -22,7 +22,7 @@
 Before using the Dokdo command line interface (CLI), you need to activate the conda environment with QIIME2:
 
 ```
-conda activate qiime2-2020.8
+$ conda activate <environment_name>
 ```
 
 For getting help:

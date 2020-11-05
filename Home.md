@@ -1,9 +1,20 @@
 # Table of Contents
 * [Introduction](#Introduction)
+* [Requirements](#Requirements)
+    * [Installation](#Installation)
+    * [QIIME 2 Environment](#QIIME-2-Environment)
 * [Package Purpose](#Package-Purpose)
 * [Package Name](#Package-Name)
-* [Installation](#Installation)
 * [Replicating the Examples](#Replicating-the-Examples)
+
+
+
+
+
+
+
+
+
 
 # Introduction <a name="Introduction"></a>
 
@@ -12,6 +23,42 @@ Welcome to the Wiki page for Dokdo!
 Dokdo is a lightweight Python package for microbiome sequencing analysis, which can be used as a command line tool and as a Python module. Dokdo is designed to be used with [QIIME 2](https://qiime2.org/), a powerful community-developed platform for microbiome bioinformatics.
 
 Similar to QIIME 2, Dokdo can also be used with both command line interface (CLI) and application programming interface (API). Visit the 'Dokdo CLI' and 'Dokdo API' pages in the sidebar for more details. You can also click the 'QIIME 2 CLI' and 'QIIME 2 API' pages for my explanation of the commonly used QIIME 2 utilities. The 'Useful Information' page contains some of the most basic concepts in microbiome bioinformatics, which could be informative for beginners. Finally, click the 'Common Issues' page for common technical issues related to QIIME 2 and their solutions.
+
+
+
+
+
+
+
+
+
+
+# Requirements <a name="Requirements"></a>
+
+## Installation <a name="Installation"></a>
+
+No installation is necessary. Simply clone the Dokdo repository and off you go!
+
+```
+$ git clone https://github.com/sbslee/dokdo
+```
+
+## QIIME 2 Environment <a name="QIIME-2-Environment"></a>
+
+Dokdo must be run in an environment where QIIME 2 is already installed. If you are using the [Anaconda](https://www.anaconda.com/) distribution, for example, activate your conda environment with QIIME 2 before using Dokdo.
+
+```
+$ conda activate <environment_name>
+```
+
+
+
+
+
+
+
+
+
 
 # Package Purpose <a name="Package-Purpose"></a>
 
@@ -26,17 +73,27 @@ That being said, I wrote the Dokdo package for advanced QIIME 2 users to:
 
 <sup>*</sup>Note that QIIME 2 already provides ways to create high-quality figures with visualization data files (.qzv files). Those files are excellent at allowing the user to interactively explore the data; however, they are not optimized for presentation (e.g. PowerPoint or publication) due to the lack of options to control various aspects of a figure (size, legend, title, labels, etc.). Moreover, once created, those visualization files cannot be modified to, for example, make a subset of the samples (e.g. a taxonomic bar plot). Therefore, the user would have to go way back to perform sample filtration, redo the analysis, and create a new visualization file again, which can be burdensome and time-consuming. Finally, some visualization files simply do not support the user to download a given figure, only allowing the user to interactively explore the data (e.g. an alpha rarefaction plot). With the Dokdo API, the user can directly manipulate a given visualization file to make necessary figures.
 
+
+
+
+
+
+
+
+
+
 # Package Name <a name="Package-Name"></a>
 
 If you have never heard of the word 'Dokdo', it is the name of a beautiful small [island](https://dokdo.mofa.go.kr/eng/) of South Korea, located in East Sea. For some reason, I have always liked the word 'Dokdo', and I decided to use it to name the package because I got lazy.
 
-# Installation <a name="Installation"></a>
 
-No installation is necessary. Simply clone the Dokdo repository and off you go!
 
-```
-$ git clone https://github.com/sbslee/dokdo
-```
+
+
+
+
+
+
 
 # Replicating the Examples <a name="Replicating-the-Examples"></a>
 
