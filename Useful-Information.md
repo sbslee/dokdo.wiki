@@ -94,7 +94,7 @@ In any case, the resulting ordination object is called "Udo". An Udo object can 
 
 ## Does PCoA Generate Loadings? <a name="Does-PCoA-Generate-Loadings?"></a>
 
-One main reason why principal component analysis (PCA) is so popular is because it outputs variable loadings. These loadings are the coefficients of the linear combination of the variables from which the principal components are constructed. Unlike PCA, PCoA does not output loadings because it is applied to a pairwise dissimilarity matrix, which is symmetric. PCoA is computed based on a distance matrix, and distance functions preserve no information about the features that make up the distances.
+One main reason why principal component analysis (PCA) is so popular is because it outputs variable loadings. These loadings are the coefficients of the linear combination of the variables from which the principal components are constructed. Unlike PCA, PCoA does not output loadings because it is computed based on a distance matrix (which is symmetric), and distance functions preserve no information about the features that make up the distances.
 
 ## Bray-Curtis Dissimilarity <a name="Bray-Curtis-Dissimilarity"></a>
 The Bray-Curtis dissimilarity is one of the most popular techniques for quantifying the difference between samples. As much tempting as it sounds, it is not a distance metrics, hence the word "dissimilarity" in the name. This is because it does not satisfy the triangle inequality axiom.
