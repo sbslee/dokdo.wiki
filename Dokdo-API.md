@@ -568,10 +568,10 @@ Below is a simple example.
 api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
                          'transect-name',
-                         figsize=(7, 5))
+                         figsize=(10, 7))
 ```
 
-[[images/Dokdo-API/denoising_stats_plot-1.png]]
+[[images/Dokdo-API/denoising_stats_plot-A1.png]]
 
 
 
