@@ -419,7 +419,7 @@ Additionally, this [post](https://forum.qiime2.org/t/specify-w-cutoff-for-anacom
 
 The W value is essentially a count of the number of sub-hypotheses that have passed for a given species. Underneath the hood, ANCOM is just running bunch of pairwise tests. Each sub-hypothesis is structured something like follows (for the 2 class case).
 
-<img src="images/ancom-null-hypothesis.gif" height="70"/>
+<img src="images/QIIME-2-CLI/ancom-null-hypothesis.gif" height="70"/>
 
 where *x<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *x*, *x<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *x*, *y<sub>i</sub>* denotes the *i<sup>th</sup>* species abundances from samples *y*, and *y<sub>j</sub>* denotes the *j<sup>th<sup>* species abundances from samples *y*. Then, the W value is just a count of the number of times *H<sub>0(ij)</sub>* is rejected for the *i<sup>th</sup>* species.
 
