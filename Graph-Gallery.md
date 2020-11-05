@@ -1,6 +1,8 @@
 # Table of Contents
 
 * [Introduction](#Introduction)
+* [Read Quality](#Read-Quality)
+* [Denoising Statistics](#Denoising-Statistics)
 * [Rarefaction Curve](#Rarefaction-Curve)
     * [Line Chart](#Line-Chart)
     * [Grouped Line Chart](#Grouped-Line-Chart)
@@ -46,6 +48,46 @@ sns.set()
 
 
 
+# Read Quality <a name="Read-Quality"></a>
+
+```
+fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(10, 6))
+
+api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'forward', ax=ax1)
+api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'reverse', ax=ax2)
+```
+
+[[images/Graph-Gallery/output_5_1.png]]
+
+
+
+
+
+
+
+
+
+
+# Denoising Statistics <a name="Denoising-Statistics"></a>
+
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(7, 5))
+```
+
+[[images/Graph-Gallery/output_7_1.png]]
+
+
+
+
+
+
+
+
+
+
 # Rarefaction Curve <a name="Rarefaction-Curve"></a>
 
 ## Line Chart <a name="Line-Chart"></a>
@@ -57,7 +99,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            legend_ncol=5)
 ```
 
-[[images/Graph-Gallery/output_6_1.png]]
+[[images/Graph-Gallery/output_10_1.png]]
 
 ## Grouped Line Chart <a name="Grouped-Line-Chart"></a>
 
@@ -69,7 +111,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            show_legend=True)
 ```
 
-[[images/Graph-Gallery/output_8_1.png]]
+[[images/Graph-Gallery/output_12_1.png]]
 
 
 
@@ -95,7 +137,7 @@ api.taxa_abundance_bar_plot(qzv_file,
                             legend_short=True)
 ```
 
-[[images/Graph-Gallery/output_11_1.png]]
+[[images/Graph-Gallery/output_15_1.png]]
 
 
 
@@ -132,7 +174,7 @@ api.taxa_abundance_bar_plot(qzv_file,
 plt.tight_layout()
 ```
 
-[[images/Graph-Gallery/output_13_0.png]]
+[[images/Graph-Gallery/output_17_0.png]]
 
 
 
@@ -155,7 +197,7 @@ api.taxa_abundance_box_plot(qzv_file,
                             brief_xlabels=True)
 ```
 
-[[images/Graph-Gallery/output_15_1.png]]
+[[images/Graph-Gallery/output_19_1.png]]
 
 
 
@@ -188,7 +230,7 @@ api.taxa_abundance_box_plot(qzv_file,
                             show_legend=True)
 ```
 
-[[images/Graph-Gallery/output_17_1.png]]
+[[images/Graph-Gallery/output_21_1.png]]
 
 
 
