@@ -51,6 +51,8 @@ Dokdo must be run in an environment where QIIME 2 is already installed. If you a
 $ conda activate <environment_name>
 ```
 
+Alternatively, go to `Anaconda-Navigator` > `Environments` > `<environment_name>` > `Open with Jupyter Notebook`
+
 
 
 
