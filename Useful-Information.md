@@ -7,9 +7,27 @@
     * [UniFrac Distance](#UniFrac-Distance)
 * [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
 
+
+
+
+
+
+
+
+
+
 # Introduction <a name="Introduction"></a>
 
 This section describes select information and resources pertaining to microbiome bioinformatics that I find particularly useful.
+
+
+
+
+
+
+
+
+
 
 # Adapters and Primers <a name="Adapters-and-Primers"></a>
 
@@ -35,6 +53,15 @@ This [page](https://www.eurofinsgenomics.eu/media/1610545/illumina-adapter-seque
 
 Click [here](QIIME-2-CLI#removal-of-adapters-and-primers-) to learn how to remove adapters and primers using QIIME 2 CLI.
 
+
+
+
+
+
+
+
+
+
 # Alpha Diversity <a name="Alpha-Diversity"></a>
 
 Robert Whittaker argued that in ecology, the total species diversity in a landscape (gamma diversity) is determined by two different things, the mean species diversity in sites or habitats at a more local scale (alpha diversity) and the differentiation among those habitats (beta diversity). In human microbiome analysis, we tend to only focus on alpha diversity (diversity within samples) and beta diversity (diversity between samples). There are three popular measurements of alpha diversity: Shannon's diversity index, Pielou's evenness index, and Faith's phylogenetic diversity.
@@ -52,10 +79,16 @@ where *p<sub>i</sub>* is the proportion of characters belonging to the ith type 
 
 
 
+
+
+
+
 # Beta Diversity <a name="Beta-Diversity"></a>
 
-Note that DMS is equivalent to principal coordinates analysis (PCoA). Also, when the distance metric used is Euclidean, both PCoA and MDS are equivalent to PCA.
+Note that multiple dimensional scaling (DMS) is equivalent to principal coordinates analysis (PCoA). Also, when the distance metric used is Euclidean, both PCoA and MDS are equivalent to PCA.
+
 Note that ```jaccard``` uses pairwise presence/absence data (i.e. ignores infomration about abundance) and gives the percentage of taxa not found in both samples. Similarly, ```unifrac``` gives the percentage of phylogenetic branch length not found in both samples.
+
 In any case, the resulting ordination object is called "Udo". An Udo object can be used for downstream analysis and plotting. Below, we will show an example of ordination analysis using PCA, chosen because of its simplicity. However, be aware that PCA is generally not the preferred ordination technique in microbial ecology because it assumes samples are linearly related.
 
 
@@ -71,6 +104,11 @@ There are weighted (quantitative) and unweighted (qualitative) variants of UniFr
 ```
 UniFrac = (sum of unshared branch lengths / sum of all tree branch lengths) = fraction of total unshared branch lengths
 ```
+
+
+
+
+
 
 
 
@@ -109,3 +147,12 @@ Above equation was taken from Callahan et al. 2016 (PMID: 27214047).
 First, amplicon reads are dereplicated, only leaving unique sequences. Next, all unique sequences are put into a single partition, with the most abundant sequence assigned as the center of that partition. All unique sequences are then compared to the center of their partition, error rates are calculated and stored, and the abundance p-value is calculated for each unique sequence.
 
 The net result is that each read is denoised by replacing it with the central sequence of its partition.
+
+
+
+
+
+
+
+
+
