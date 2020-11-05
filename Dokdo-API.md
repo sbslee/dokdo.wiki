@@ -180,6 +180,21 @@ _artist(ax, title=None, hide_xlabel=False, hide_ylabel=False, hide_xticks=False,
         Returns the Axes object with the plot drawn onto it.
 ```
 
+For example, you can add a plot title and draw the y-axis in log scale.
+
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         figsize=(10, 7),
+                         title='FIGURE TITLE',
+                         ylog=True,
+                         ymin=0.5E1,
+                         ymax=1.5E5)
+```
+
+[[images/Dokdo-API/Controlling-Figure-Properties-1.png]]
+
 
 
 
