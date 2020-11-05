@@ -45,13 +45,13 @@ $ git clone https://github.com/sbslee/dokdo
 
 ## QIIME 2 Environment <a name="QIIME-2-Environment"></a>
 
-Dokdo must be run in an environment where QIIME 2 is already installed. If you are using the [Anaconda](https://www.anaconda.com/) distribution, for example, activate your conda environment with QIIME 2 before using Dokdo.
+Dokdo must be run in an environment where QIIME 2 is already installed. If you are using the [Anaconda](https://www.anaconda.com/) distribution, for example, activate your conda environment with QIIME 2 before using Dokdo. This can be done in Terminal with the following command.
 
 ```
 $ conda activate <environment_name>
 ```
 
-Alternatively, go to `Anaconda-Navigator` > `Environments` > `<environment_name>` > `Open with Jupyter Notebook`
+Alternatively, you can use [Anaconda Navigator](https://docs.anaconda.com/anaconda/navigator/) which is the desktop graphical user interface (GUI) for Anaconda: `Anaconda Navigator` > `Environments` > `<environment_name>` > `Open with Jupyter Notebook`.
 
 
 
