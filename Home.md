@@ -1,7 +1,7 @@
 # Table of Contents
 * [Introduction](#Introduction)
 * [Requirements](#Requirements)
-    * [Installation](#Installation)
+    * [Dokdo-Installation](#Dokdo-Installation)
     * [QIIME 2 Environment](#QIIME-2-Environment)
 * [Package Purpose](#Package-Purpose)
 * [Package Name](#Package-Name)
@@ -35,7 +35,7 @@ Similar to QIIME 2, Dokdo can also be used with both command line interface (CLI
 
 # Requirements <a name="Requirements"></a>
 
-## Installation <a name="Installation"></a>
+## Dokdo Installation <a name="Dokdo-Installation"></a>
 
 No installation is necessary. Simply clone the Dokdo repository and off you go!
 
