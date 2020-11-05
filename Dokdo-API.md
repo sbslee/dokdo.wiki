@@ -514,7 +514,8 @@ api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv',
                       ax=ax1)
 api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv',
                       strand='reverse',
-                      ax=ax2)```
+                      ax=ax2)
+```
 
 [[images/Dokdo-API/read_quality_plot-A1.png]]
 
