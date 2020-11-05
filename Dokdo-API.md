@@ -494,7 +494,7 @@ read_quality_plot(demux, strand='forward', ax=None, figsize=None, **kwargs)
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    kwargs : dict, optional
+    kwargs : key, value mappings
         Other keyword arguments passed down to _artist.
     
     Returns
@@ -553,7 +553,7 @@ denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, pseudocount=
         Order to plot the categorical levels in.
     hide_nsizes : bool, default: False
         Hide sample size from x-axis labels.
-    kwargs : dict, optional
+    kwargs : key, value mappings
         Other keyword arguments passed down to _artist.
     
     Returns
@@ -610,7 +610,7 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
         Plot the legend only.
     hue_order : list, optional
         Specify the order of categorical levels of the 'hue' semantic.
-    kwargs : dict, optional
+    kwargs : key, value mappings
         Other keyword arguments passed down to _artist.
     
     Returns
@@ -700,7 +700,7 @@ alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=F
         Order to plot the categorical levels in.
     ylabel : str, optional
         Y-axis label.
-    kwargs : dict, optional
+    kwargs : key, value mappings
         Other keyword arguments passed down to _artist.
     
     Returns
@@ -788,7 +788,7 @@ beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, a
         The number of columns that the legend has.
     legend_type : str, default: 'brief'
         Legend type as in seaborn.scatterplot ('brief' or 'full').
-    kwargs : dict, optional
+    kwargs : key, value mappings
         Other keyword arguments passed down to _artist.
     
     Returns
@@ -899,7 +899,7 @@ beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, f
         Specify the order of categorical levels of the 'hue' semantic.
     legend_ncol : int, default: 1
         The number of columns that the legend has.
-    kwargs : dict, optional
+    kwargs : key, value mappings
         Other keyword arguments passed down to _artist.
     
     Returns
@@ -948,7 +948,7 @@ distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=Non
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    kwargs : dict, optional
+    kwargs : key, value mappings
         Other keyword arguments passed down to _artist.
     
     Returns
@@ -1070,13 +1070,14 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
         Sort taxa by their mean abundance before sample filtration.
     sort_by_mean2 : bool, default: True
         Sort taxa by their mean abundance after sample filtration.
-    kwargs : dict, optional
+    kwargs : key, value mappings
         Other keyword arguments passed down to _artist.
     
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
+
 ```
 
 Below is a simple example.
@@ -1351,7 +1352,7 @@ taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, le
         Add means to the boxes.
     meanprops : dict, optional
         The meanprops argument as in matplotlib.pyplot.boxplot.
-    kwargs : dict, optional
+    kwargs : key, value mappings
         Other keyword arguments passed down to _artist.
     
     Returns
@@ -1495,7 +1496,7 @@ ancom_volcano_plot(ancom, ax=None, figsize=None, **kwargs)
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    kwargs : dict, optional
+    kwargs : key, value mappings
         Other keyword arguments passed down to _artist.
     
     Returns
