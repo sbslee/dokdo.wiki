@@ -45,7 +45,7 @@ $ git clone https://github.com/sbslee/dokdo
 
 ## QIIME 2 Environment <a name="QIIME-2-Environment"></a>
 
-Dokdo must be run in an environment where QIIME 2 is already installed. If you are using the [Anaconda](https://www.anaconda.com/) distribution, for example, activate your conda environment with QIIME 2 before using Dokdo. This can be done in Terminal with the following command.
+Since Dokdo is built with the QIIME 2 API, it must be run in an environment where QIIME 2 is already installed. If you are using the [Anaconda](https://www.anaconda.com/) distribution, for example, activate your conda environment with QIIME 2 before using Dokdo. This can be done in Terminal with the following command.
 
 ```
 $ conda activate <environment_name>
