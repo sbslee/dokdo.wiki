@@ -8,11 +8,15 @@
     * [Grouped Line Chart](#Grouped-Line-Chart)
 * [Alpha Diversity](#Alpha-Diversity)
 * [Beta Diversity](#Beta-Diversity)
+    * [2D](#2D)
+    * [3D](#3D)
+* [Distance Matrix Histogram](#Distance-Matrix-Histogram)
 * [Relative Taxa Abundance](#Relative-Taxa-Abundance)
     * [Stacked Bar Chart](#Stacked-Bar-Chart)
     * [Grouped Stacked Bar Chart](#Grouped-Stacked-Bar-Chart)
     * [Box Chart](#Box-Chart)
     * [Grouped Box Chart](#Grouped-Box-Chart)
+* [ANCOM Volcano Plot](#ANCOM-Volcano-Plot)
 
 
 
@@ -145,6 +149,8 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 
 # Beta Diversity <a name="Beta-Diversity"></a>
 
+## 2D <a name="2D"></a>
+
 ```
 api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  'moving-pictures-tutorial/sample-metadata.tsv',
@@ -153,7 +159,22 @@ api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  show_legend=True,
                  legend_loc='upper left')
 ```
-[[images/Graph-Gallery/output_16_1.png]]
+
+[[images/Graph-Gallery/output_17_1.png]]
+
+
+## 3D <a name="3D"></a>
+
+```
+api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
+                 'moving-pictures-tutorial/sample-metadata.tsv',
+                 'body-site',
+                 figsize=(8, 8),
+                 show_legend=True,
+                 azim=60)
+```
+
+[[images/Graph-Gallery/output_19_1.png]]
 
 
 
@@ -163,8 +184,26 @@ api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
 
 
 
+
+# Distance Matrix Histogram <a name="Distance-Matrix-Histogram"></a>
+
+```
+api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza',
+                         figsize=(6, 4))
+```
 
 # Relative Taxa Abundance <a name="Relative-Taxa-Abundance"></a>
+
+[[images/Graph-Gallery/output_21_1.png]]
+
+
+
+
+
+
+
+
+
 
 ## Stacked Bar Chart <a name="Stacked-Bar-Chart"></a>
 
@@ -179,7 +218,7 @@ api.taxa_abundance_bar_plot(qzv_file,
                             legend_short=True)
 ```
 
-[[images/Graph-Gallery/output_19_1.png]]
+[[images/Graph-Gallery/output_24_1.png]]
 
 
 
@@ -216,7 +255,7 @@ api.taxa_abundance_bar_plot(qzv_file,
 plt.tight_layout()
 ```
 
-[[images/Graph-Gallery/output_21_0.png]]
+[[images/Graph-Gallery/output_26_0.png]]
 
 
 
@@ -239,7 +278,7 @@ api.taxa_abundance_box_plot(qzv_file,
                             brief_xlabels=True)
 ```
 
-[[images/Graph-Gallery/output_23_1.png]]
+[[images/Graph-Gallery/output_28_1.png]]
 
 
 
@@ -272,7 +311,7 @@ api.taxa_abundance_box_plot(qzv_file,
                             show_legend=True)
 ```
 
-[[images/Graph-Gallery/output_25_1.png]]
+[[images/Graph-Gallery/output_30_1.png]]
 
 
 
@@ -282,3 +321,12 @@ api.taxa_abundance_box_plot(qzv_file,
 
 
 
+
+# ANCOM Volcano Plot <a name="ANCOM-Volcano-Plot"></a>
+
+```
+api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv',
+                       figsize=(8, 5))
+```
+
+[[images/Graph-Gallery/output_32_1.png]]
