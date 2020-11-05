@@ -73,10 +73,10 @@ At this point, you are ready to make some pretty plots. Below I will show an exa
 api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
                          'transect-name',
-                         figsize=(7, 5))
+                         figsize=(10, 7))
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Aesthetics-A1.png]]
+[[images/Dokdo-API/Controlling-Figure-Aesthetics-1.png]]
 
 To make plots even more attractive, you can change the figure style.
 
@@ -87,10 +87,10 @@ with sns.axes_style('darkgrid'):
     api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                              'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
                              'transect-name',
-                             figsize=(7, 5))
+                             figsize=(10, 7))
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Aesthetics-A2.png]]
+[[images/Dokdo-API/Controlling-Figure-Aesthetics-2.png]]
 
 Similar to `matplotlib`, the `seaborn` package should have been already installed with QIIME 2. I heavily use `seaborn` in Dokdo for plotting, and personally plots look way better with extra styling.
 
@@ -104,10 +104,10 @@ with plt.style.context('ggplot'):
     api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                              'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
                              'transect-name',
-                             figsize=(7, 5))
+                             figsize=(10, 7))
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Aesthetics-A3.png]]
+[[images/Dokdo-API/Controlling-Figure-Aesthetics-3.png]]
 
 Note that in both cases, the styling is set locally. If you are planning to make many plots and if you want to set the style for all of them (i.e. globally), use the following:
 
