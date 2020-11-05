@@ -21,9 +21,9 @@
 
 # Introduction <a name="Introduction"></a>
 
-The main purpose of this section is to showcase the awesome data visualization potentials of the Dokdo API.
+The main purpose of this page is to showcase the awesome data visualization potentials of the Dokdo API. For each example plot, I will provide the reproducible Python code. Please visit the [Dokdo API page](https://github.com/sbslee/dokdo/wiki/Dokdo-API) if you want to learn more about the plotting methods.
 
-As illustrated in the [Dokdo API page](https://github.com/sbslee/dokdo/wiki/Dokdo-API), enter the following at the beginning of your Jupyter Notebook before plotting:
+As illustrated in the [Dokdo API page](https://github.com/sbslee/dokdo/wiki/Dokdo-API), enter the following at the beginning of your Jupyter Notebook before plotting.
 
 ```
 import sys
