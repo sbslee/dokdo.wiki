@@ -6,6 +6,8 @@
 * [Rarefaction Curve](#Rarefaction-Curve)
     * [Line Chart](#Line-Chart)
     * [Grouped Line Chart](#Grouped-Line-Chart)
+* [Alpha Diversity](#Alpha-Diversity)
+* [Beta Diversity](#Beta-Diversity)
 * [Relative Taxa Abundance](#Relative-Taxa-Abundance)
     * [Stacked Bar Chart](#Stacked-Bar-Chart)
     * [Grouped Stacked Bar Chart](#Grouped-Stacked-Bar-Chart)
@@ -122,6 +124,46 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
 
 
 
+# Alpha Diversity <a name="Alpha-Diversity"></a>
+
+```
+api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
+                         'body-site',
+                         figsize=(8, 5))
+```
+
+[[images/Graph-Gallery/output_14_1.png]]
+
+
+
+
+
+
+
+
+
+
+# Beta Diversity <a name="Beta-Diversity"></a>
+
+```
+api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
+                 'moving-pictures-tutorial/sample-metadata.tsv',
+                 hue='body-site',
+                 figsize=(8, 8),
+                 show_legend=True,
+                 legend_loc='upper left')
+```
+[[images/Graph-Gallery/output_16_1.png]]
+
+
+
+
+
+
+
+
+
+
 # Relative Taxa Abundance <a name="Relative-Taxa-Abundance"></a>
 
 ## Stacked Bar Chart <a name="Stacked-Bar-Chart"></a>
@@ -137,7 +179,7 @@ api.taxa_abundance_bar_plot(qzv_file,
                             legend_short=True)
 ```
 
-[[images/Graph-Gallery/output_15_1.png]]
+[[images/Graph-Gallery/output_19_1.png]]
 
 
 
@@ -174,7 +216,7 @@ api.taxa_abundance_bar_plot(qzv_file,
 plt.tight_layout()
 ```
 
-[[images/Graph-Gallery/output_17_0.png]]
+[[images/Graph-Gallery/output_21_0.png]]
 
 
 
@@ -197,7 +239,7 @@ api.taxa_abundance_box_plot(qzv_file,
                             brief_xlabels=True)
 ```
 
-[[images/Graph-Gallery/output_19_1.png]]
+[[images/Graph-Gallery/output_23_1.png]]
 
 
 
@@ -230,7 +272,7 @@ api.taxa_abundance_box_plot(qzv_file,
                             show_legend=True)
 ```
 
-[[images/Graph-Gallery/output_21_1.png]]
+[[images/Graph-Gallery/output_25_1.png]]
 
 
 
