@@ -137,9 +137,16 @@ Finally, if you want to turn off the styling at any point after setting it globa
 
 ## Controlling Figure Properties <a name="Controlling-Figure-Properties"></a>
 
-For each main plotting method, in addition to the arguments that are described in their section, you can also provide the following options to set various properties of a figure.
+For each main plotting method (e.g. `denoising_stats_plot`), in addition to the keyword arguments that are described in the method's docstring, you can also provide other keyword arguments that are accepted by the private method `_artist` as shown below.
 
 ```
+_artist(ax, title=None, hide_xlabel=False, hide_ylabel=False, hide_xticks=False, hide_yticks=False, hide_xticklabels=False, hide_yticklabels=False, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, **kwargs)
+    This method controls various properties of a figure.
+    
+    Parameters
+    ----------
+    ax : matplotlib.axes.Axes
+        Axes object to draw the plot onto.
     title : str, optional
         Sets the figure title.
     hide_xlabel : bool, default: False
@@ -166,6 +173,11 @@ For each main plotting method, in addition to the arguments that are described i
         Draw the x-axis in log scale.
     ylog : bool, default: False
         Draw the y-axis in log scale.
+    
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
 ```
 
 
