@@ -405,7 +405,7 @@ In QIIME 2, differential abundance of bacteria can be tested using the analysis 
 
 where the x-axis is centered log-ratio (CLR) of relative abundance and the y-axis is the W value which represents the number of rejected null hypotheses. The W value will be explained in more detail below. If you are not familiar with the CLR transformation, it is defined as:
 
-<img src="equations/centered-log-ratio.gif" height="40"/>
+<img src="images/QIIME-2-CLI/centered-log-ratio.gif" height="40"/>
 
 where *x* is the observed frequencies and *G(x)* is their geometric mean.
 
