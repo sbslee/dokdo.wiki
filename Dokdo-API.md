@@ -465,7 +465,7 @@ api.beta_2d_plot(pcoa,
 ## read_quality_plot <a name="read_quality_plot"></a>
 
 ```
-read_quality_plot(demux, strand='forward', ax=None, figsize=None)
+read_quality_plot(demux, strand='forward', ax=None, figsize=None, **kwargs)
     This method creates a read quality plot.
     
     Parameters
@@ -479,6 +479,8 @@ read_quality_plot(demux, strand='forward', ax=None, figsize=None)
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
+    kwargs : dict, optional
+        Other keyword arguments passed down to _artist.
     
     Returns
     -------
@@ -510,7 +512,7 @@ api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv', 'r
 ## denoising_stats_plot <a name="denoising_stats_plot"></a>
 
 ```
-denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=False, ylimits=None, order=None, hide_nsizes=False)
+denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, pseudocount=False, order=None, hide_nsizes=False, **kwargs)
     This method creates a grouped box plot using denoising statistics from 
     DADA2 (i.e. the 'qiime dada2 denoise-paired' command).
     
@@ -526,14 +528,14 @@ denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, log_scale=Fa
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    log_scale : bool, default: False
-        Draw the y-axis in log scale.
-    ylimits : list, optional
-        Y-axis limits. Format: [float, float].
+    pseudocount : bool, default: False
+        Add pseudocount to remove zeros.
     order : list, optional
         Order to plot the categorical levels in.
     hide_nsizes : bool, default: False
         Hide sample size from x-axis labels.
+    kwargs : dict, optional
+        Other keyword arguments passed down to _artist.
     
     Returns
     -------
@@ -645,7 +647,7 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
     hue_order : list, optional
         Specify the order of categorical levels of the 'hue' semantic.
     kwargs : dict, optional
-        Other keyword arguments passed down to matplotlib.axes.Axes.scatter.
+        Other keyword arguments passed down to _artist.
     
     Returns
     -------
@@ -714,7 +716,7 @@ api.alpha_rarefaction_plot(rarefaction,
 ## alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
-alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None)
+alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None, ylabel=None, **kwargs)
     This method creates an alpha diversity plot.
     
     Parameters
@@ -732,6 +734,10 @@ alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=F
         Add a swarm plot on top of the box plot.
     order : list, optional
         Order to plot the categorical levels in.
+    ylabel : str, optional
+        Y-axis label.
+    kwargs : dict, optional
+        Other keyword arguments passed down to _artist.
     
     Returns
     -------
@@ -783,7 +789,7 @@ api.addsig(0, 1, 20, t='***')
 ## beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', title=None, hue_order=None, style_order=None, legend_ncol=1, legend_type='brief', **kwargs)
+beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', hue_order=None, style_order=None, legend_ncol=1, legend_type='brief', **kwargs)
     This method creates a 2D beta diversity plot.
     
     Parameters
@@ -810,8 +816,6 @@ beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, a
         Show the legend.
     legend_loc : str, default: 'best'
         Legend location specified as in matplotlib.pyplot.legend.
-    title : str, optional
-        Plot title.
     hue_order : list, optional
         Specify the order of categorical levels of the 'hue' semantic.
     style_order : list, optional
@@ -821,7 +825,7 @@ beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, a
     legend_type : str, default: 'brief'
         Legend type as in seaborn.scatterplot ('brief' or 'full').
     kwargs : dict, optional
-        Other keyword arguments passed down to matplotlib.axes.Axes.scatter.
+        Other keyword arguments passed down to _artist.
     
     Returns
     -------
@@ -901,7 +905,7 @@ api.beta_2d_plot(pcoa,
 ## beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
-beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, figsize=None, show_legend=False, legend_loc='best', hue_order=None, **kwargs)
+beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, figsize=None, show_legend=False, legend_loc='best', hue_order=None, legend_ncol=1, **kwargs)
     This method creates a 3D beta diversity plot.
     
     Parameters
@@ -929,8 +933,10 @@ beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, f
         Legend location specified as in matplotlib.pyplot.legend.
     hue_order : list, optional
         Specify the order of categorical levels of the 'hue' semantic.
+    legend_ncol : int, default: 1
+        The number of columns that the legend has.
     kwargs : dict, optional
-        Other keyword arguments passed down to matplotlib.axes.Axes.scatter.
+        Other keyword arguments passed down to _artist.
     
     Returns
     -------
@@ -963,7 +969,7 @@ api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
 ## distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
-distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None)
+distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None, **kwargs)
     This method creates a histogram from a distance matrix.
     
     Parameters
@@ -978,6 +984,8 @@ distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=Non
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
+    kwargs : dict, optional
+        Other keyword arguments passed down to _artist.
     
     Returns
     -------
@@ -1030,7 +1038,7 @@ api.distance_matrix_plot(distance_matrix,
 ## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', legend_labels=None, legend_only=False, sort_by_names=False, colors=[], hide_xlabels=False, hide_ylabels=False, label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, title=None, sort_by_mean1=True, sort_by_mean2=True, **kwargs)
+taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', legend_labels=None, legend_only=False, sort_by_names=False, colors=[], label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, sort_by_mean1=True, sort_by_mean2=True, **kwargs)
     This method creates a taxa abundance plot.
     
     Although the input visualization file should contain medatadata already, 
@@ -1079,10 +1087,6 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
         If true, sort the columns (i.e. species) to be displayed by name.
     colors : list
         The bar colors.
-    hide_xlabels : bool, default: False
-        Hide all the x-axis labels.
-    hide_ylabels : bool, default: False
-        Hide all the y-axis labels.
     label_columns : list
         The column names to be used as the x-axis labels.
     orders : dict
@@ -1098,14 +1102,12 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
         List of the x-axis labels.
     taxa_names : list, optional
         List of taxa names to be displayed.
-    title : str, optional
-        Plot title.
     sort_by_mean1 : bool, default: True
         Sort taxa by their mean abundance before sample filtration.
     sort_by_mean2 : bool, default: True
         Sort taxa by their mean abundance after sample filtration.
     kwargs : dict, optional
-        Additional keyword arguments are documented in DataFrame.plot.
+        Other keyword arguments passed down to _artist.
     
     Returns
     -------
@@ -1327,11 +1329,8 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 ## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
-taxa_abundance_box_plot(taxa, hue=None, add_datapoints=False, level=1, by=[], ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], sort_by_names=False, hide_xlabels=False, hide_ylabels=False, orders={}, sample_names=[], csv_file=None, size=5, xlabels=None, log_scale=False, taxa_names=None, ylimits=None, title=None, brief_xlabels=False, show_legend=False, legend_loc='best', show_means=False, meanprops=None)
+taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, level=1, by=[], ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], sort_by_names=False, sample_names=[], csv_file=None, size=5, xlabels=None, pseudocount=False, taxa_names=None, brief_xlabels=False, show_legend=False, legend_loc='best', show_means=False, meanprops=None, **kwargs)
     This method creates a taxa abundance box plot.
-    
-    The y-axis can be drawn at log scale with the 'log_scale' option, in 
-    which case a pseudocount of 1 will be added to remove 0 values.
     
     Parameters
     ----------
@@ -1339,6 +1338,8 @@ taxa_abundance_box_plot(taxa, hue=None, add_datapoints=False, level=1, by=[], ax
         Path to the visualization file from the 'qiime taxa barplot'.
     hue : str, optional
         Grouping variable that will produce boxes with different colors.
+    hue_order : list, optional
+        Specify the order of categorical levels of the 'hue' semantic.
     add_datapoints : bool, default: False
         Show datapoints on top of the boxes.
     level : int
@@ -1364,15 +1365,6 @@ taxa_abundance_box_plot(taxa, hue=None, add_datapoints=False, level=1, by=[], ax
         The taxa names to be excluded when matched. Case insenstivie.
     sort_by_names : bool
         If true, sort the columns (i.e. species) to be displayed by name.
-    hide_xlabels : bool, default: False
-        Hide all the x-axis labels.
-    hide_ylabels : bool, default: False
-        Hide all the y-axis labels.
-    orders : dict
-        Dictionary of {column1: [element1, element2, ...], column2: 
-        [element1, element2...], ...} to indicate the order of items. Used to 
-        sort the sampels by the user-specified order instead of ordering 
-        numerically or alphabetically.
     sample_names : list
         List of sample IDs to be included.
     csv_file : str
@@ -1381,14 +1373,10 @@ taxa_abundance_box_plot(taxa, hue=None, add_datapoints=False, level=1, by=[], ax
         Radius of the markers, in points.
     xlabels : list, optional
         List of the x-axis labels.
-    log_scale : bool, default: False
-        Draw the y-axis in log scale.
+    pseudocount : bool, default: False
+        Add pseudocount to remove zeros.
     taxa_names : list, optional
         List of taxa names to be displayed.
-    ylimits : list, optional
-        Y-axis limits. Format: [float, float].
-    title : str, optional
-        Plot title.
     brief_xlabels : bool, default: False
         If true, only display the smallest taxa rank in the x-axis labels.
     show_legend : bool, default: False
@@ -1399,6 +1387,8 @@ taxa_abundance_box_plot(taxa, hue=None, add_datapoints=False, level=1, by=[], ax
         Add means to the boxes.
     meanprops : dict, optional
         The meanprops argument as in matplotlib.pyplot.boxplot.
+    kwargs : dict, optional
+        Other keyword arguments passed down to _artist.
     
     Returns
     -------
@@ -1529,7 +1519,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 ## ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
-ancom_volcano_plot(ancom, ax=None, figsize=None)
+ancom_volcano_plot(ancom, ax=None, figsize=None, **kwargs)
     This method creates an ANCOM volcano plot.
     
     Parameters
@@ -1541,6 +1531,8 @@ ancom_volcano_plot(ancom, ax=None, figsize=None)
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
+    kwargs : dict, optional
+        Other keyword arguments passed down to _artist.
     
     Returns
     -------
