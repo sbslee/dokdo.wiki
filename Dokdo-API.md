@@ -1273,7 +1273,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 ## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
-taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, level=1, by=[], ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], sort_by_names=False, sample_names=[], csv_file=None, size=5, xlabels=None, pseudocount=False, taxa_names=None, brief_xlabels=False, show_means=False, meanprops=None, **kwargs)
+taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, level=1, by=[], ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], sort_by_names=False, sample_names=[], csv_file=None, size=5, pseudocount=False, taxa_names=None, brief_xlabels=False, show_means=False, meanprops=None, **kwargs)
     This method creates a taxa abundance box plot.
     
     Parameters
@@ -1315,8 +1315,6 @@ taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, le
         Path of the .csv file to output the dataframe to.
     size : float, default: 5.0
         Radius of the markers, in points.
-    xlabels : list, optional
-        List of the x-axis labels.
     pseudocount : bool, default: False
         Add pseudocount to remove zeros.
     taxa_names : list, optional
