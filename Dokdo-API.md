@@ -1,11 +1,10 @@
 # Table of Contents
 
 * [Introduction](#Introduction)
-* [Tips](#Tips)
-    * [Controlling Figure Aesthetics](#Controlling-Figure-Aesthetics)
-    * [Controlling Figure Properties](#Controlling-Figure-Properties)
-    * [Controlling Figure Legend](#Controlling-Figure-Legend)
-        * [Plotting Legend Separately](#Plotting-Legend-Separately)
+* [Setting Figure Properties](#Setting-Figure-Properties)
+    * [Aesthetics](#Aesthetics)
+    * [Title, Axis, Legend](#Title,-Axis,-Legend)
+    * [Plotting Legend Separately](#Plotting-Legend-Separately)
 * [General Methods](#General-Methods)
     * [get_mf](#get_mf)
     * [ordinate](#ordinate)
@@ -63,7 +62,22 @@ You should have the `matplotlib` package already installed in your environment b
 
 
 
-# Tips <a name="Tips"></a>
+# Setting Figure Properties <a name="Setting-Figure-Properties"></a>
+
+At this point, you are ready to make some pretty plots. Below, I will provide some useful tips for setting various properties of a figure using the Dokdo API. I will use the `denoising_stats_plot` method as an example.
+
+```
+api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+                         'transect-name',
+                         show_legend=True,
+                         figsize=(10, 7))
+```
+
+[[images/Dokdo-API/Setting Figure Properties-1.png]]
+
+
+
 
 ## Controlling Figure Aesthetics <a name="Controlling-Figure-Aesthetics"></a>
 
@@ -73,6 +87,7 @@ At this point, you are ready to make some pretty plots. Below I will show an exa
 api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
                          'transect-name',
+                         show_legend=True,
                          figsize=(10, 7))
 ```
 
@@ -87,6 +102,7 @@ with sns.axes_style('darkgrid'):
     api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                              'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
                              'transect-name',
+                             show_legend=True,
                              figsize=(10, 7))
 ```
 
@@ -104,6 +120,7 @@ with plt.style.context('ggplot'):
     api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                              'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
                              'transect-name',
+                             show_legend=True,
                              figsize=(10, 7))
 ```
 
