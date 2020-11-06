@@ -74,7 +74,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          figsize=(10, 7))
 ```
 
-[[images/Dokdo-API/Setting Figure Properties-1.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-1.png]]
 
 ## Aesthetics <a name="Aesthetics"></a>
 
@@ -91,7 +91,7 @@ with sns.axes_style('darkgrid'):
                              figsize=(10, 7))
 ```
 
-[[images/Dokdo-API/Setting Figure Properties-2.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-2.png]]
 
 Similar to `matplotlib`, the `seaborn` package should have been already installed with QIIME 2. I heavily use `seaborn` in Dokdo for plotting, and personally plots look way better with extra styling.
 
@@ -109,7 +109,7 @@ with plt.style.context('ggplot'):
                              figsize=(10, 7))
 ```
 
-[[images/Dokdo-API/Setting Figure Properties-3.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-3.png]]
 
 Note that in both cases, the styling is set locally. If you are planning to make many plots and if you want to set the style for all of them (i.e. globally), use the following:
 
@@ -195,7 +195,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          ymax=1.5E5)
 ```
 
-[[images/Dokdo-API/Setting Figure Properties-4.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-4.png]]
 
 ## Plotting Legend Separately <a name="Plotting-Legend-Separately"></a>
 
@@ -209,7 +209,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             show_legend=True)
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Legend-1.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-5.png]]
 
 To address this, we can plot the graph and the legend separately with `legend_only=True`.
 
@@ -228,7 +228,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_only=True)
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Legend-2.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-6.png]]
 
 Here is another example using the `alpha_rarefaction_plot` method.
 
@@ -246,7 +246,7 @@ api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
                            legend_ncol=2)
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Legend-A3.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-7.png]]
 
 Note that for `taxa_abundance_bar_plot`, if you want to keep only one figure, we can simply shorten the taxa names with `legend_short=True`.
 
@@ -260,7 +260,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_loc='upper left')
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Legend-A4.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-8.png]]
 
 
 
