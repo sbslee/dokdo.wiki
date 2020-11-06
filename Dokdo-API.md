@@ -1547,8 +1547,12 @@ Below is a simple example.
 ```
 api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
                          'body-site',
-                         figsize=(8, 5))
+                         figsize=(8, 5),
+                         ymin=0,
+                         ymax=25)
+
 api.addsig(0, 1, 20, t='***')
+api.addsig(1, 2, 22, t='ns')
 ```
 
-[[images/Dokdo-API/addsig-1.png]]
+[[examples/images/Dokdo-API/addsig-1.png]]
