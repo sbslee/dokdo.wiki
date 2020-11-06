@@ -1,7 +1,7 @@
 # Table of Contents
 * [Introduction](#Introduction)
 * [Requirements](#Requirements)
-    * [Dokdo-Installation](#Dokdo-Installation)
+    * [Dokdo Installation](#Dokdo-Installation)
     * [QIIME 2 Environment](#QIIME-2-Environment)
 * [Package Purpose](#Package-Purpose)
 * [Package Name](#Package-Name)
