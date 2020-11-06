@@ -130,10 +130,10 @@ Finally, if you want to turn off the styling at any point after setting it globa
 
 ## Title, Axis, Legend <a name="Title,-Axis,-Legend"></a>
 
-For each main plotting method (e.g. `denoising_stats_plot`), in addition to the keyword arguments that are described in the method's docstring, you can also provide other keyword arguments that are accepted by the private method `_artist` as shown below. For example, the `show_legend` argument is set as `False` by default, which means if you want to include a figure legend, you should include `show_legend=show` in the method call.
+For each main plotting method (e.g. `denoising_stats_plot`), in addition to the keyword arguments that are described in the method's docstring, you can also provide other keyword arguments that are accepted by the private method `_artist` as shown below. For example, the `show_legend` argument is set as `False` by default, which means if you want to include a figure legend, you should include `show_legend=show` in the method call. Note that different methods can have a different set of default keyword arguments (e.g. `xlabel` is different between `denoising_stats_plot` and `read_quality_plot`).
 
 ```
-_artist(ax, title=None, hide_xlabel=False, hide_ylabel=False, hide_xticks=False, hide_yticks=False, hide_xticklabels=False, hide_yticklabels=False, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, show_legend=False, legend_loc='best', legend_ncol=1, legend_labels=None, legend_short=False, remove_duplicates=False, legend_only=False, **kwargs)
+_artist(ax, title=None, xlabel=None, ylabel=None, zlabel=None, hide_xlabel=False, hide_ylabel=False, hide_zlabel=False, hide_xticks=False, hide_yticks=False, hide_zticks=False, hide_xticklabels=False, hide_yticklabels=False, hide_zticklabels=False, xticks=None, yticks=None, xticklabels=None, yticklabels=None, xrot=None, xha=None, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, show_legend=False, legend_loc='best', legend_ncol=1, legend_labels=None, legend_short=False, remove_duplicates=False, legend_only=False, **kwargs)
     This method controls various properties of a figure.
     
     Parameters
@@ -142,18 +142,42 @@ _artist(ax, title=None, hide_xlabel=False, hide_ylabel=False, hide_xticks=False,
         Axes object to draw the plot onto.
     title : str, optional
         Sets the figure title.
+    xlabel : str, optional
+        Set the x-axis label.
+    ylabel : str, optional
+        Set the y-axis label.
+    zlabel : str, optional
+        Set the z-axis label.
     hide_xlabel : bool, default: False
         Hides the x-axis label.
     hide_ylabel : bool, default: False
         Hides the y-axis label.
+    hide_zlabel : bool, default: False
+        Hides the z-axis label.
     hide_xticks : bool, default: False
         Hides ticks and tick labels for the x-axis.
     hide_yticks : bool, default: False
         Hides ticks and tick labels for the y-axis.
+    hide_zticks : bool, default: False
+        Hides ticks and tick labels for the z-axis.
     hide_xticklabels : bool, default: False
         Hides tick labels for the x-axis.
     hide_yticklabels : bool, default: False
         Hides tick labels for the y-axis.
+    hide_zticklabels : bool, default: False
+        Hides tick labels for the z-axis.
+    xticks : list, optional
+        Positions of x-axis ticks.
+    yticks : list, optional
+        Positions of y-axis ticks.
+    xticklabels : list, optional
+        Tick labels for the x-axis.
+    yticklabels : list, optional
+        Tick labels for the y-axis.
+    xrot : float, optional
+        Rotation degree of tick labels for the x-axis.
+    xha : str, optional
+        Horizontal alignment of tick labels for the x-axis.
     xmin : float, optional
         Minimum value for the x-axis.
     xmax : float, optional
@@ -553,10 +577,11 @@ Below is a simple example.
 api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
                          'transect-name',
+                         show_legend=True,
                          figsize=(10, 7))
 ```
 
-[[images/Dokdo-API/denoising_stats_plot-A1.png]]
+[[images/Dokdo-API/denoising_stats_plot-1A.png]]
 
 
 
