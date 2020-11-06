@@ -130,7 +130,7 @@ Finally, if you want to turn off the styling at any point after setting it globa
 
 ## Title, Axis, Legend <a name="Title,-Axis,-Legend"></a>
 
-For each main plotting method (e.g. `denoising_stats_plot`), in addition to the keyword arguments that are described in the method's docstring, you can also provide other keyword arguments that are accepted by the private method `_artist` as shown below.
+For each main plotting method (e.g. `denoising_stats_plot`), in addition to the keyword arguments that are described in the method's docstring, you can also provide other keyword arguments that are accepted by the private method `_artist` as shown below. For example, the `show_legend` argument is set as `False` by default, which means if you want to include a figure legend, you should include `show_legend=show` in the method call.
 
 ```
 _artist(ax, title=None, hide_xlabel=False, hide_ylabel=False, hide_xticks=False, hide_yticks=False, hide_xticklabels=False, hide_yticklabels=False, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, show_legend=False, legend_loc='best', legend_ncol=1, legend_labels=None, legend_short=False, remove_duplicates=False, legend_only=False, **kwargs)
@@ -181,7 +181,7 @@ _artist(ax, title=None, hide_xlabel=False, hide_ylabel=False, hide_xticks=False,
         Returns the Axes object with the plot drawn onto it.
 ```
 
-For example, you can add a plot title and draw the y-axis in log scale.
+As an example, you can 1) add a figure title with `title`, 2) draw the y-axis in log scale with `ylog`, 3) set y-axis limits with `ymin` and `ymax`, and 4) set the number of columns in the legend with `legend_ncol`.
 
 ```
 api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
@@ -190,12 +190,13 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          figsize=(10, 7),
                          title='FIGURE TITLE',
                          show_legend=True,
+                         legend_ncol=2,
                          ylog=True,
                          ymin=0.5E1,
                          ymax=1.5E5)
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-4.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-4B.png]]
 
 ## Plotting Legend Separately <a name="Plotting-Legend-Separately"></a>
 
