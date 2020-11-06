@@ -109,7 +109,7 @@ with plt.style.context('ggplot'):
                              figsize=(10, 7))
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Aesthetics-3.png]]
+[[images/Dokdo-API/Setting Figure Properties-3.png]]
 
 Note that in both cases, the styling is set locally. If you are planning to make many plots and if you want to set the style for all of them (i.e. globally), use the following:
 
@@ -128,21 +128,12 @@ Finally, if you want to turn off the styling at any point after setting it globa
 # matplotlib.rc_file_defaults()
 ```
 
-
-
-
-
-
-
-
-
-
-## Controlling Figure Properties <a name="Controlling-Figure-Properties"></a>
+## Title, Axis, Legend <a name="Title,-Axis,-Legend"></a>
 
 For each main plotting method (e.g. `denoising_stats_plot`), in addition to the keyword arguments that are described in the method's docstring, you can also provide other keyword arguments that are accepted by the private method `_artist` as shown below.
 
 ```
-_artist(ax, title=None, hide_xlabel=False, hide_ylabel=False, hide_xticks=False, hide_yticks=False, hide_xticklabels=False, hide_yticklabels=False, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, **kwargs)
+_artist(ax, title=None, hide_xlabel=False, hide_ylabel=False, hide_xticks=False, hide_yticks=False, hide_xticklabels=False, hide_yticklabels=False, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, show_legend=False, legend_loc='best', legend_ncol=1, legend_labels=None, legend_short=False, remove_duplicates=False, legend_only=False, **kwargs)
     This method controls various properties of a figure.
     
     Parameters
@@ -175,6 +166,14 @@ _artist(ax, title=None, hide_xlabel=False, hide_ylabel=False, hide_xticks=False,
         Draw the x-axis in log scale.
     ylog : bool, default: False
         Draw the y-axis in log scale.
+    show_legend : bool, default: False
+        Show the figure legend.
+    legend_loc : str, default: 'best'
+        Legend location specified as in matplotlib.pyplot.legend.
+    legend_ncol : int, default: 1
+        Number of columns that the legend has.
+    legend_only : bool, default: False
+        Clear the figure and display the legend only.
     
     Returns
     -------
@@ -190,32 +189,15 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          'transect-name',
                          figsize=(10, 7),
                          title='FIGURE TITLE',
+                         show_legend=True,
                          ylog=True,
                          ymin=0.5E1,
                          ymax=1.5E5)
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Properties-1.png]]
+[[images/Dokdo-API/Setting Figure Properties-4.png]]
 
-
-
-
-
-
-
-
-
-
-## Controlling Figure Legend <a name="Controlling-Figure-Legend"></a>
-
-You can control various aspects of a figure legend with the following options:
-* `show_legend` (default: False) : Show the legend.
-* `legend_loc` (default: 'best') : Legend location specified as in the `matplotlib.pyplot.legend()` [method](https://matplotlib.org/3.3.2/api/_as_gen/matplotlib.pyplot.legend.html).
-* `legend_ncol` (default: 1) : Number of columns in the legend.
-* `legend_labels` : List of texts to display in the legend.
-* `legend_only` (default: False) : Plot the legend only.
-
-### Plotting Legend Separately <a name="Plotting-Legend-Separately"></a>
+## Plotting Legend Separately <a name="Plotting-Legend-Separately"></a>
 
 For some figures, you may want to plot the graph and the legend separately. For example, box charts created by the `taxa_abundance_bar_plot` method, by default, display the whole taxa names as shown below, which can be quite long and disrupting.
 
