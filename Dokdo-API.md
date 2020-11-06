@@ -1341,41 +1341,41 @@ Below is a simple example. I will show all the taxa at the phylum level (i.e. `l
 ```
 api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
-                            figsize=(10, 5))
+                            figsize=(10, 7))
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_box_plot-1.png]]
+[[examples/images/Dokdo-API/taxa_abundance_box_plot-1A.png]]
 
 You can control how many taxa to display with `count`. Also, make the x-axis tick labels pretty with `brief_xlabels`.
 
 ```
 api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
-                            figsize=(10, 5),
+                            figsize=(10, 7),
                             brief_xlabels=True,
                             count=4)
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_box_plot-2.png]]
+[[examples/images/Dokdo-API/taxa_abundance_box_plot-2A.png]]
 
 You can manually change x-axis tick labels.
 
 ```
 api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
-                            figsize=(10, 5),
+                            figsize=(10, 7),
                             count=4,
                             xticklabels=['A', 'B', 'C', 'D'])
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_box_plot-3.png]]
+[[examples/images/Dokdo-API/taxa_abundance_box_plot-3A.png]]
 
 You can also group the boxes by a metadata column with `hue`. For this plot, I will draw the y-axis in log scale with `ylog`. To do this, I actually need to adjust the y-axis limits with `ymin` and `ymax`, and also add a pseudocount of 1 to remove 0s with `pseudocount` (because 0s cannot be shown in log scale).
 
 ```
 api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
-                            figsize=(10, 5),
+                            figsize=(10, 7),
                             hue='body-site',
                             size=3,
                             count=4,
@@ -1386,14 +1386,14 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             show_legend=True)
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_box_plot-4.png]]
+[[examples/images/Dokdo-API/taxa_abundance_box_plot-4A.png]]
 
 Finally, you can select specific taxa to display with `taxa_names`.
 
 ```
 api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
-                            figsize=(10, 5),
+                            figsize=(10, 7),
                             hue='body-site',
                             size=3,
                             taxa_names=['k__Bacteria;p__Firmicutes', 'k__Bacteria;p__Proteobacteria'],
@@ -1404,7 +1404,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             show_legend=True)
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_box_plot-5.png]]
+[[examples/images/Dokdo-API/taxa_abundance_box_plot-5A.png]]
 
 
 
