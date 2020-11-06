@@ -1425,7 +1425,7 @@ api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv',
                        figsize=(8, 5))
 ```
 
-[[images/Dokdo-API/ancom_volcano_plot-A1.png]]
+[[examples/images/Dokdo-API/ancom_volcano_plot-1.png]]
 
 
 
