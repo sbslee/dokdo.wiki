@@ -570,7 +570,7 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
 ## alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
-alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, show_legend=False, legend_loc='best', legend_ncol=1, legend_only=False, hue_order=None, **kwargs)
+alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, hue_order=None, **kwargs)
     This method creates an alpha rarefaction plot.
     
     Parameters
@@ -585,14 +585,6 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    show_legend : bool, default: False
-        Show the legend.
-    legend_loc : str, default: 'best'
-        Legend location specified as in matplotlib.pyplot.legend.
-    legend_ncol : int, default: 1
-        The number of columns that the legend has.
-    legend_only : bool, default: False
-        Plot the legend only.
     hue_order : list, optional
         Specify the order of categorical levels of the 'hue' semantic.
     kwargs : key, value mappings
@@ -738,7 +730,7 @@ api.addsig(0, 1, 20, t='***')
 ## beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, show_legend=False, legend_loc='best', hue_order=None, style_order=None, legend_ncol=1, legend_type='brief', **kwargs)
+beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, hue_order=None, style_order=None, legend_type='brief', **kwargs)
     This method creates a 2D beta diversity plot.
     
     Parameters
@@ -761,16 +753,10 @@ beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, a
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    show_legend : bool, default: False
-        Show the legend.
-    legend_loc : str, default: 'best'
-        Legend location specified as in matplotlib.pyplot.legend.
     hue_order : list, optional
         Specify the order of categorical levels of the 'hue' semantic.
     style_order : list, optional
         Specify the order of categorical levels of the 'style' semantic.
-    legend_ncol : int, default: 1
-        The number of columns that the legend has.
     legend_type : str, default: 'brief'
         Legend type as in seaborn.scatterplot ('brief' or 'full').
     kwargs : key, value mappings
@@ -854,7 +840,7 @@ api.beta_2d_plot(pcoa,
 ## beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
-beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, figsize=None, show_legend=False, legend_loc='best', hue_order=None, legend_ncol=1, **kwargs)
+beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, figsize=None, hue_order=None, **kwargs)
     This method creates a 3D beta diversity plot.
     
     Parameters
@@ -876,14 +862,8 @@ beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, f
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    show_legend : bool, default: False
-        Show the legend.
-    legend_loc : str, default: 'best'
-        Legend location specified as in matplotlib.pyplot.legend.
     hue_order : list, optional
         Specify the order of categorical levels of the 'hue' semantic.
-    legend_ncol : int, default: 1
-        The number of columns that the legend has.
     kwargs : key, value mappings
         Other keyword arguments passed down to _artist.
     
@@ -987,7 +967,7 @@ api.distance_matrix_plot(distance_matrix,
 ## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], show_legend=False, legend_short=False, legend_loc='best', legend_labels=None, legend_only=False, sort_by_names=False, colors=[], label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, sort_by_mean1=True, sort_by_mean2=True, **kwargs)
+taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], sort_by_names=False, colors=[], label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, sort_by_mean1=True, sort_by_mean2=True, **kwargs)
     This method creates a taxa abundance plot.
     
     Although the input visualization file should contain medatadata already, 
@@ -1022,16 +1002,6 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
         Format: {'col': ['item', ...], ...}.
     exclude_taxa : list
         The taxa names to be excluded when matched. Case insenstivie.
-    show_legend : bool, default: False
-        Show the legend.
-    legend_short : bool
-        If true, only display the smallest taxa rank in the legend.
-    legend_loc : str, default: 'best'
-        Legend location specified as in matplotlib.pyplot.legend.
-    legend_labels : list, optional
-        Legend texts.
-    legend_only : bool, default: False
-        Plot the legend only.
     sort_by_names : bool
         If true, sort the columns (i.e. species) to be displayed by name.
     colors : list
@@ -1062,7 +1032,6 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-
 ```
 
 Below is a simple example.
@@ -1279,7 +1248,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 ## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
-taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, level=1, by=[], ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], sort_by_names=False, sample_names=[], csv_file=None, size=5, xlabels=None, pseudocount=False, taxa_names=None, brief_xlabels=False, show_legend=False, legend_loc='best', show_means=False, meanprops=None, **kwargs)
+taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, level=1, by=[], ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], sort_by_names=False, sample_names=[], csv_file=None, size=5, xlabels=None, pseudocount=False, taxa_names=None, brief_xlabels=False, show_means=False, meanprops=None, **kwargs)
     This method creates a taxa abundance box plot.
     
     Parameters
@@ -1329,10 +1298,6 @@ taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, le
         List of taxa names to be displayed.
     brief_xlabels : bool, default: False
         If true, only display the smallest taxa rank in the x-axis labels.
-    show_legend : bool, default: False
-        Show the legend.
-    legend_loc : str, default: 'best'
-        Legend location specified as in matplotlib.pyplot.legend.
     show_means : bool, default: False
         Add means to the boxes.
     meanprops : dict, optional
