@@ -76,24 +76,9 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
 
 [[images/Dokdo-API/Setting Figure Properties-1.png]]
 
+## Aesthetics <a name="Aesthetics"></a>
 
-
-
-## Controlling Figure Aesthetics <a name="Controlling-Figure-Aesthetics"></a>
-
-At this point, you are ready to make some pretty plots. Below I will show an example plot using the `denoising_stats_plot` method.
-
-```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         show_legend=True,
-                         figsize=(10, 7))
-```
-
-[[images/Dokdo-API/Controlling-Figure-Aesthetics-1.png]]
-
-To make plots even more attractive, you can change the figure style.
+To make your plots even more attractive, you can change the figure style.
 
 ```
 import seaborn as sns
@@ -106,7 +91,7 @@ with sns.axes_style('darkgrid'):
                              figsize=(10, 7))
 ```
 
-[[images/Dokdo-API/Controlling-Figure-Aesthetics-2.png]]
+[[images/Dokdo-API/Setting Figure Properties-2.png]]
 
 Similar to `matplotlib`, the `seaborn` package should have been already installed with QIIME 2. I heavily use `seaborn` in Dokdo for plotting, and personally plots look way better with extra styling.
 
