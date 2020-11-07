@@ -408,31 +408,30 @@ ordinate(table, metadata=None, where=None, metric='jaccard', phylogeny=None)
         Artifact containing PCoA results from 'diversity.methods.pcoa'.
 ```
 
-Below is a simple examples. Note that the default distance metric used is 'jaccard'.
+Below is a simple example. Note that the default distance metric used is `jaccard`. The resulting object `pcoa` can be directly used for plotting by the `beta_2d_plot` method as shown below.
 
 ```
-pcoa = api.ordinate('moving-pictures-tutorial/table.qza')
-api.beta_2d_plot(pcoa,
-                 metadata='moving-pictures-tutorial/sample-metadata.tsv',
-                 hue='body-site',
-                 show_legend=True)
+qza_file = 'moving-pictures-tutorial/table.qza'
+metadata_file = 'moving-pictures-tutorial/sample-metadata.tsv'
+
+pcoa = api.ordinate(qza_file)
+api.beta_2d_plot(pcoa, metadata=metadata_file, hue='body-site', show_legend=True)
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/ordinate-1.png]]
+[[examples/images/Dokdo-API/ordinate-1.png]]
 
 You can choose a subset of samples.
 
 ```
-pcoa = api.ordinate('moving-pictures-tutorial/table.qza',
-                    metadata='moving-pictures-tutorial/sample-metadata.tsv',
-                    where="[body-site] IN ('gut', 'left palm')")
-api.beta_2d_plot(pcoa,
-                 metadata='moving-pictures-tutorial/sample-metadata.tsv',
-                 hue='body-site',
-                 show_legend=True)
+pcoa = api.ordinate(qza_file, metadata=metadata_file, where="[body-site] IN ('gut', 'left palm')")
+api.beta_2d_plot(pcoa, metadata=metadata_file, hue='body-site', show_legend=True)
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/ordinate-2.png]]
+[[examples/images/Dokdo-API/ordinate-2.png]]
 
 
 
