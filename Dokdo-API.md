@@ -1566,4 +1566,4 @@ api.addsig(0, 1, 20, t='***')
 api.addsig(1, 2, 22, t='ns')
 ```
 
-[[examples/images/Dokdo-API/addsig-1.png]]
+[[examples/images/Dokdo-API/addsig-1A.png]]
