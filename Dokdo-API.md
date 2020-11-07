@@ -1449,22 +1449,22 @@ api.beta_2d_plot_gallery('moving-pictures-tutorial/unweighted_unifrac_pcoa_resul
 To give:
 
 ```
-Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-0.png
-Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-1.png
-Figure saved to: dokdo-api-outputs/beta_2d_plot_gallery-2.png
+Figure saved to: images/Dokdo-API/beta_2d_plot_gallery-0.png
+Figure saved to: images/Dokdo-API/beta_2d_plot_gallery-1.png
+Figure saved to: images/Dokdo-API/beta_2d_plot_gallery-2.png
 ```
 
 Open `beta_2d_plot_gallery-0.png`:
 
-[[images/Dokdo-API/beta_2d_plot_gallery-0.png]]
+[[examples/images/Dokdo-API/beta_2d_plot_gallery-0.png]]
 
 Open `beta_2d_plot_gallery-1.png`:
 
-[[images/Dokdo-API/beta_2d_plot_gallery-1.png]]
+[[examples/images/Dokdo-API/beta_2d_plot_gallery-1.png]]
 
 Open `beta_2d_plot_gallery-2.png`:
 
-[[images/Dokdo-API/beta_2d_plot_gallery-2.png]]
+[[examples/images/Dokdo-API/beta_2d_plot_gallery-2.png]]
 
 
 
