@@ -714,34 +714,12 @@ alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=F
 Below is a simple example.
 
 ```
-api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
-                         'body-site',
-                         figsize=(8, 5))
+api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv', 'body-site', figsize=(8, 5))
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/alpha_diversity_plot-1.png]]
-
-You can specify the order of x-axis labels.
-
-```
-api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
-                         'body-site',
-                         figsize=(8, 5),
-                         order=['left palm', 'right palm', 'gut', 'tongue'])
-```
-
-[[images/Dokdo-API/alpha_diversity_plot-2.png]]
-
-You can add significance annotation with the `addsig` [method](#addsig).
-
-```
-api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
-                         'body-site',
-                         figsize=(8, 5))
-api.addsig(0, 1, 20, t='***')
-```
-
-[[images/Dokdo-API/alpha_diversity_plot-3.png]]
+[[examples/images/Dokdo-API/alpha_diversity_plot-1.png]]
 
 
 
