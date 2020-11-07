@@ -907,9 +907,11 @@ api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
                  figsize=(8, 8),
                  show_legend=True,
                  azim=60)
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/beta_3d_plot-A1.png]]
+[[examples/images/Dokdo-API/beta_3d_plot-1.png]]
 
 
 
