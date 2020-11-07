@@ -307,7 +307,7 @@ get_mf(metadata)
     
     Parameters
     ----------
-    metadata : str or qiime2.metadata.metadata.Metadata
+    metadata : str or qiime2.Metadata
         Metadata file or object.
     
     Returns
@@ -445,7 +445,7 @@ ordinate(table, metadata=None, where=None, metric='jaccard', phylogeny=None)
     
     Returns
     -------
-    qiime2.sdk.result.Artifact
+    qiime2.Artifact
         Artifact containing PCoA results from 'diversity.methods.pcoa'.
 ```
 
@@ -548,7 +548,7 @@ denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, pseudocount=
     ----------
     stats : str
         Path to the denoising-stats.qza file.
-    metadata : str or qiime2.metadata.metadata.Metadata
+    metadata : str or qiime2.Metadata
         Metadata file or object.
     where : str
         Column name of the sample metadata.
@@ -760,9 +760,9 @@ beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, a
     
     Parameters
     ----------
-    ordination : str or qiime2.sdk.result.Artifact
+    ordination : str or qiime2.Artifact
         Artifact file or object from ordination.
-    metadata : str or qiime2.metadata.metadata.Metadata, optional
+    metadata : str or qiime2.Metadata, optional
         Metadata file or object.
     hue : str, optional
         Grouping variable that will produce points with different colors.
@@ -873,7 +873,7 @@ beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, f
     ordination : str
         Path to the artifact file from ordination (e.g. 
         bray_curtis_pcoa_results.qza).
-    metadata : str or qiime2.metadata.metadata.Metadata
+    metadata : str or qiime2.Metadata
         Metadata file or object.
     hue : str, optional
         Grouping variable that will produce points with different colors.
@@ -928,7 +928,7 @@ distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=Non
     
     Parameters
     ----------
-    distance_matrix : str or qiime2.sdk.result.Artifact
+    distance_matrix : str or qiime2.Artifact
          Artifact file or object from distance matrix computation.
     bins : int, optional
         Number of bins to be displayed.
@@ -1468,9 +1468,9 @@ beta_2d_plot_gallery(ordination, metadata, prefix, targets=None, nrows=3, ncols=
     
     Parameters
     ----------
-    ordination : str or qiime2.sdk.result.Artifact
+    ordination : str or qiime2.Artifact
         Artifact file or object from ordination.
-    metadata : str or qiime2.metadata.metadata.Metadata
+    metadata : str or qiime2.Metadata
         Metadata file or object.
     prefix : str
         File prefix.
@@ -1540,7 +1540,7 @@ Open `beta_2d_plot_gallery-2.png`:
 
 ```
 addsig(x1, x2, y, t='', h=1.0, lw=1.0, lc='black', tc='black')
-    This method adds a signifiance annotation between two groups in a box plot.
+    This method adds signifiance annotation between two groups in a box plot.
     
     Parameters
     ----------
