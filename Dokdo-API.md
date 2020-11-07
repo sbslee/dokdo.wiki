@@ -796,44 +796,31 @@ beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, a
 Below is a simple example.
 
 ```
-api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
-                 'moving-pictures-tutorial/sample-metadata.tsv',
-                 hue='body-site',
-                 figsize=(8, 8),
-                 show_legend=True,
-                 legend_loc='upper left')
+qza_file = 'moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza'
+
+api.beta_2d_plot(qza_file, figsize=(6, 6))
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/beta_2d_plot-1.png]]
+[[examples/images/Dokdo-API/beta_2d_plot-1.png]]
 
-We can simultaneously group the data points by `body-site` and `subject`.
-
-```
-api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
-                 'moving-pictures-tutorial/sample-metadata.tsv',
-                 hue='body-site',
-                 style='subject',
-                 figsize=(8, 8),
-                 show_legend=True,
-                 legend_loc='upper left')
-```
-
-[[images/Dokdo-API/beta_2d_plot-2.png]]
-
-We can add one more grouping by `days-since-experiment-start`.
+We can color the datapoints by body-site. We can also change the style of datapoints by subject. If the variable of interest is numeric, we can use it to control the size of datapoints. Finally, we can combine all those groupings.
 
 ```
-api.beta_2d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
-                 'moving-pictures-tutorial/sample-metadata.tsv',
-                 hue='body-site',
-                 style='subject',
-                 size='days-since-experiment-start',
-                 figsize=(8, 8),
-                 show_legend=True,
-                 legend_loc='upper left')
+metadata_file = 'moving-pictures-tutorial/sample-metadata.tsv'
+
+fig, [[ax1, ax2], [ax3, ax4]] = plt.subplots(2, 2, figsize=(12, 12))
+
+api.beta_2d_plot(qza_file, metadata_file, ax=ax1, hue='body-site', show_legend=True, title="hue='body-site'")
+api.beta_2d_plot(qza_file, metadata_file, ax=ax2, style='subject', show_legend=True, title="hue='body-site'")
+api.beta_2d_plot(qza_file, metadata_file, ax=ax3, size='days-since-experiment-start', show_legend=True, title="size='days-since-experiment-start'")
+api.beta_2d_plot(qza_file, metadata_file, ax=ax4, hue='body-site', style='subject', size='days-since-experiment-start', show_legend=True, title="Multiple groupings")
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/beta_2d_plot-3.png]]
+[[examples/images/Dokdo-API/beta_2d_plot-2.png]]
 
 If you used the QIIME 2 API to perform ordination, you can directly supply the Artifact object (`pcoa`) as shown below. Click [here](QIIME-2-API#visualize-ordination-) to learn how to create such Artifact objects.
 
@@ -847,11 +834,13 @@ metadata = Metadata.load('moving-pictures-tutorial/sample-metadata.tsv')
 api.beta_2d_plot(pcoa,
                  metadata=metadata,
                  hue='body-site',
-                 figsize=(8, 8),
+                 figsize=(6, 6),
                  show_legend=True)
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/beta_2d_plot-4.png]]
+[[examples/images/Dokdo-API/beta_2d_plot-3.png]]
 
 
 
