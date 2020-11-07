@@ -624,35 +624,24 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
 Below is a simple example.
 
 ```
-api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
-                           figsize=(9, 7),
-                           show_legend=True,
-                           legend_ncol=5)
+qzv_file = 'moving-pictures-tutorial/alpha-rarefaction.qzv'
+
+api.alpha_rarefaction_plot(qzv_file, figsize=(8, 5), show_legend=True, legend_ncol=5)
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/alpha_rarefaction_plot-1.png]]
-
-We can use observed ASV frequencies as the y-axis instead of Shannon Index with `metric='observed_features'`.
-
-```
-api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
-                           metric='observed_features',
-                           figsize=(9, 7))
-```
-
-[[images/Dokdo-API/alpha_rarefaction_plot-2.png]]
+[[examples/images/Dokdo-API/alpha_rarefaction_plot-1.png]]
 
 We can also group the samples by body-site.
 
 ```
-api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
-                           hue='body-site',
-                           metric='observed_features',
-                           figsize=(9, 7),
-                           show_legend=True)
+api.alpha_rarefaction_plot(qzv_file, hue='body-site', metric='observed_features', figsize=(8, 5), show_legend=True)
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/alpha_rarefaction_plot-3.png]]
+[[examples/images/Dokdo-API/alpha_rarefaction_plot-2.png]]
 
 If you used the QIIME 2 API to perform alpha rarefaction, you can directly supply the Visualization object (`rarefaction`) as shown below. Click [here](QIIME-2-API#alpha-rarefaction-) to learn how to create such Visualization objects.
 
@@ -664,11 +653,13 @@ rarefaction = Visualization.load('moving-pictures-tutorial/alpha-rarefaction.qzv
 api.alpha_rarefaction_plot(rarefaction,
                            hue='body-site',
                            metric='observed_features',
-                           figsize=(9, 7),
+                           figsize=(8, 5),
                            show_legend=True)
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/alpha_rarefaction_plot-4.png]]
+[[examples/images/Dokdo-API/alpha_rarefaction_plot-3.png]]
 
 
 
