@@ -1065,10 +1065,9 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             show_legend=True)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-1.png')
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-1.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-1A.png]]
 
 We can change the taxonomic rank from kingdom to species by setting `level=7`. Note that I removed `show_legend=True` because otherwise there will be too many taxa to display on the legend.
 
@@ -1078,10 +1077,9 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=7)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-2.png')
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-2.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-2A.png]]
 
 We can only show the top seven most abundant species plus 'Others' with `count=8`.
 
@@ -1095,10 +1093,9 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-3.png')
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-3.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-3A.png]]
 
 We can plot the figure and the legend separately.
 
@@ -1119,10 +1116,9 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_only=True)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-4.png')
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-4.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-4A.png]]
 
 We can sort the samples by the body-site column in metadata with `by=['body-site']`. To check whether the sorting worked properly, we can change the x-axis tick labels to include each sample's body-site with `label_columns`.
 
@@ -1138,10 +1134,9 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-5.png')
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-5.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-5A.png]]
 
 If you want to sort the samples in a certain order instead of ordering numerically or alphabetically, use the `orders` option.
 
@@ -1158,10 +1153,9 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             orders={'body-site': ['left palm', 'tongue', 'gut', 'right palm']})
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-6.png')
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-6.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-6A.png]]
 
 We can only display the 'gut' and 'tongue' samples with `include_samples`.
 
@@ -1191,10 +1185,62 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-7.png')
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-7.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-7A.png]]
+
+We can make multiple bar charts grouped by body-site. When making a grouped bar chart, it's important to include `sort_by_mean2=False` in order to have the same bar colors for the same taxa.
+
+```
+fig, [ax1, ax2, ax3, ax4, ax5] = plt.subplots(1, 5, figsize=(16, 7))
+
+qzv_file = 'moving-pictures-tutorial/taxa-bar-plots.qzv'
+
+kwargs = {'level': 6,
+          'count': 8,
+          'label_columns': ['sample-id'],
+          'sort_by_mean2': False}
+
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax1,
+                            legend_loc='upper left',
+                            include_samples={'body-site': ['gut']},
+                            **kwargs)
+
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax2,
+                            legend_loc='upper left',
+                            include_samples={'body-site': ['tongue']},
+                            hide_ylabel=True,
+                            hide_yticks=True,
+                            **kwargs)
+
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax3,
+                            include_samples={'body-site': ['left palm']},
+                            hide_ylabel=True,
+                            hide_yticks=True,
+                            **kwargs)
+
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax4,
+                            legend_loc='upper left',
+                            include_samples={'body-site': ['right palm']},
+                            hide_ylabel=True,
+                            hide_yticks=True,
+                            **kwargs)
+
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax5,
+                            legend_short=True,
+                            legend_only=True,
+                            legend_loc='upper left',
+                            **kwargs)
+
+plt.tight_layout()
+```
+
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-8A.png]]
 
 We can select specific samples with `sample_names`. We can also manually set the x-axis tick labels with `xticklabels`. Finally, you can pick specific colors for the bars.
 
@@ -1237,10 +1283,9 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             sample_names=['L2S382', 'L4S112'])
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-8.png')
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-8.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-9A.png]]
 
 
 
