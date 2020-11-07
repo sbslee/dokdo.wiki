@@ -1189,7 +1189,7 @@ plt.tight_layout()
 
 [[examples/images/Dokdo-API/taxa_abundance_bar_plot-7A.png]]
 
-We can make multiple bar charts grouped by body-site. When making a grouped bar chart, it's important to include `sort_by_mean2=False` in order to have the same bar colors for the same taxa.
+We can make multiple bar charts grouped by body-site. When making a grouped bar chart, it's important to include `sort_by_mean2=False` in order to have the same bar colors for the same taxa across different groups.
 
 ```
 fig, [ax1, ax2, ax3, ax4, ax5] = plt.subplots(1, 5, figsize=(16, 7), gridspec_kw={'width_ratios': [2, 2, 2, 2, 1]})
@@ -1206,7 +1206,7 @@ api.taxa_abundance_bar_plot(qzv_file, ax=ax5, legend_short=True, legend_only=Tru
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-8B.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-8C.png]]
 
 We can select specific samples with `sample_names`. We can also manually set the x-axis tick labels with `xticklabels`. Finally, you can pick specific colors for the bars.
 
