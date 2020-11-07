@@ -901,17 +901,31 @@ beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, f
 Below is a simple example.
 
 ```
-api.beta_3d_plot('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
-                 'moving-pictures-tutorial/sample-metadata.tsv',
-                 'body-site',
-                 figsize=(8, 8),
-                 show_legend=True,
-                 azim=60)
+qza_file = 'moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza'
+metadata_file = 'moving-pictures-tutorial/sample-metadata.tsv'
+
+api.beta_3d_plot(qza_file, metadata_file, 'body-site', figsize=(6, 6), show_legend=True)
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/beta_3d_plot-1.png]]
+[[examples/images/Dokdo-API/beta_3d_plot-1A.png]]
+
+We can control the camera angle with `elev` and `azim`.
+
+```
+fig = plt.figure(figsize=(12, 6))
+
+ax1 = fig.add_subplot(1, 2, 1, projection='3d')
+ax2 = fig.add_subplot(1, 2, 2, projection='3d')
+
+api.beta_3d_plot(qza_file, metadata_file, ax=ax1, hue='body-site', elev=0, show_legend=True)
+api.beta_3d_plot(qza_file, metadata_file, ax=ax2, hue='body-site', azim=90)
+
+plt.tight_layout()
+```
+
+[[examples/images/Dokdo-API/beta_3d_plot-2A.png]]
 
 
 
