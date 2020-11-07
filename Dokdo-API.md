@@ -1432,11 +1432,12 @@ ancom_volcano_plot(ancom, ax=None, figsize=None, **kwargs)
 Below is a simple example.
 
 ```
-api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv',
-                       figsize=(8, 5))
+api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv', figsize=(8, 5))
+
+plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/ancom_volcano_plot-1.png]]
+[[examples/images/Dokdo-API/ancom_volcano_plot-1A.png]]
 
 
 
