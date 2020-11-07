@@ -1,9 +1,10 @@
 # Table of Contents
 
 * [Introduction](#Introduction)
-* [Setting Figure Properties](#Setting-Figure-Properties)
-    * [Aesthetics](#Aesthetics)
-    * [Title, Axis, Legend](#Title,-Axis,-Legend)
+* [Tips](#Tips)
+    * [Setting Figure Properties](#Setting-Figure-Properties)
+        * [Aesthetics](#Aesthetics)
+        * [Title, Axis, Legend](#Title,-Axis,-Legend)
     * [Plotting Legend Separately](#Plotting-Legend-Separately)
 * [General Methods](#General-Methods)
     * [get_mf](#get_mf)
@@ -62,54 +63,50 @@ You should have the `matplotlib` package already installed in your environment b
 
 
 
-# Setting Figure Properties <a name="Setting-Figure-Properties"></a>
+# Tips <a name="Tips"></a>
 
-At this point, you are ready to make some pretty plots. Below, I will provide some useful tips for setting various properties of a figure using the Dokdo API. I will use the `denoising_stats_plot` method as an example.
+## Setting Figure Properties <a name="Setting-Figure-Properties"></a>
+
+In this section, you'll learn how to control various properties of a figure. We'll use the `denoising_stats_plot` method as an example.
 
 ```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         show_legend=True,
-                         figsize=(10, 7))
+qza_file = 'atacama-soil-microbiome-tutorial/denoising-stats.qza'
+metadata_file = 'atacama-soil-microbiome-tutorial/sample-metadata.tsv'
+
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, figsize=(8, 5))
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-1.png]]
+[[examples/images/Dokdo-API/Setting-Figure-Properties-1.png]]
 
-## Aesthetics <a name="Aesthetics"></a>
+### Aesthetics <a name="Aesthetics"></a>
 
-To make your plots even more attractive, you can change the figure style.
+We can change the figure style.
 
 ```
 import seaborn as sns
 
 with sns.axes_style('darkgrid'):
-    api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                             'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                             'transect-name',
-                             show_legend=True,
-                             figsize=(10, 7))
+    api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, figsize=(8, 5))
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-2.png]]
+[[examples/images/Dokdo-API/Setting-Figure-Properties-2.png]]
 
-Similar to `matplotlib`, the `seaborn` package should have been already installed with QIIME 2. I heavily use `seaborn` in Dokdo for plotting, and personally plots look way better with extra styling.
-
-
-If you are coming from the world of the R software, you may find the `ggplot` style more soothing for your eyes.
+If you're coming from the world of R software, you may find the `ggplot` style more soothing for your eyes.
 
 ```
 import matplotlib.pyplot as plt
 
 with plt.style.context('ggplot'):
-    api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                             'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                             'transect-name',
-                             show_legend=True,
-                             figsize=(10, 7))
+    api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, figsize=(8, 5))
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-3.png]]
+[[examples/images/Dokdo-API/Setting-Figure-Properties-3.png]]
 
 Note that in both cases, the styling is set locally. If you are planning to make many plots and if you want to set the style for all of them (i.e. globally), use the following:
 
@@ -128,7 +125,7 @@ Finally, if you want to turn off the styling at any point after setting it globa
 # matplotlib.rc_file_defaults()
 ```
 
-## Title, Axis, Legend <a name="Title,-Axis,-Legend"></a>
+### Title, Axis, Legend <a name="Title,-Axis,-Legend"></a>
 
 For each main plotting method (e.g. `denoising_stats_plot`), in addition to the keyword arguments that are described in the method's docstring, you can also provide other keyword arguments that are accepted by the private method `_artist` as shown below. For example, the `show_legend` argument is set as `False` by default, which means if you want to include a figure legend, you should include `show_legend=show` in the method call. Note that different methods can have a different set of default keyword arguments (e.g. `xlabel` is different between `denoising_stats_plot` and `read_quality_plot`).
 
@@ -205,87 +202,49 @@ _artist(ax, title=None, xlabel=None, ylabel=None, zlabel=None, hide_xlabel=False
         Returns the Axes object with the plot drawn onto it.
 ```
 
-As an example, you can 1) add a figure title with `title`, 2) draw the y-axis in log scale with `ylog`, 3) set y-axis limits with `ymin` and `ymax`, and 4) set the number of columns in the legend with `legend_ncol`.
+Below are some simple examples.
 
 ```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
-                         'transect-name',
-                         figsize=(10, 7),
-                         title='FIGURE TITLE',
-                         show_legend=True,
-                         legend_ncol=2,
-                         ylog=True,
-                         ymin=0.5E1,
-                         ymax=1.5E5)
+qza_file = 'atacama-soil-microbiome-tutorial/denoising-stats.qza'
+metadata_file = 'atacama-soil-microbiome-tutorial/sample-metadata.tsv'
+
+fig, [[ax1, ax2], [ax3, ax4]] = plt.subplots(2, 2, figsize=(10, 8))
+
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax1, title='My title')
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax2, title='ylog=True', ylog=True, ymin=0.5E1, ymax=1.5E5)
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax3, title='legend_ncol=2', show_legend=True, legend_ncol=2)
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax4, title='hide_yticks=True', hide_yticks=True)
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-4B.png]]
+[[examples/images/Dokdo-API/Setting-Figure-Properties-4.png]]
 
 ## Plotting Legend Separately <a name="Plotting-Legend-Separately"></a>
 
-For some figures, you may want to plot the graph and the legend separately. For example, box charts created by the `taxa_abundance_bar_plot` method, by default, display the whole taxa names as shown below, which can be quite long and disrupting.
+In some situations, we may wish to plot the graph and the legend separately. For example, the `taxa_abundance_bar_plot` method by default displays the whole taxa name, which can be quite long and disrupting as shown below.
 
 ```
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            level=7,
-                            count=8,
-                            figsize=(14, 5),
-                            show_legend=True)
+qzv_file = 'moving-pictures-tutorial/taxa-bar-plots.qzv'
+api.taxa_abundance_bar_plot(qzv_file, level=5, count=8, figsize=(9, 5), show_legend=True)
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-5.png]]
+[[examples/images/Dokdo-API/Plotting-Legend-Separately-1.png]]
 
-To address this, we can plot the graph and the legend separately with `legend_only=True`.
-
-```
-fig, [ax1, ax2] = plt.subplots(2, 1, figsize=(14, 10))
-
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            ax=ax1,
-                            level=7,
-                            count=8)
-
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            ax=ax2,
-                            level=7,
-                            count=8,
-                            legend_only=True)
-```
-
-[[images/Dokdo-API/Setting-Figure-Properties-6.png]]
-
-Here is another example using the `alpha_rarefaction_plot` method.
+We can ameliorate the issue by plotting the legend separately with `legend_only=True`.
 
 ```
-fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(20, 7))
+fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(11, 5), gridspec_kw={'width_ratios': [9, 1]})
 
-api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
-                           ax=ax1)
+api.taxa_abundance_bar_plot(qzv_file, ax=ax1, level=5, count=8)
+api.taxa_abundance_bar_plot(qzv_file, ax=ax2, level=5, count=8, legend_short=True, legend_loc='upper left', legend_only=True)
 
-api.alpha_rarefaction_plot('moving-pictures-tutorial/alpha-rarefaction.qzv',
-                           ax=ax2,
-                           show_legend=True,
-                           legend_only=True,
-                           legend_loc='center left',
-                           legend_ncol=2)
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-7.png]]
-
-Note that for `taxa_abundance_bar_plot`, if you want to keep only one figure, we can simply shorten the taxa names with `legend_short=True`.
-
-```
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            level=7,
-                            count=8,
-                            figsize=(14, 5),
-                            show_legend=True,
-                            legend_short=True,
-                            legend_loc='upper left')
-```
-
-[[images/Dokdo-API/Setting-Figure-Properties-8.png]]
+[[examples/images/Dokdo-API/Plotting-Legend-Separately-2.png]]
 
 
 
