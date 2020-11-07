@@ -992,7 +992,7 @@ api.distance_matrix_plot(distance_matrix,
 ## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], sort_by_names=False, colors=[], label_columns=[], orders={}, sample_names=[], csv_file=None, xlabels=None, taxa_names=None, sort_by_mean1=True, sort_by_mean2=True, **kwargs)
+taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, colors=None, label_columns=None, orders=None, sample_names=None, csv_file=None, taxa_names=None, sort_by_mean1=True, sort_by_mean2=True, **kwargs)
     This method creates a taxa abundance plot.
     
     Although the input visualization file should contain medatadata already, 
@@ -1002,11 +1002,11 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
     ----------
     taxa : str
         Path to the visualization file from the 'qiime taxa barplot'.
-    metadata : str or qiime2.metadata.metadata.Metadata
+    metadata : str or qiime2.Metadata, optional
         Metadata file or object.
-    level : int
+    level : int, default: 1
         Taxonomic level at which the features should be collapsed.
-    by : list of str
+    by : list, optional
         Column name(s) to be used for sorting the samples. Using 'index' will 
         sort the samples by their name, in addition to other column name(s) 
         that may have been provided. If multiple items are provided, sorting 
@@ -1015,7 +1015,7 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    width : float
+    width : float, default: 0.8
         The width of the bars.
     count : int, default: 0
         The number of taxa to display. When 0, display all.
@@ -1025,25 +1025,23 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
     include_samples : dict, optional
         Filtering logic used for sample inclusion.
         Format: {'col': ['item', ...], ...}.
-    exclude_taxa : list
+    exclude_taxa : list, optional
         The taxa names to be excluded when matched. Case insenstivie.
-    sort_by_names : bool
+    sort_by_names : bool, default: False
         If true, sort the columns (i.e. species) to be displayed by name.
-    colors : list
+    colors : list, optional
         The bar colors.
-    label_columns : list
+    label_columns : list, optional
         The column names to be used as the x-axis labels.
-    orders : dict
+    orders : dict, optional
         Dictionary of {column1: [element1, element2, ...], column2: 
         [element1, element2...], ...} to indicate the order of items. Used to 
         sort the sampels by the user-specified order instead of ordering 
         numerically or alphabetically.
-    sample_names : list
+    sample_names : list, optional
         List of sample IDs to be included.
-    csv_file : str
+    csv_file : str, optional
         Path of the .csv file to output the dataframe to.
-    xlabels : list, optional
-        List of the x-axis labels.
     taxa_names : list, optional
         List of taxa names to be displayed.
     sort_by_mean1 : bool, default: True
@@ -1059,51 +1057,53 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=[], ax=None, figsize=No
         Returns the Axes object with the plot drawn onto it.
 ```
 
-Below is a simple example.
+Below is a simple example showing taxonomic abundance at the kingdom level (i.e. `level=1`), which is the default taxonomic rank.
 
 ```
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            figsize=(10, 5),
-                            show_legend=True,
-                            legend_loc='upper right')
+                            figsize=(10, 7),
+                            show_legend=True)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-1.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-A1.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-1.png]]
 
-We can increase the taxonomic rank to species by setting `level=7`.
+We can change the taxonomic rank from kingdom to species by setting `level=7`. Note that I removed `show_legend=True` because otherwise there will be too many taxa to display on the legend.
 
 ```
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            figsize=(10, 5),
+                            figsize=(10, 7),
                             level=7)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-2.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-A2.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-2.png]]
 
-There are too many bacteria to display. We can only show the top eight most abundant species with count=8. Also, since the species names are long, we will plot the figure and the legend separately.
-
-```
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            figsize=(10, 5),
-                            level=7,
-                            count=8)
-```
-
-[[images/Dokdo-API/taxa_abundance_bar_plot-A3.png]]
+We can only show the top seven most abundant species plus 'Others' with `count=8`.
 
 ```
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            figsize=(10, 7),
                             level=7,
                             count=8,
-                            legend_only=True)
+                            show_legend=True,
+                            legend_loc='upper left',
+                            legend_short=True)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-3.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-A4.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-3.png]]
 
-If you wish to combine the figure and the legend in one plot, use the following.
+We can plot the figure and the legend separately.
 
 ```
-fig, [ax1, ax2] = plt.subplots(2, 1, figsize=(12, 10))
+fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(12, 7), gridspec_kw={'width_ratios': [9, 1]})
 
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ax=ax1,
@@ -1114,152 +1114,133 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ax=ax2,
                             level=7,
                             count=8,
+                            legend_loc='upper left',
+                            legend_short=True,
                             legend_only=True)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-4.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-A5.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-4.png]]
 
-Alternatively, we can shorten the texts in a legend with `legend_short=True`.
-
-```
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            figsize=(10, 5),
-                            level=7,
-                            count=8,
-                            show_legend=True,
-                            legend_loc='upper right',
-                            legend_short=True)
-```
-
-[[images/Dokdo-API/taxa_abundance_bar_plot-A6.png]]
-
-To sort the samples by body-site, use `by=['body-site']`.
+We can sort the samples by the body-site column in metadata with `by=['body-site']`. To check whether the sorting worked properly, we can change the x-axis tick labels to include each sample's body-site with `label_columns`.
 
 ```
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             by=['body-site'],
-                            figsize=(10, 5),
-                            level=7,
-                            count=8,
-                            show_legend=True,
-                            legend_loc='upper right',
-                            legend_short=True)
-```
-
-[[images/Dokdo-API/taxa_abundance_bar_plot-A7.png]]
-
-We can change the x-axis labels to include sample metadata with the `label_columns` option.
-
-```
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             label_columns=['body-site', 'sample-id'],
-                            by=['body-site'],
-                            width=0.9,
-                            figsize=(10, 5),
+                            figsize=(10, 7),
                             level=7,
                             count=8,
                             show_legend=True,
-                            legend_loc='upper right',
+                            legend_loc='upper left',
                             legend_short=True)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-5.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-A8.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-5.png]]
 
 If you want to sort the samples in a certain order instead of ordering numerically or alphabetically, use the `orders` option.
 
 ```
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            label_columns=['body-site', 'sample-id'],
                             by=['body-site'],
-                            width=0.9,
-                            figsize=(10, 5),
+                            label_columns=['body-site', 'sample-id'],
+                            figsize=(10, 7),
                             level=7,
                             count=8,
                             show_legend=True,
-                            legend_loc='upper right',
+                            legend_loc='upper left',
                             legend_short=True,
-                            orders={'body-site': ['tongue', 'gut', 'left palm', 'right palm']})
+                            orders={'body-site': ['left palm', 'tongue', 'gut', 'right palm']})
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-6.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-A9.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-6.png]]
 
-We can only display the 'gut' and 'tongue' samples with `exclude_samples={'body-site': ['gut', 'tongue']}`.
+We can only display the 'gut' and 'tongue' samples with `include_samples`.
 
 ```
+fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(9, 7), gridspec_kw={'width_ratios': [9, 1]})
+
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            exclude_samples={'body-site': ['gut', 'tongue']},
-                            label_columns=['body-site', 'sample-id'],
                             by=['body-site'],
-                            width=0.9,
-                            figsize=(10, 5),
+                            ax=ax1,
+                            label_columns=['body-site', 'sample-id'],
+                            include_samples={'body-site': ['gut', 'tongue']},
+                            figsize=(6, 7),
+                            level=7,
+                            count=8)
+
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            by=['body-site'],
+                            ax=ax2,
+                            label_columns=['body-site', 'sample-id'],
+                            include_samples={'body-site': ['gut', 'tongue']},
+                            figsize=(6, 7),
                             level=7,
                             count=8,
                             show_legend=True,
-                            legend_loc='upper right',
+                            legend_loc='upper left',
+                            legend_only=True,
                             legend_short=True)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-7.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-A10.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-7.png]]
 
-We can also control the bar colors with the `colors` option.
+We can select specific samples with `sample_names`. We can also manually set the x-axis tick labels with `xticklabels`. Finally, you can pick specific colors for the bars.
 
 ```
+fig, [ax1, ax2, ax3] = plt.subplots(1, 3, figsize=(10, 5))
+
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            colors=['tab:blue', 'tab:orange', 'tab:gray'],
-                            exclude_samples={'body-site': ['gut', 'tongue']},
-                            label_columns=['body-site', 'sample-id'],
-                            by=['body-site'],
-                            width=0.9,
-                            figsize=(10, 5),
-                            level=7,
-                            count=3,
-                            show_legend=True,
-                            legend_loc='upper right',
-                            legend_short=True)
-```
-
-[[images/Dokdo-API/taxa_abundance_bar_plot-A11.png]]
-
-If you only want to include specific samples, use the `sample_names` option.
-
-```
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            colors=['tab:blue', 'tab:orange', 'tab:gray'],
-                            exclude_samples={'body-site': ['gut', 'tongue']},
-                            label_columns=['body-site', 'sample-id'],
-                            by=['body-site'],
-                            width=0.9,
-                            figsize=(10, 5),
+                            ax=ax1,
+                            title="sample_names=['L2S382', 'L4S112']",
+                            figsize=(5, 6),
                             level=7,
                             count=3,
                             show_legend=True,
                             legend_loc='upper right',
                             legend_short=True,
                             sample_names=['L2S382', 'L4S112'])
-```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-A12.png]]
-
-You can change the x-labels.
-
-```
 api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            colors=['tab:blue', 'tab:orange', 'tab:gray'],
-                            exclude_samples={'body-site': ['gut', 'tongue']},
-                            label_columns=['body-site', 'sample-id'],
-                            by=['body-site'],
-                            width=0.9,
-                            figsize=(10, 5),
+                            ax=ax2,
+                            title="xticklabels=['A', 'B']",
+                            figsize=(5, 6),
                             level=7,
                             count=3,
                             show_legend=True,
                             legend_loc='upper right',
                             legend_short=True,
                             sample_names=['L2S382', 'L4S112'],
-                            xlabels=['A', 'B'])
+                            xticklabels=['A', 'B'])
+
+api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+                            ax=ax3,
+                            title="colors=['tab:blue', 'tab:orange', 'tab:gray']",
+                            colors=['tab:blue', 'tab:orange', 'tab:gray'],
+                            figsize=(5, 6),
+                            level=7,
+                            count=3,
+                            show_legend=True,
+                            legend_loc='upper right',
+                            legend_short=True,
+                            sample_names=['L2S382', 'L4S112'])
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-8.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-A13.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-8.png]]
 
 
 
@@ -1273,7 +1254,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 ## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
-taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, level=1, by=[], ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=[], sort_by_names=False, sample_names=[], csv_file=None, size=5, pseudocount=False, taxa_names=None, brief_xlabels=False, show_means=False, meanprops=None, **kwargs)
+taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, level=1, by=None, ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, sample_names=None, csv_file=None, size=5, pseudocount=False, taxa_names=None, brief_xlabels=False, show_means=False, meanprops=None, **kwargs)
     This method creates a taxa abundance box plot.
     
     Parameters
@@ -1286,9 +1267,9 @@ taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, le
         Specify the order of categorical levels of the 'hue' semantic.
     add_datapoints : bool, default: False
         Show datapoints on top of the boxes.
-    level : int
+    level : int, default: 1
         Taxonomic level at which the features should be collapsed.
-    by : list of str
+    by : list, optional
         Column name(s) to be used for sorting the samples. Using 'index' will 
         sort the samples by their name, in addition to other column name(s) 
         that may have been provided. If multiple items are provided, sorting 
@@ -1305,13 +1286,13 @@ taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, le
     include_samples : dict, optional
         Filtering logic used for sample inclusion.
         Format: {'col': ['item', ...], ...}.
-    exclude_taxa : list
+    exclude_taxa : list, optional
         The taxa names to be excluded when matched. Case insenstivie.
-    sort_by_names : bool
+    sort_by_names : bool, default: False
         If true, sort the columns (i.e. species) to be displayed by name.
-    sample_names : list
+    sample_names : list, optional
         List of sample IDs to be included.
-    csv_file : str
+    csv_file : str, optional
         Path of the .csv file to output the dataframe to.
     size : float, default: 5.0
         Radius of the markers, in points.
