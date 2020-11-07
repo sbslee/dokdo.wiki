@@ -1564,6 +1564,8 @@ api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.q
 
 api.addsig(0, 1, 20, t='***')
 api.addsig(1, 2, 22, t='ns')
+
+plt.tight_layout()
 ```
 
 [[examples/images/Dokdo-API/addsig-1A.png]]
