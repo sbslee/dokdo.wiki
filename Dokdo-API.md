@@ -516,17 +516,17 @@ Below is a simple example.
 
 
 ```
-fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(10, 6))
+qzv_file = 'atacama-soil-microbiome-tutorial/demux-subsample.qzv'
 
-api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv',
-                      strand='forward',
-                      ax=ax1)
-api.read_quality_plot('atacama-soil-microbiome-tutorial/demux-subsample.qzv',
-                      strand='reverse',
-                      ax=ax2)
+fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(10, 7))
+
+api.read_quality_plot(qzv_file, strand='forward', ax=ax1, title='Forward')
+api.read_quality_plot(qzv_file, strand='reverse', ax=ax2, title='Reverse', hide_ylabel=True, hide_yticklabels=True)
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/read_quality_plot-A1.png]]
+[[examples/images/Dokdo-API/read_quality_plot-1.png]]
 
 
 
@@ -579,9 +579,11 @@ api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
                          'transect-name',
                          show_legend=True,
                          figsize=(10, 7))
+
+plt.tight_layout()
 ```
 
-[[images/Dokdo-API/denoising_stats_plot-1A.png]]
+[[examples/images/Dokdo-API/denoising_stats_plot-1.png]]
 
 
 
