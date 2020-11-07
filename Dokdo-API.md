@@ -1068,7 +1068,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-1.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-1.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-1.png]]
 
 We can change the taxonomic rank from kingdom to species by setting `level=7`. Note that I removed `show_legend=True` because otherwise there will be too many taxa to display on the legend.
 
@@ -1081,7 +1081,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-2.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-2.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-2.png]]
 
 We can only show the top seven most abundant species plus 'Others' with `count=8`.
 
@@ -1098,7 +1098,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-3.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-3.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-3.png]]
 
 We can plot the figure and the legend separately.
 
@@ -1122,7 +1122,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-4.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-4.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-4.png]]
 
 We can sort the samples by the body-site column in metadata with `by=['body-site']`. To check whether the sorting worked properly, we can change the x-axis tick labels to include each sample's body-site with `label_columns`.
 
@@ -1141,7 +1141,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-5.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-5.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-5.png]]
 
 If you want to sort the samples in a certain order instead of ordering numerically or alphabetically, use the `orders` option.
 
@@ -1161,7 +1161,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-6.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-6.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-6.png]]
 
 We can only display the 'gut' and 'tongue' samples with `include_samples`.
 
@@ -1194,7 +1194,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-7.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-7.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-7.png]]
 
 We can select specific samples with `sample_names`. We can also manually set the x-axis tick labels with `xticklabels`. Finally, you can pick specific colors for the bars.
 
@@ -1240,7 +1240,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-8.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-8.png]]
+[[examples/images/Dokdo-API/taxa_abundance_bar_plot-8.png]]
 
 
 
