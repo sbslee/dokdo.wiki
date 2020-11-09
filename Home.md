@@ -99,7 +99,7 @@ If you have never heard of the word 'Dokdo', it is the name of a beautiful small
 
 # Replicating the Examples <a name="Replicating-the-Examples"></a>
 
-If you wish to replicate the examples in this page, simply clone the Wiki repository. There, you will find the codes (e.g. Jupyter Notebook) and the datasets that were used to create the examples. Note that the datasets were downloaded from publicly available QIIME 2 tutorials, including [Moving Pictures](https://docs.qiime2.org/2020.8/tutorials/moving-pictures/) and [Atacama soil microbiome](https://docs.qiime2.org/2020.8/tutorials/atacama-soils/).
+If you wish to replicate the examples in this page, simply clone the Wiki repository. There, you will find the codes and datasets for replicating the examples. Note that the datasets were downloaded from publicly available QIIME 2 tutorials, including [Moving Pictures](https://docs.qiime2.org/2020.8/tutorials/moving-pictures/) and [Atacama soil microbiome](https://docs.qiime2.org/2020.8/tutorials/atacama-soils/).
 
 ```
 $ git clone https://github.com/sbslee/dokdo.wiki
