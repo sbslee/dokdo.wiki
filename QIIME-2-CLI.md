@@ -350,7 +350,7 @@ Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a compr
 
 # Taxonomy Classifier <a name="Taxonomy-Classifier"></a>
 
-QIIME 2 provides pre-trained taxonomy classifiers [here](https://docs.qiime2.org/2020.8/data-resources/). They were trained on either full-length sequences or 515F/806R region of sequences.
+QIIME 2 provides pre-trained taxonomy classifiers [here](https://docs.qiime2.org/2020.8/data-resources/). They were trained on either full-length sequences or 515F/806R region of sequences (V4 region).
 
 We can train our own classifier for the 341F/805R region (V3-V4 region) by following this [tutorial](https://docs.qiime2.org/2020.8/tutorials/feature-classifier/).
 
@@ -373,7 +373,7 @@ Third, train the Naive Bayes classifier.
 qiime feature-classifier fit-classifier-naive-bayes \
 --i-reference-reads silva-138-99-341F-805R-seqs.qza \
 --i-reference-taxonomy silva-138-99-tax.qza \
---o-classifier silva-138-99-341F-805R-nb-classifier-2.qza
+--o-classifier silva-138-99-341F-805R-nb-classifier.qza
 ```
 
 
