@@ -54,6 +54,14 @@ This [page](https://www.eurofinsgenomics.eu/media/1610545/illumina-adapter-seque
 
 Click [here](QIIME-2-CLI#removal-of-adapters-and-primers-) to learn how to remove adapters and primers using QIIME 2 CLI.
 
+Below is additional primer information for amplifying variable regions other than the V3-V4 region.
+
+```
+515F/806R amplifies the V4 region.
+[515F] 5'-GTGCCAGCMGCCGCGGTAA-3'
+[806R] 5'-GGACTACHVHHHTWTCTAAT-3'
+```
+
 
 
 
