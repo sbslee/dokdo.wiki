@@ -35,24 +35,22 @@
 
 # Introduction <a name="Introduction"></a>
 
-This page describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Make sure your notebook is open within a conda environment with QIIME 2.
+This section describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Make sure your notebook is open within an environment with QIIME 2.
 
-At the beginning of your notebook, enter the following:
+At the beginning of your notebook, enter the following to import the `dokdo` package.
 
 ```
 import sys
-sys.path.append('/path/to/dokdo')
+sys.path.append('/path/to/dokdo') # You should change this.
 import api
 ```
 
-If you are planning to make plots with the Dokdo API, add:
+Add the following to make figures. You should have the `matplotlib` package already installed in your environment because it is included in QIIME 2. With the magic function `%matplotlib inline`, the output of plotting methods will be displayed inline within Jupyter Notebook.
 
 ```
 import matplotlib.pyplot as plt
 %matplotlib inline
 ```
-
-You should have the `matplotlib` package already installed in your environment because it is included in QIIME 2. With the magic function `%matplotlib inline`, the output of plotting methods will be displayed inline within Jupyter Notebook.
 
 
 
@@ -78,7 +76,7 @@ api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=T
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/Setting-Figure-Properties-1.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-1.png]]
 
 ### Aesthetics <a name="Aesthetics"></a>
 
