@@ -68,8 +68,8 @@ import matplotlib.pyplot as plt
 In this section, you'll learn how to control various properties of a figure. We'll use the `denoising_stats_plot` method as an example.
 
 ```
-qza_file = 'atacama-soil-microbiome-tutorial/denoising-stats.qza'
-metadata_file = 'atacama-soil-microbiome-tutorial/sample-metadata.tsv'
+qza_file = 'data/atacama-soil-microbiome-tutorial/denoising-stats.qza'
+metadata_file = 'data/atacama-soil-microbiome-tutorial/sample-metadata.tsv'
 
 api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, figsize=(8, 5))
 
@@ -91,7 +91,7 @@ with sns.axes_style('darkgrid'):
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/Setting-Figure-Properties-2.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-2.png]]
 
 If you're coming from the world of R software, you may find the `ggplot` style more soothing for your eyes.
 
@@ -104,7 +104,7 @@ with plt.style.context('ggplot'):
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/Setting-Figure-Properties-3.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-3.png]]
 
 Note that in both cases, the styling is set locally. If you are planning to make many plots and if you want to set the style for all of them (i.e. globally), use the following:
 
@@ -203,8 +203,8 @@ _artist(ax, title=None, xlabel=None, ylabel=None, zlabel=None, hide_xlabel=False
 Below are some simple examples.
 
 ```
-qza_file = 'atacama-soil-microbiome-tutorial/denoising-stats.qza'
-metadata_file = 'atacama-soil-microbiome-tutorial/sample-metadata.tsv'
+qza_file = 'data/atacama-soil-microbiome-tutorial/denoising-stats.qza'
+metadata_file = 'data/atacama-soil-microbiome-tutorial/sample-metadata.tsv'
 
 fig, [[ax1, ax2], [ax3, ax4]] = plt.subplots(2, 2, figsize=(10, 8))
 
@@ -216,20 +216,20 @@ api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax4, title
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/Setting-Figure-Properties-4.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-4.png]]
 
 ## Plotting Legend Separately <a name="Plotting-Legend-Separately"></a>
 
 In some situations, we may wish to plot the graph and the legend separately. For example, the `taxa_abundance_bar_plot` method by default displays the whole taxa name, which can be quite long and disrupting as shown below.
 
 ```
-qzv_file = 'moving-pictures-tutorial/taxa-bar-plots.qzv'
+qzv_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
 api.taxa_abundance_bar_plot(qzv_file, level=5, count=8, figsize=(9, 5), show_legend=True)
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/Plotting-Legend-Separately-1.png]]
+[[images/Dokdo-API/Plotting-Legend-Separately-1.png]]
 
 We can ameliorate the issue by plotting the legend separately with `legend_only=True`.
 
@@ -242,7 +242,7 @@ api.taxa_abundance_bar_plot(qzv_file, ax=ax2, level=5, count=8, legend_short=Tru
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/Plotting-Legend-Separately-2.png]]
+[[images/Dokdo-API/Plotting-Legend-Separately-2.png]]
 
 
 
@@ -276,7 +276,7 @@ get_mf(metadata)
 This is a simple example.
 
 ```
-mf = api.get_mf('moving-pictures-tutorial/sample-metadata.tsv')
+mf = api.get_mf('data/moving-pictures-tutorial/sample-metadata.tsv')
 mf.head()
 ```
 
@@ -409,8 +409,8 @@ ordinate(table, metadata=None, where=None, metric='jaccard', phylogeny=None)
 Below is a simple example. Note that the default distance metric used is `jaccard`. The resulting object `pcoa` can be directly used for plotting by the `beta_2d_plot` method as shown below.
 
 ```
-qza_file = 'moving-pictures-tutorial/table.qza'
-metadata_file = 'moving-pictures-tutorial/sample-metadata.tsv'
+qza_file = 'data/moving-pictures-tutorial/table.qza'
+metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
 
 pcoa = api.ordinate(qza_file)
 api.beta_2d_plot(pcoa, metadata=metadata_file, hue='body-site', show_legend=True)
@@ -418,7 +418,7 @@ api.beta_2d_plot(pcoa, metadata=metadata_file, hue='body-site', show_legend=True
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/ordinate-1.png]]
+[[images/Dokdo-API/ordinate-1.png]]
 
 You can choose a subset of samples.
 
@@ -429,7 +429,7 @@ api.beta_2d_plot(pcoa, metadata=metadata_file, hue='body-site', show_legend=True
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/ordinate-2.png]]
+[[images/Dokdo-API/ordinate-2.png]]
 
 
 
@@ -472,7 +472,7 @@ Below is a simple example.
 
 
 ```
-qzv_file = 'atacama-soil-microbiome-tutorial/demux-subsample.qzv'
+qzv_file = 'data/atacama-soil-microbiome-tutorial/demux-subsample.qzv'
 
 fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(10, 7))
 
@@ -482,7 +482,7 @@ api.read_quality_plot(qzv_file, strand='reverse', ax=ax2, title='Reverse', hide_
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/read_quality_plot-1.png]]
+[[images/Dokdo-API/read_quality_plot-1.png]]
 
 
 
@@ -530,16 +530,16 @@ denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, pseudocount=
 Below is a simple example.
 
 ```
-api.denoising_stats_plot('atacama-soil-microbiome-tutorial/denoising-stats.qza',
-                         'atacama-soil-microbiome-tutorial/sample-metadata.tsv',
+api.denoising_stats_plot('data/atacama-soil-microbiome-tutorial/denoising-stats.qza',
+                         'data/atacama-soil-microbiome-tutorial/sample-metadata.tsv',
                          'transect-name',
                          show_legend=True,
-                         figsize=(10, 7))
+                         figsize=(8, 6))
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/denoising_stats_plot-1.png]]
+[[images/Dokdo-API/denoising_stats_plot-1.png]]
 
 
 
@@ -582,14 +582,14 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
 Below is a simple example.
 
 ```
-qzv_file = 'moving-pictures-tutorial/alpha-rarefaction.qzv'
+qzv_file = 'data/moving-pictures-tutorial/alpha-rarefaction.qzv'
 
 api.alpha_rarefaction_plot(qzv_file, figsize=(8, 5), show_legend=True, legend_ncol=5)
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/alpha_rarefaction_plot-1.png]]
+[[images/Dokdo-API/alpha_rarefaction_plot-1.png]]
 
 We can also group the samples by body-site.
 
@@ -599,14 +599,14 @@ api.alpha_rarefaction_plot(qzv_file, hue='body-site', metric='observed_features'
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/alpha_rarefaction_plot-2.png]]
+[[images/Dokdo-API/alpha_rarefaction_plot-2.png]]
 
 If you used the QIIME 2 API to perform alpha rarefaction, you can directly supply the Visualization object (`rarefaction`) as shown below. Click [here](QIIME-2-API#alpha-rarefaction-) to learn how to create such Visualization objects.
 
 ```
 from qiime2 import Visualization
 
-rarefaction = Visualization.load('moving-pictures-tutorial/alpha-rarefaction.qzv')
+rarefaction = Visualization.load('data/moving-pictures-tutorial/alpha-rarefaction.qzv')
 
 api.alpha_rarefaction_plot(rarefaction,
                            hue='body-site',
@@ -617,7 +617,7 @@ api.alpha_rarefaction_plot(rarefaction,
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/alpha_rarefaction_plot-3.png]]
+[[images/Dokdo-API/alpha_rarefaction_plot-3.png]]
 
 
 
@@ -663,12 +663,12 @@ alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=F
 Below is a simple example.
 
 ```
-api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv', 'body-site', figsize=(8, 5))
+api.alpha_diversity_plot('data/moving-pictures-tutorial/faith-pd-group-significance.qzv', 'body-site', figsize=(8, 5))
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/alpha_diversity_plot-1.png]]
+[[images/Dokdo-API/alpha_diversity_plot-1.png]]
 
 
 
@@ -723,19 +723,19 @@ beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, a
 Below is a simple example.
 
 ```
-qza_file = 'moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza'
+qza_file = 'data/moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza'
 
 api.beta_2d_plot(qza_file, figsize=(6, 6))
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/beta_2d_plot-1.png]]
+[[images/Dokdo-API/beta_2d_plot-1.png]]
 
 We can color the datapoints with `hue`. We can also change the style of datapoints with `style`. If the variable of interest is numeric, we can use `size` to control the size of datapoints. Finally, we can combine all those groupings.
 
 ```
-metadata_file = 'moving-pictures-tutorial/sample-metadata.tsv'
+metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
 
 fig, [[ax1, ax2], [ax3, ax4]] = plt.subplots(2, 2, figsize=(12, 12))
 
@@ -747,7 +747,7 @@ api.beta_2d_plot(qza_file, metadata_file, ax=ax4, hue='body-site', style='subjec
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/beta_2d_plot-2B.png]]
+[[images/Dokdo-API/beta_2d_plot-2B.png]]
 
 If you used the QIIME 2 API to perform ordination, you can directly supply the Artifact object (`pcoa`) as shown below. Click [here](QIIME-2-API#visualize-ordination-) to learn how to create such Artifact objects.
 
@@ -755,8 +755,8 @@ If you used the QIIME 2 API to perform ordination, you can directly supply the A
 from qiime2 import Artifact
 from qiime2 import Metadata
 
-pcoa = Artifact.load('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza')
-metadata = Metadata.load('moving-pictures-tutorial/sample-metadata.tsv')
+pcoa = Artifact.load('data/moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza')
+metadata = Metadata.load('data/moving-pictures-tutorial/sample-metadata.tsv')
 
 api.beta_2d_plot(pcoa,
                  metadata=metadata,
@@ -767,7 +767,7 @@ api.beta_2d_plot(pcoa,
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/beta_2d_plot-3.png]]
+[[images/Dokdo-API/beta_2d_plot-3.png]]
 
 
 
@@ -817,15 +817,15 @@ beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, f
 Below is a simple example.
 
 ```
-qza_file = 'moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza'
-metadata_file = 'moving-pictures-tutorial/sample-metadata.tsv'
+qza_file = 'data/moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza'
+metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
 
 api.beta_3d_plot(qza_file, metadata_file, 'body-site', figsize=(6, 6), show_legend=True)
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/beta_3d_plot-1A.png]]
+[[images/Dokdo-API/beta_3d_plot-1A.png]]
 
 We can control the camera angle with `elev` and `azim`.
 
@@ -841,7 +841,7 @@ api.beta_3d_plot(qza_file, metadata_file, ax=ax2, hue='body-site', azim=90)
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/beta_3d_plot-2A.png]]
+[[images/Dokdo-API/beta_3d_plot-2A.png]]
 
 
 
@@ -882,31 +882,31 @@ distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=Non
 Below is a simple example.
 
 ```
-api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza', figsize=(6, 4))
+api.distance_matrix_plot('data/moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza', figsize=(6, 4))
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/distance_matrix_plot-1.png]]
+[[images/Dokdo-API/distance_matrix_plot-1.png]]
 
 We can indicate the distance between any two samples on top of the histogram using `pairs`.
 
 ```
-api.distance_matrix_plot('moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza',
+api.distance_matrix_plot('data/moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza',
                          figsize=(6, 4),
                          pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/distance_matrix_plot-2.png]]
+[[images/Dokdo-API/distance_matrix_plot-2.png]]
 
 If you used the QIIME 2 API to perform distance matrix computation, you can directly supply the Artifact object (`distance_matrix`) as shown below. Click [here](QIIME-2-API#compute-distance-matrix-) to learn how to create such Artifact objects.
 
 ```
 from qiime2 import Artifact
 
-distance_matrix = Artifact.load('moving-pictures-tutorial/jaccard_distance_matrix.qza')
+distance_matrix = Artifact.load('data/moving-pictures-tutorial/jaccard_distance_matrix.qza')
 
 api.distance_matrix_plot(distance_matrix,
                          figsize=(6, 4),
@@ -915,7 +915,7 @@ api.distance_matrix_plot(distance_matrix,
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/distance_matrix_plot-3.png]]
+[[images/Dokdo-API/distance_matrix_plot-3.png]]
 
 
 
@@ -997,31 +997,31 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=
 Below is a simple example showing taxonomic abundance at the kingdom level (i.e. `level=1`), which is the default taxonomic rank.
 
 ```
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             figsize=(10, 7),
                             show_legend=True)
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-1A.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-1A.png]]
 
 We can change the taxonomic rank from kingdom to species by setting `level=7`. Note that I removed `show_legend=True` because otherwise there will be too many taxa to display on the legend.
 
 ```
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             figsize=(10, 7),
                             level=7)
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-2A.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-2A.png]]
 
 We can only show the top seven most abundant species plus 'Others' with `count=8`.
 
 ```
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             figsize=(10, 7),
                             level=7,
                             count=8,
@@ -1032,19 +1032,19 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-3A.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-3A.png]]
 
 We can plot the figure and the legend separately.
 
 ```
 fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(12, 7), gridspec_kw={'width_ratios': [9, 1]})
 
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ax=ax1,
                             level=7,
                             count=8)
 
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ax=ax2,
                             level=7,
                             count=8,
@@ -1055,12 +1055,12 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-4A.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-4A.png]]
 
 We can sort the samples by the body-site column in metadata with `by=['body-site']`. To check whether the sorting worked properly, we can change the x-axis tick labels to include each sample's body-site with `label_columns`.
 
 ```
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             by=['body-site'],
                             label_columns=['body-site', 'sample-id'],
                             figsize=(10, 7),
@@ -1073,12 +1073,12 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-5A.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-5A.png]]
 
 If you want to sort the samples in a certain order instead of ordering numerically or alphabetically, use the `orders` option.
 
 ```
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             by=['body-site'],
                             label_columns=['body-site', 'sample-id'],
                             figsize=(10, 7),
@@ -1092,14 +1092,14 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-6A.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-6A.png]]
 
 We can only display the 'gut' and 'tongue' samples with `include_samples`.
 
 ```
 fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(9, 7), gridspec_kw={'width_ratios': [9, 1]})
 
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             by=['body-site'],
                             ax=ax1,
                             label_columns=['body-site', 'sample-id'],
@@ -1108,7 +1108,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=7,
                             count=8)
 
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             by=['body-site'],
                             ax=ax2,
                             label_columns=['body-site', 'sample-id'],
@@ -1124,14 +1124,14 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-7A.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-7A.png]]
 
 We can make multiple bar charts grouped by body-site. When making a grouped bar chart, it's important to include `sort_by_mean2=False` in order to have the same bar colors for the same taxa across different groups.
 
 ```
 fig, [ax1, ax2, ax3, ax4, ax5] = plt.subplots(1, 5, figsize=(16, 7), gridspec_kw={'width_ratios': [2, 2, 2, 2, 1]})
 
-qzv_file = 'moving-pictures-tutorial/taxa-bar-plots.qzv'
+qzv_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
 kwargs = {'level': 6, 'count': 8, 'sort_by_mean2': False}
 
 api.taxa_abundance_bar_plot(qzv_file, ax=ax1, title='gut', include_samples={'body-site': ['gut']}, **kwargs)
@@ -1143,14 +1143,14 @@ api.taxa_abundance_bar_plot(qzv_file, ax=ax5, legend_short=True, legend_only=Tru
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-8C.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-8C.png]]
 
 We can select specific samples with `sample_names`. We can also manually set the x-axis tick labels with `xticklabels`. Finally, you can pick specific colors for the bars.
 
 ```
 fig, [ax1, ax2, ax3] = plt.subplots(1, 3, figsize=(10, 5))
 
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ax=ax1,
                             title="sample_names=['L2S382', 'L4S112']",
                             figsize=(5, 6),
@@ -1161,7 +1161,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             legend_short=True,
                             sample_names=['L2S382', 'L4S112'])
 
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ax=ax2,
                             title="xticklabels=['A', 'B']",
                             figsize=(5, 6),
@@ -1173,7 +1173,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
                             sample_names=['L2S382', 'L4S112'],
                             xticklabels=['A', 'B'])
 
-api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             ax=ax3,
                             title="colors=['tab:blue', 'tab:orange', 'tab:gray']",
                             colors=['tab:blue', 'tab:orange', 'tab:gray'],
@@ -1188,7 +1188,7 @@ api.taxa_abundance_bar_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_bar_plot-9A.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-9A.png]]
 
 
 
@@ -1266,17 +1266,17 @@ taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, le
 Below is a simple example showing taxonomic abundance at the phylum level (i.e. `level=2`).
 
 ```
-api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv', level=2, figsize=(10, 7))
+api.taxa_abundance_box_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv', level=2, figsize=(10, 7))
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_box_plot-1A.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-1A.png]]
 
 We can control how many taxa to display with `count`. Also, we can make the x-axis tick labels pretty with `brief_xlabels`.
 
 ```
-api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_box_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
                             figsize=(10, 7),
                             brief_xlabels=True,
@@ -1285,12 +1285,12 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_box_plot-2A.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-2A.png]]
 
 We can manually set the x-axis tick labels.
 
 ```
-api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_box_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
                             figsize=(10, 7),
                             count=4,
@@ -1299,12 +1299,12 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_box_plot-3A.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-3A.png]]
 
 We can group the boxes by a metadata column with `hue`. For this plot, we will draw the y-axis in log scale with `ylog`. To do this, we actually need to adjust the y-axis limits with `ymin` and `ymax`, and also add a pseudocount of 1 to remove 0s with `pseudocount` (because 0s cannot be shown in log scale).
 
 ```
-api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_box_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
                             figsize=(10, 7),
                             hue='body-site',
@@ -1319,12 +1319,12 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_box_plot-4A.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-4A.png]]
 
 Finally, we can select specific taxa to display with `taxa_names`.
 
 ```
-api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
+api.taxa_abundance_box_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
                             level=2,
                             figsize=(10, 7),
                             hue='body-site',
@@ -1339,7 +1339,7 @@ api.taxa_abundance_box_plot('moving-pictures-tutorial/taxa-bar-plots.qzv',
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/taxa_abundance_box_plot-5A.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-5A.png]]
 
 
 
@@ -1377,12 +1377,12 @@ ancom_volcano_plot(ancom, ax=None, figsize=None, **kwargs)
 Below is a simple example.
 
 ```
-api.ancom_volcano_plot('moving-pictures-tutorial/ancom-subject.qzv', figsize=(8, 5))
+api.ancom_volcano_plot('data/moving-pictures-tutorial/ancom-subject.qzv', figsize=(8, 5))
 
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/ancom_volcano_plot-1A.png]]
+[[images/Dokdo-API/ancom_volcano_plot-1A.png]]
 
 
 
@@ -1437,8 +1437,8 @@ targets = [
 
 targets = targets * 4
 
-api.beta_2d_plot_gallery('moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
-                         'moving-pictures-tutorial/sample-metadata.tsv',
+api.beta_2d_plot_gallery('data/moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza',
+                         'data/moving-pictures-tutorial/sample-metadata.tsv',
                          targets,
                          'dokdo-api-outputs/beta_2d_plot_gallery',
                          figsize=(16, 12))
@@ -1454,15 +1454,15 @@ Figure saved to: images/Dokdo-API/beta_2d_plot_gallery-2.png
 
 Open `beta_2d_plot_gallery-0.png`:
 
-[[examples/images/Dokdo-API/beta_2d_plot_gallery-0.png]]
+[[images/Dokdo-API/beta_2d_plot_gallery-0.png]]
 
 Open `beta_2d_plot_gallery-1.png`:
 
-[[examples/images/Dokdo-API/beta_2d_plot_gallery-1.png]]
+[[images/Dokdo-API/beta_2d_plot_gallery-1.png]]
 
 Open `beta_2d_plot_gallery-2.png`:
 
-[[examples/images/Dokdo-API/beta_2d_plot_gallery-2.png]]
+[[images/Dokdo-API/beta_2d_plot_gallery-2.png]]
 
 
 
@@ -1502,7 +1502,7 @@ addsig(x1, x2, y, t='', h=1.0, lw=1.0, lc='black', tc='black')
 Below is a simple example.
 
 ```
-api.alpha_diversity_plot('moving-pictures-tutorial/faith-pd-group-significance.qzv',
+api.alpha_diversity_plot('data/moving-pictures-tutorial/faith-pd-group-significance.qzv',
                          'body-site',
                          figsize=(8, 5),
                          ymin=0,
@@ -1514,4 +1514,4 @@ api.addsig(1, 2, 22, t='ns')
 plt.tight_layout()
 ```
 
-[[examples/images/Dokdo-API/addsig-1A.png]]
+[[images/Dokdo-API/addsig-1A.png]]
