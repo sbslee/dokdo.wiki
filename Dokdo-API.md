@@ -997,9 +997,9 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=
 Below is a simple example showing taxonomic abundance at the kingdom level (i.e. `level=1`), which is the default taxonomic rank.
 
 ```
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            figsize=(10, 7),
-                            show_legend=True)
+qzv_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
+
+api.taxa_abundance_bar_plot(qzv_file, figsize=(10, 7), show_legend=True)
 
 plt.tight_layout()
 ```
@@ -1009,9 +1009,7 @@ plt.tight_layout()
 We can change the taxonomic rank from kingdom to species by setting `level=7`. Note that I removed `show_legend=True` because otherwise there will be too many taxa to display on the legend.
 
 ```
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            figsize=(10, 7),
-                            level=7)
+api.taxa_abundance_bar_plot(qzv_file, figsize=(10, 7), level=7)
 
 plt.tight_layout()
 ```
@@ -1021,13 +1019,7 @@ plt.tight_layout()
 We can only show the top seven most abundant species plus 'Others' with `count=8`.
 
 ```
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            figsize=(10, 7),
-                            level=7,
-                            count=8,
-                            show_legend=True,
-                            legend_loc='upper left',
-                            legend_short=True)
+api.taxa_abundance_bar_plot(qzv_file, figsize=(10, 7), level=7, count=8, show_legend=True, legend_loc='upper left', legend_short=True)
 
 plt.tight_layout()
 ```
@@ -1039,18 +1031,8 @@ We can plot the figure and the legend separately.
 ```
 fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(12, 7), gridspec_kw={'width_ratios': [9, 1]})
 
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            ax=ax1,
-                            level=7,
-                            count=8)
-
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            ax=ax2,
-                            level=7,
-                            count=8,
-                            legend_loc='upper left',
-                            legend_short=True,
-                            legend_only=True)
+api.taxa_abundance_bar_plot(qzv_file, ax=ax1, level=7, count=8)
+api.taxa_abundance_bar_plot(qzv_file, ax=ax2, level=7, count=8, legend_loc='upper left', legend_short=True, legend_only=True)
 
 plt.tight_layout()
 ```
@@ -1060,15 +1042,8 @@ plt.tight_layout()
 We can sort the samples by the body-site column in metadata with `by=['body-site']`. To check whether the sorting worked properly, we can change the x-axis tick labels to include each sample's body-site with `label_columns`.
 
 ```
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            by=['body-site'],
-                            label_columns=['body-site', 'sample-id'],
-                            figsize=(10, 7),
-                            level=7,
-                            count=8,
-                            show_legend=True,
-                            legend_loc='upper left',
-                            legend_short=True)
+api.taxa_abundance_bar_plot(qzv_file, by=['body-site'], label_columns=['body-site', 'sample-id'], figsize=(10, 7),
+                            level=7, count=8, show_legend=True, legend_loc='upper left', legend_short=True)
 
 plt.tight_layout()
 ```
@@ -1078,15 +1053,8 @@ plt.tight_layout()
 If you want to sort the samples in a certain order instead of ordering numerically or alphabetically, use the `orders` option.
 
 ```
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            by=['body-site'],
-                            label_columns=['body-site', 'sample-id'],
-                            figsize=(10, 7),
-                            level=7,
-                            count=8,
-                            show_legend=True,
-                            legend_loc='upper left',
-                            legend_short=True,
+api.taxa_abundance_bar_plot(qzv_file, by=['body-site'], label_columns=['body-site', 'sample-id'], figsize=(10, 7),
+                            level=7, count=8, show_legend=True, legend_loc='upper left', legend_short=True,
                             orders={'body-site': ['left palm', 'tongue', 'gut', 'right palm']})
 
 plt.tight_layout()
@@ -1099,27 +1067,12 @@ We can only display the 'gut' and 'tongue' samples with `include_samples`.
 ```
 fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(9, 7), gridspec_kw={'width_ratios': [9, 1]})
 
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            by=['body-site'],
-                            ax=ax1,
-                            label_columns=['body-site', 'sample-id'],
-                            include_samples={'body-site': ['gut', 'tongue']},
-                            figsize=(6, 7),
-                            level=7,
-                            count=8)
+api.taxa_abundance_bar_plot(qzv_file, by=['body-site'], ax=ax1, label_columns=['body-site', 'sample-id'],
+                            include_samples={'body-site': ['gut', 'tongue']}, figsize=(6, 7), level=7, count=8)
 
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            by=['body-site'],
-                            ax=ax2,
-                            label_columns=['body-site', 'sample-id'],
-                            include_samples={'body-site': ['gut', 'tongue']},
-                            figsize=(6, 7),
-                            level=7,
-                            count=8,
-                            show_legend=True,
-                            legend_loc='upper left',
-                            legend_only=True,
-                            legend_short=True)
+api.taxa_abundance_bar_plot(qzv_file, by=['body-site'], ax=ax2, label_columns=['body-site', 'sample-id'],
+                            include_samples={'body-site': ['gut', 'tongue']}, figsize=(6, 7), level=7, count=8,
+                            show_legend=True, legend_loc='upper left', legend_only=True, legend_short=True)
 
 plt.tight_layout()
 ```
@@ -1150,40 +1103,11 @@ We can select specific samples with `sample_names`. We can also manually set the
 ```
 fig, [ax1, ax2, ax3] = plt.subplots(1, 3, figsize=(10, 5))
 
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            ax=ax1,
-                            title="sample_names=['L2S382', 'L4S112']",
-                            figsize=(5, 6),
-                            level=7,
-                            count=3,
-                            show_legend=True,
-                            legend_loc='upper right',
-                            legend_short=True,
-                            sample_names=['L2S382', 'L4S112'])
+kwargs = {'level': 7, 'count': 3, 'figsize': (5, 6), 'show_legend': True, 'legend_loc': 'upper right', 'legend_short': True}
 
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            ax=ax2,
-                            title="xticklabels=['A', 'B']",
-                            figsize=(5, 6),
-                            level=7,
-                            count=3,
-                            show_legend=True,
-                            legend_loc='upper right',
-                            legend_short=True,
-                            sample_names=['L2S382', 'L4S112'],
-                            xticklabels=['A', 'B'])
-
-api.taxa_abundance_bar_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            ax=ax3,
-                            title="colors=['tab:blue', 'tab:orange', 'tab:gray']",
-                            colors=['tab:blue', 'tab:orange', 'tab:gray'],
-                            figsize=(5, 6),
-                            level=7,
-                            count=3,
-                            show_legend=True,
-                            legend_loc='upper right',
-                            legend_short=True,
-                            sample_names=['L2S382', 'L4S112'])
+api.taxa_abundance_bar_plot(qzv_file, ax=ax1, sample_names=['L2S382', 'L4S112'], title="sample_names=['L2S382', 'L4S112']", **kwargs)
+api.taxa_abundance_bar_plot(qzv_file, ax=ax2, sample_names=['L2S382', 'L4S112'], title="xticklabels=['A', 'B']", xticklabels=['A', 'B'], **kwargs)
+api.taxa_abundance_bar_plot(qzv_file, ax=ax3, sample_names=['L2S382', 'L4S112'], title="colors=['tab:blue', 'tab:orange', 'tab:gray']", colors=['tab:blue', 'tab:orange', 'tab:gray'], **kwargs)
 
 plt.tight_layout()
 ```
