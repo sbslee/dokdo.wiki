@@ -1084,7 +1084,6 @@ We can make multiple bar charts grouped by body-site. When making a grouped bar 
 ```
 fig, [ax1, ax2, ax3, ax4, ax5] = plt.subplots(1, 5, figsize=(16, 7), gridspec_kw={'width_ratios': [2, 2, 2, 2, 1]})
 
-qzv_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
 kwargs = {'level': 6, 'count': 8, 'sort_by_mean2': False}
 
 api.taxa_abundance_bar_plot(qzv_file, ax=ax1, title='gut', include_samples={'body-site': ['gut']}, **kwargs)
@@ -1190,80 +1189,42 @@ taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, le
 Below is a simple example showing taxonomic abundance at the phylum level (i.e. `level=2`).
 
 ```
-api.taxa_abundance_box_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv', level=2, figsize=(10, 7))
+qzv_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
+
+api.taxa_abundance_box_plot(qzv_file, level=2, figsize=(10, 7))
 
 plt.tight_layout()
 ```
 
 [[images/Dokdo-API/taxa_abundance_box_plot-1A.png]]
 
-We can control how many taxa to display with `count`. Also, we can make the x-axis tick labels pretty with `brief_xlabels`.
+We can control how many taxa to display with `count`. Also, we can make the x-axis tick labels pretty with `brief_xlabels`. We can manually set the x-axis tick labels with `xticklabels`. Lastly, we can select specific taxa to display with `taxa_names`.
 
 ```
-api.taxa_abundance_box_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            level=2,
-                            figsize=(10, 7),
-                            brief_xlabels=True,
-                            count=4)
+fig, [[ax1, ax2], [ax3, ax4]] = plt.subplots(2, 2, figsize=(10, 10))
+
+kwargs = {'level' : 2, 'figsize': (10, 7)}
+
+api.taxa_abundance_box_plot(qzv_file, ax=ax1, count=4, title='count=4', **kwargs)
+api.taxa_abundance_box_plot(qzv_file, ax=ax2, count=4, brief_xlabels=True, title='brief_xlabels=True', **kwargs)
+api.taxa_abundance_box_plot(qzv_file, ax=ax3, count=4, xticklabels=['A', 'B', 'C', 'D'], title="xticklabels=['A', 'B', 'C', 'D']", **kwargs)
+api.taxa_abundance_box_plot(qzv_file, ax=ax4, taxa_names=['k__Bacteria;p__Firmicutes', 'k__Bacteria;p__Proteobacteria'], title="taxa_names=[...]", **kwargs)
 
 plt.tight_layout()
 ```
 
-[[images/Dokdo-API/taxa_abundance_box_plot-2A.png]]
-
-We can manually set the x-axis tick labels.
-
-```
-api.taxa_abundance_box_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            level=2,
-                            figsize=(10, 7),
-                            count=4,
-                            xticklabels=['A', 'B', 'C', 'D'])
-
-plt.tight_layout()
-```
-
-[[images/Dokdo-API/taxa_abundance_box_plot-3A.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-2B.png]]
 
 We can group the boxes by a metadata column with `hue`. For this plot, we will draw the y-axis in log scale with `ylog`. To do this, we actually need to adjust the y-axis limits with `ymin` and `ymax`, and also add a pseudocount of 1 to remove 0s with `pseudocount` (because 0s cannot be shown in log scale).
 
 ```
-api.taxa_abundance_box_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            level=2,
-                            figsize=(10, 7),
-                            hue='body-site',
-                            size=3,
-                            count=4,
-                            ylog=True,
-                            pseudocount=True,
-                            ymin=0.05,
-                            ymax=200,
-                            show_legend=True)
+api.taxa_abundance_box_plot(qzv_file, level=2, figsize=(10, 7), hue='body-site', size=3,
+                            count=4, ylog=True, pseudocount=True, ymin=0.05, ymax=200, show_legend=True)
 
 plt.tight_layout()
 ```
 
-[[images/Dokdo-API/taxa_abundance_box_plot-4A.png]]
-
-Finally, we can select specific taxa to display with `taxa_names`.
-
-```
-api.taxa_abundance_box_plot('data/moving-pictures-tutorial/taxa-bar-plots.qzv',
-                            level=2,
-                            figsize=(10, 7),
-                            hue='body-site',
-                            size=3,
-                            taxa_names=['k__Bacteria;p__Firmicutes', 'k__Bacteria;p__Proteobacteria'],
-                            ylog=True,
-                            pseudocount=True,
-                            ymin=0.05,
-                            ymax=200,
-                            show_legend=True)
-
-plt.tight_layout()
-```
-
-[[images/Dokdo-API/taxa_abundance_box_plot-5A.png]]
+[[images/Dokdo-API/taxa_abundance_box_plot-3B.png]]
 
 
 
