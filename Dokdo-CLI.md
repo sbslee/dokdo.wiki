@@ -122,15 +122,15 @@ Below shows a simple example run.
 
 ```
 $ python3 /Users/seungbeenlee/Desktop/dokdo/cli.py tax2seq \
-/Users/seungbeenlee/Desktop/dokdo.wiki/examples/moving-pictures-tutorial/taxonomy.qza \
-/Users/seungbeenlee/Desktop/dokdo.wiki/examples/moving-pictures-tutorial/rep-seqs-dada2.qza \
-/Users/seungbeenlee/Desktop/dokdo.wiki/examples/outputs/tax2seq.csv
+/Users/seungbeenlee/Desktop/dokdo.wiki/data/moving-pictures-tutorial/taxonomy.qza \
+/Users/seungbeenlee/Desktop/dokdo.wiki/data/moving-pictures-tutorial/rep-seqs-dada2.qza \
+/Users/seungbeenlee/Desktop/dokdo.wiki/output/Dokdo-CLI/tax2seq.csv
 ```
 
 To return:
 
 ```
-$ head /Users/seungbeenlee/Desktop/dokdo.wiki/examples/outputs/tax2seq.csv
+$ head /Users/seungbeenlee/Desktop/dokdo.wiki/output/Dokdo-CLI/tax2seq.csv
 Feature ID,Taxon,Confidence,Sequence
 4b5eeb300368260019c1fbc7a3c718fc,k__Bacteria; p__Bacteroidetes; c__Bacteroidia; o__Bacteroidales; f__Bacteroidaceae; g__Bacteroides; s__,0.9916072061317569,TACGGAGGATCCGAGCGTTATCCGGATTTATTGGGTTTAAAGGGAGCGTAGATGGATGTTTAAGTCAGTTGTGAAAGTTTGCGGCTCAACCGTAAAATTGCAGTTGATACTGGATATCTT
 fe30ff0f71a38a39cf1717ec2be3a2fc,k__Bacteria; p__Proteobacteria; c__Betaproteobacteria; o__Neisseriales; f__Neisseriaceae; g__Neisseria,0.9828628450807841,TACGTAGGGTGCGAGCGTTAATCGGAATTACTGGGCGTAAAGCGAGCGCAGACGGTTACTTAAGCAGGATGTGAAATCCCCGGGCTCAACCTGGGAACTGCGTTCTGAACTGGGTGACTA
