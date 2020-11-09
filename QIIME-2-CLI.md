@@ -10,6 +10,7 @@
 * [Alpha Diversity](#Alpha-Diversity)
 * [Phylogenetic Tree](#Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
+* [Taxonomy-Classifier](#Taxonomy-Classifier)
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Differential Abundance](#Differential-Abundance)
 
@@ -337,6 +338,30 @@ qiime feature-table filter-seqs \
 ```
 
 Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a comprehensive QIIME2 tutorial related to filtering data.
+
+
+
+
+
+
+
+
+
+
+# Taxonomy-Classifier <a name="Taxonomy-Classifier"></a>
+
+QIIME 2 provides pre-trained taxonomy classifiers [here](https://docs.qiime2.org/2020.8/data-resources/). However, they were trained on either full-length sequences or 515F/806R region of sequences.
+
+We can train our own classifier for the 341F/805R region (V3-V4 region).
+
+```
+qiime feature-classifier extract-reads \
+--i-sequences silva-138-99-seqs.qza \
+--p-f-primer CCTACGGGNGGCWGCAG \
+--p-r-primer GACTACHVGGGTATCTAATCC \
+--p-n-jobs 40 \
+--o-reads silva-138-99-341F-805R-seqs.qza
+```
 
 
 
