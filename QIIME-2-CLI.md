@@ -10,7 +10,7 @@
 * [Alpha Diversity](#Alpha-Diversity)
 * [Phylogenetic Tree](#Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
-* [Taxonomy-Classifier](#Taxonomy-Classifier)
+* [Taxonomy Classifier](#Taxonomy-Classifier)
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Differential Abundance](#Differential-Abundance)
 
@@ -348,11 +348,15 @@ Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a compr
 
 
 
-# Taxonomy-Classifier <a name="Taxonomy-Classifier"></a>
+# Taxonomy Classifier <a name="Taxonomy-Classifier"></a>
 
-QIIME 2 provides pre-trained taxonomy classifiers [here](https://docs.qiime2.org/2020.8/data-resources/). However, they were trained on either full-length sequences or 515F/806R region of sequences.
+QIIME 2 provides pre-trained taxonomy classifiers [here](https://docs.qiime2.org/2020.8/data-resources/). They were trained on either full-length sequences or 515F/806R region of sequences.
 
-We can train our own classifier for the 341F/805R region (V3-V4 region).
+We can train our own classifier for the 341F/805R region (V3-V4 region) by following this [tutorial](https://docs.qiime2.org/2020.8/tutorials/feature-classifier/).
+
+First, download the sequence and taxonomy files from [here](https://docs.qiime2.org/2020.8/data-resources/).
+
+Second, extract the sequence reads for the V3-V4 region.
 
 ```
 qiime feature-classifier extract-reads \
@@ -361,6 +365,15 @@ qiime feature-classifier extract-reads \
 --p-r-primer GACTACHVGGGTATCTAATCC \
 --p-n-jobs 40 \
 --o-reads silva-138-99-341F-805R-seqs.qza
+```
+
+Third, train the Naive Bayes classifier.
+
+```
+qiime feature-classifier fit-classifier-naive-bayes \
+--i-reference-reads silva-138-99-341F-805R-seqs.qza \
+--i-reference-taxonomy silva-138-99-tax.qza \
+--o-classifier silva-138-99-341F-805R-nb-classifier-2.qza
 ```
 
 
