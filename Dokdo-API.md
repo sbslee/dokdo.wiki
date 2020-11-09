@@ -882,7 +882,9 @@ distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=Non
 Below is a simple example.
 
 ```
-api.distance_matrix_plot('data/moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza', figsize=(6, 4))
+qza_file = 'data/moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza'
+
+api.distance_matrix_plot(qza_file, figsize=(6, 4))
 
 plt.tight_layout()
 ```
@@ -892,9 +894,7 @@ plt.tight_layout()
 We can indicate the distance between any two samples on top of the histogram using `pairs`.
 
 ```
-api.distance_matrix_plot('data/moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza',
-                         figsize=(6, 4),
-                         pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
+api.distance_matrix_plot(qza_file, figsize=(6, 4), pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
 
 plt.tight_layout()
 ```
