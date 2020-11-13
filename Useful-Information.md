@@ -7,6 +7,7 @@
     * [UniFrac Distance](#UniFrac-Distance)
     * [Does PCoA Generate Loadings?](#Does-PCoA-Generate-Loadings?)
 * [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
+* [RuntimeError by Click Only in SGE](#RuntimeError-by-Click-Only-in-SGE)
 
 
 
@@ -163,6 +164,35 @@ Above equation was taken from Callahan et al. 2016 (PMID: 27214047).
 First, amplicon reads are dereplicated, only leaving unique sequences. Next, all unique sequences are put into a single partition, with the most abundant sequence assigned as the center of that partition. All unique sequences are then compared to the center of their partition, error rates are calculated and stored, and the abundance p-value is calculated for each unique sequence.
 
 The net result is that each read is denoised by replacing it with the central sequence of its partition.
+
+
+
+
+
+
+
+
+
+
+# RuntimeError by Click Only in SGE <a name="RuntimeError-by-Click-Only-in-SGE"></a>
+
+If you run QIIME 2 in a non-USA server -- like I do in South Korea -- there is a high chance you will encounter `RuntimeError` by the [Click](https://click.palletsprojects.com/en/7.x/) package when you try to submit a job to the SGE with `qsub`. Note that the issue only appears if you are running QIIME 2 commands in SGE instead of the interactive shell. The issue can be overcome by adding `export LC_ALL=en_US.utf-8` and `export LANG=en_US.utf-8` in your script.
+
+```
+$ cat classify.sh
+#!/bin/bash
+
+export LC_ALL=en_US.utf-8
+export LANG=en_US.utf-8
+
+qiime feature-classifier classify-sklearn \
+--i-classifier /home/sbslee/microbiome/qiime2/classifiers/silva-138-99-nb-classifier.qza \
+--i-reads filtered-rep-seqs.qza \
+--p-n-jobs 20 \
+--o-classification taxonomy.qza
+```
+
+Click [here](https://forum.qiime2.org/t/runtimeerror-click-will-abort-further-execution-because-python-3-was-configured-to-use-ascii-as-encoding-for-the-environment/7460) to see a relevant post in the QIIME 2 Forum.
 
 
 
