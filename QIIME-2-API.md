@@ -1,6 +1,7 @@
 # Table of Contents
 
 * [Introduction](#Introduction)
+* [Get Sample IDs from Metadata](#Get-Sample-IDs-from-Metadata)
 * [Filter Samples from ASV Table](#Filter-Samples-from-ASV-Table)
 * [Rarefy ASV Table](#Rarefy-ASV-Table)
 * [Compute Distance Matrix](#Compute-Distance-Matrix)
@@ -18,7 +19,31 @@
 
 # Introduction <a name="Introduction"></a>
 
-This page is in progress.
+This page describes the QIIME 2 API, which is the main building block of `dokdo`, and how I use it to perform various tasks in Python. If you are planning to use the QIIME 2 API with Jupyter Notebook, make sure your notebook is open within an environment with QIIME 2.
+
+
+
+
+
+
+
+
+
+
+# Get Sample IDs from Metadata <a name="Get-Sample-IDs-from-Metadata"></a>
+
+```
+from qiime2 import Metadata
+metadata = Metadata.load('data/moving-pictures-tutorial/sample-metadata.tsv')
+ids = metadata.get_ids("[body-site] IN ('gut', 'right palm') AND [subject]='subject-1'")
+print(list(ids)) # Conver set to list.
+```
+
+To give:
+
+```
+['L3S313', 'L1S76', 'L1S8', 'L3S360', 'L1S57', 'L1S105', 'L3S242', 'L3S341', 'L3S294']
+```
 
 
 
@@ -36,10 +61,9 @@ from qiime2 import Artifact
 from qiime2 import Metadata
 from qiime2.plugins import feature_table
 
-filter_result = feature_table.methods.filter_samples(table=Artifact.load('data/moving-pictures-tutorial/table.qza'),
-                                                     metadata=Metadata.load('data/moving-pictures-tutorial/sample-metadata.tsv'),
-                                                     where="[subject]='subject-1'")
-
+table = Artifact.load('data/moving-pictures-tutorial/table.qza')
+metadata = Metadata.load('data/moving-pictures-tutorial/sample-metadata.tsv')
+filter_result = feature_table.methods.filter_samples(table=table, metadata=metadata, where="[subject]='subject-1'")
 filtered_table = filter_result.filtered_table
 ```
 
@@ -58,8 +82,8 @@ filtered_table = filter_result.filtered_table
 from qiime2 import Artifact
 from qiime2.plugins import feature_table
 
-rarefy_result = feature_table.methods.rarefy(table=Artifact.load('data/moving-pictures-tutorial/table.qza'),
-                                             sampling_depth=1103)
+table = Artifact.load('data/moving-pictures-tutorial/table.qza')
+rarefy_result = feature_table.methods.rarefy(table=table, sampling_depth=1103)
 rarefy_result.rarefied_table.save('output/QIIME-2-API/rarefied-table.qza')
 ```
 
