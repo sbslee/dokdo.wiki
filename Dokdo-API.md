@@ -4,6 +4,7 @@
 * [Tips](#Tips)
     * [Setting Figure Properties](#Setting-Figure-Properties)
         * [Aesthetics](#Aesthetics)
+        * [Plot Size](#Plot-Size)
         * [Title, Axis, Legend](#Title,-Axis,-Legend)
     * [Plotting Legend Separately](#Plotting-Legend-Separately)
 * [General Methods](#General-Methods)
@@ -122,6 +123,67 @@ Finally, if you want to turn off the styling at any point after setting it globa
 # import matplotlib
 # matplotlib.rc_file_defaults()
 ```
+
+### Plot Size <a name="Plot-Size"></a>
+
+There are various ways you can control the figure size. The easiest way is to use the `figsize` argument in a plotting method call, as shown below.
+
+```
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, figsize=(8, 5))
+
+plt.tight_layout()
+```
+
+[[images/Dokdo-API/Setting-Figure-Properties-5.png]]
+
+If you plan to draw more than one plot in the same figure, you can specify the figure size using the `figsize` argument in the following way.
+
+```
+fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(16, 5))
+
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, ax=ax1)
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, ax=ax2)
+
+plt.tight_layout()
+```
+
+[[images/Dokdo-API/Setting-Figure-Properties-6.png]]
+
+You can also set the figure width/height ratios using `width_ratios` and `height_ratios` from `gridspec_kw`.
+
+```
+fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(16, 5), gridspec_kw={'width_ratios': [8, 2]})
+
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, ax=ax1)
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, ax=ax2)
+
+plt.tight_layout()
+```
+
+[[images/Dokdo-API/Setting-Figure-Properties-7.png]]
+
+Alternatively, you can combine plot spaces to control the width/height ratios using `gridspec`.
+
+```
+import matplotlib.gridspec as gridspec
+
+fig, axes  = plt.subplots(2, 2, figsize=(14, 10))
+
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, ax=axes[0][0])
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, ax=axes[1][0])
+
+gs = axes[0, 1].get_gridspec()
+
+for ax in axes[0:2, 1]:
+    ax.remove()
+    
+axbig = fig.add_subplot(gs[0:2, 1])
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', show_legend=True, ax=axbig)
+
+plt.tight_layout()
+```
+
+[[images/Dokdo-API/Setting-Figure-Properties-8.png]]
 
 ### Title, Axis, Legend <a name="Title,-Axis,-Legend"></a>
 
