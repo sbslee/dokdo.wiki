@@ -350,7 +350,6 @@ rarefaction = rarefaction_result.visualization
 api.alpha_rarefaction_plot(rarefaction)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/Plotting-QIIME-2-Objects-1C.png')
 ```
 
 [[images/Dokdo-API/Plotting-QIIME-2-Objects-1C.png]]
@@ -363,7 +362,6 @@ qzv_file = 'data/moving-pictures-tutorial/alpha-rarefaction.qzv'
 api.alpha_rarefaction_plot(qzv_file)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/Plotting-QIIME-2-Objects-2C.png')
 ```
 
 [[images/Dokdo-API/Plotting-QIIME-2-Objects-2C.png]]
@@ -562,7 +560,6 @@ pcoa = api.ordinate(qza_file, metadata=metadata_file, where="[body-site] IN ('gu
 api.beta_2d_plot(pcoa, metadata=metadata_file, hue='body-site', artist_kwargs=dict(show_legend=True))
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/ordinate-2C.png')
 ```
 
 [[images/Dokdo-API/ordinate-2C.png]]
@@ -1777,7 +1774,6 @@ ax = api.taxa_abundance_box_plot(qzv_file,
 plt.tight_layout()
 api.addpairs('k__Bacteria;p__Proteobacteria', 'output/Dokdo-API/addpairs.csv', 'days-since-experiment-start', 'body-site', 'left palm', 'right palm', ax=ax)
 api.addsig(-0.2, 0.2, 65, t='p-value = 0.0625', ax=ax)
-plt.savefig('images/Dokdo-API/addpairs-1C.png')
 ```
 
 [[images/Dokdo-API/addpairs-1C.png]]
