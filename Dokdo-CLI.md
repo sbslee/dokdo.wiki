@@ -30,8 +30,6 @@ positional arguments:
   command        Name of the command.
     collapse     This command creates seven collapsed ASV tables, one for each
                  taxonomic level.
-    tax2seq      This command returns the mapping between observed ASVs and
-                 taxonomic classifications.
     make_manifest
                  This command creates a manifest file from a directory
                  containing FASTQ files.
