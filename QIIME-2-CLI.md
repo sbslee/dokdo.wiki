@@ -13,6 +13,7 @@
 * [Taxonomy Classifier](#Taxonomy-Classifier)
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Differential Abundance](#Differential-Abundance)
+* [Taxonomy to Sequence](#Taxonomy-to-Sequence)
 
 
 
@@ -502,3 +503,30 @@ qiime composition ancom \
   --m-metadata-column subject \
   --o-visualization l6-ancom-subject.qzv
 ```
+
+
+
+
+
+
+
+
+
+
+# Taxonomy to Sequence <a name="Taxonomy-to-Sequence"></a>
+
+```
+qiime metadata tabulate \
+--m-input-file data/moving-pictures-tutorial/rep-seqs-dada2.qza \
+--m-input-file data/moving-pictures-tutorial/taxonomy.qza \
+--o-visualization output/QIIME-2-CLI/tabulated-feature-metadata.qzv
+```
+
+
+
+
+
+
+
+
+
