@@ -208,6 +208,13 @@ Click [here](https://forum.qiime2.org/t/runtimeerror-click-will-abort-further-ex
 
 The `qiime longitudinal pairwise-differences` command allows pairwise analysis for single taxon at a time. However, it does not support testing multiple taxa simultaneously, which may seem odd at first. It turns out, the QIIME 2 team intentionally made this not possible because the Wilcoxon signed-rank test used in the command is not appropriate for compositional microbiome data (i.e. it will have a high false-positive error rate). For more details, see this [post](https://forum.qiime2.org/t/compare-more-taxa-simultaneously-using-pairwise-difference/10320) from the QIIME 2 forum.
 
+Below are some informative posts from the QIIME 2 forum:
+
+* [Pairwise ANCOM and Gneiss, filtering and interpretation](https://forum.qiime2.org/t/pairwise-ancom-and-gneiss-filtering-and-interpretation/6361)
+* [Pairwise testing of ANCOM results](https://forum.qiime2.org/t/pairwise-testing-of-ancom-results/2461)
+* [Taxa abundance analysis](https://forum.qiime2.org/t/taxa-abundance-analysis/845)
+* [Compare more taxa simultaneously using pairwise-difference](https://forum.qiime2.org/t/compare-more-taxa-simultaneously-using-pairwise-difference/10320)
+
 
 
 
