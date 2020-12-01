@@ -8,6 +8,7 @@
     * [Does PCoA Generate Loadings?](#Does-PCoA-Generate-Loadings?)
 * [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
 * [RuntimeError by Click Only in SGE](#RuntimeError-by-Click-Only-in-SGE)
+* [Differential Abundance](#Differential-Abundance)
 
 
 
@@ -193,6 +194,19 @@ qiime feature-classifier classify-sklearn \
 ```
 
 Click [here](https://forum.qiime2.org/t/runtimeerror-click-will-abort-further-execution-because-python-3-was-configured-to-use-ascii-as-encoding-for-the-environment/7460) to see a relevant post in the QIIME 2 Forum.
+
+
+
+
+
+
+
+
+
+
+# Differential Abundance <a name="Differential-Abundance"></a>
+
+The `qiime longitudinal pairwise-differences` command allows pairwise analysis for single taxon at a time. However, it does not support testing multiple taxa simultaneously, which may seem odd at first. It turns out, the QIIME 2 team intentionally made this not possible because the Wilcoxon signed-rank test used in the command is not appropriate for compositional microbiome data (i.e. it will have a high false-positive error rate). For more details, see this [post](https://forum.qiime2.org/t/compare-more-taxa-simultaneously-using-pairwise-difference/10320) from the QIIME 2 forum.
 
 
 
