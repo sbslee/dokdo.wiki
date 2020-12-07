@@ -532,7 +532,7 @@ qiime metadata tabulate \
 
 
 
-# Explorting Artifacts <a name="Explorting-Artifacts"></a>
+# Exporting Artifacts <a name="Exporting-Artifacts"></a>
 
 To export a feature table (i.e. `FeatureTable[Frequency]`) to a `.tsv` file:
 
