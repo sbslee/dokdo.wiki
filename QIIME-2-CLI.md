@@ -14,6 +14,7 @@
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Differential Abundance](#Differential-Abundance)
 * [Taxonomy to Sequence](#Taxonomy-to-Sequence)
+* [Exporting Data](#Exporting-Data)
 
 
 
@@ -530,3 +531,22 @@ qiime metadata tabulate \
 
 
 
+
+# Explorting Data <a name="Explorting-Data"></a>
+
+To export a feature table (i.e. `FeatureTable[Frequency]`) to a `.tsv` file:
+
+```
+qiime tools export \
+  --input-path feature-table.qza \
+  --output-path exported-feature-table
+
+biom convert \
+-i exported-feature-table/feature-table.biom \
+-o feature-table.tsv \
+--to-tsv
+```
+
+Related posts:
+
+[Exporting data](https://docs.qiime2.org/2020.8/tutorials/exporting/)
