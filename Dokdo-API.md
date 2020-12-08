@@ -5,7 +5,7 @@
     * [Setting Figure Properties](#Setting-Figure-Properties)
         * [Aesthetics](#Aesthetics)
         * [Plot Size](#Plot-Size)
-        * [Title, Axis, Legend](#Title,-Axis,-Legend)
+        * [Title, Axis, Legend, Font Size](#Title,-Axis,-Legend,-Font-Size)
     * [Plotting Legend Separately](#Plotting-Legend-Separately)
     * [Plotting QIIME 2 Objects](#Plotting-QIIME-2-Objects)
 * [General Methods](#General-Methods)
@@ -37,7 +37,7 @@
 
 # Introduction <a name="Introduction"></a>
 
-This page describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Make sure your notebook is open within an environment where QIIME 2 is installed. **This page assumes you are using the latest Dokdo version 1.1.0. If you are using an older version, please consider updating.**
+This page describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Make sure your notebook is open within an environment where QIIME 2 is installed. **This page assumes you are using the latest Dokdo version 1.2.0. If you are using an older version, please consider updating.**
 
 At the beginning of your notebook, enter the following to import the Dokdo API.
 
@@ -179,7 +179,7 @@ gs = axes[0, 1].get_gridspec()
 
 for ax in axes[0:2, 1]:
     ax.remove()
-    
+
 axbig = fig.add_subplot(gs[0:2, 1])
 api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=axbig)
 
@@ -188,26 +188,34 @@ plt.tight_layout()
 
 [[images/Dokdo-API/Setting-Figure-Properties-7C.png]]
 
-### Title, Axis, Legend <a name="Title,-Axis,-Legend"></a>
+### Title, Axis, Legend, Font Size <a name="Title,-Axis,-Legend,-Font-Size"></a>
 
 Each plotting method takes a dictionary argument called `artist_kwargs` as input that is passed down to the private method `_artist()` as shown below. For example, the `show_legend` argument is set as `False` by default, which means if you want to include a figure legend, you should include `artist_kwargs=dict(show_legend=False)` in the method call. Note that different methods can have a different set of default keyword arguments (e.g. `xlabel` is different between the `denoising_stats_plot()` and `read_quality_plot()` methods).
 
 ```
-_artist(ax, title=None, xlabel=None, ylabel=None, zlabel=None, hide_xtexts=False, hide_ytexts=False, hide_ztexts=False, hide_xlabel=False, hide_ylabel=False, hide_zlabel=False, hide_xticks=False, hide_yticks=False, hide_zticks=False, hide_xticklabels=False, hide_yticklabels=False, hide_zticklabels=False, xticks=None, yticks=None, xticklabels=None, yticklabels=None, xrot=None, xha=None, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, show_legend=False, legend_loc='best', legend_ncol=1, legend_labels=None, legend_short=False, remove_duplicates=False, legend_only=False)
+_artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, ylabel=None, ylabel_fontsize=None, zlabel=None, zlabel_fontsize=None, hide_xtexts=False, hide_ytexts=False, hide_ztexts=False, hide_xlabel=False, hide_ylabel=False, hide_zlabel=False, hide_xticks=False, hide_yticks=False, hide_zticks=False, hide_xticklabels=False, hide_yticklabels=False, hide_zticklabels=False, xticks=None, yticks=None, xticklabels=None, xticklabels_fontsize=None, yticklabels=None, yticklabels_fontsize=None, xrot=None, xha=None, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, show_legend=False, legend_loc='best', legend_ncol=1, legend_labels=None, legend_short=False, remove_duplicates=False, legend_only=False, legend_fontsize=None, legend_markerscale=None)
     This method controls various properties of a figure.
-    
+
     Parameters
     ----------
     ax : matplotlib.axes.Axes
         Axes object to draw the plot onto.
     title : str, optional
         Sets the figure title.
+    title_fontsize : float or str, optional
+        Sets the title font size.
     xlabel : str, optional
         Set the x-axis label.
+    xlabel_fontsize : float or str, optional
+        Sets the x-axis label font size.
     ylabel : str, optional
         Set the y-axis label.
+    ylabel_fontsize : float or str, optional
+        Sets the y-axis label font size.
     zlabel : str, optional
         Set the z-axis label.
+    zlabel_fontsize : float or str, optional
+        Sets the z-axis label font size.
     hide_xtexts : bool, default: False
         Hides all the x-axis texts.
     hide_ytexts : bool, default: False
@@ -238,8 +246,12 @@ _artist(ax, title=None, xlabel=None, ylabel=None, zlabel=None, hide_xtexts=False
         Positions of y-axis ticks.
     xticklabels : list, optional
         Tick labels for the x-axis.
+    xticklabels_fontsize : float or str, optional
+        Font size for the x-axis tick labels.
     yticklabels : list, optional
         Tick labels for the y-axis.
+    yticklabels_fontsize : float or str, optional
+        Font size for the y-axis tick labels.
     xrot : float, optional
         Rotation degree of tick labels for the x-axis.
     xha : str, optional
@@ -264,11 +276,20 @@ _artist(ax, title=None, xlabel=None, ylabel=None, zlabel=None, hide_xtexts=False
         Number of columns that the legend has.
     legend_only : bool, default: False
         Clear the figure and display the legend only.
-    
+    legend_fontsize : float or str, optional
+        Sets the legend font size.
+    legend_markerscale : float, optional
+        Relative size of legend markers compared with the original.
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
+
+    Notes
+    -----
+    Font size can be specified by provding a number or a string as defined in:
+    {'xx-small', 'x-small', 'small', 'medium', 'large', 'x-large', 'xx-large'}.
 ```
 
 Below are some simple examples.
@@ -277,22 +298,27 @@ Below are some simple examples.
 qza_file = 'data/atacama-soil-microbiome-tutorial/denoising-stats.qza'
 metadata_file = 'data/atacama-soil-microbiome-tutorial/sample-metadata.tsv'
 
-fig, [[ax1, ax2], [ax3, ax4]] = plt.subplots(2, 2, figsize=(10, 8))
+fig, [[ax1, ax2, ax3], [ax4, ax5, ax6]] = plt.subplots(2, 3, figsize=(15, 8))
 
 artist_kwargs1 = dict(title='My title')
 artist_kwargs2 = dict(title='ylog=True', ylog=True, ymin=0.5E1, ymax=1.5E5)
 artist_kwargs3 = dict(title='legend_ncol=2', show_legend=True, legend_ncol=2)
 artist_kwargs4 = dict(title='hide_yticks=True', hide_yticks=True)
+artist_kwargs5 = dict(title='title_fontsize=20', title_fontsize=20)
+artist_kwargs6 = dict(title='legend_fontsize=15', show_legend=True, legend_ncol=2, legend_fontsize=15)
 
 api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax1, artist_kwargs=artist_kwargs1)
 api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax2, artist_kwargs=artist_kwargs2)
 api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax3, artist_kwargs=artist_kwargs3)
 api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax4, artist_kwargs=artist_kwargs4)
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax5, artist_kwargs=artist_kwargs5)
+api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax6, artist_kwargs=artist_kwargs6)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-8D.png')
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-8C.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-8D.png]]
 
 ## Plotting Legend Separately <a name="Plotting-Legend-Separately"></a>
 
@@ -381,14 +407,14 @@ plt.tight_layout()
 
 ```
 get_mf(metadata)
-    This method automatically detects the type of input metadata and converts 
+    This method automatically detects the type of input metadata and converts
     it to DataFrame object.
-    
+
     Parameters
     ----------
     metadata : str or qiime2.Metadata
         Metadata file or object.
-    
+
     Returns
     -------
     pandas.DataFrame
@@ -501,13 +527,13 @@ mf.head()
 
 ```
 ordinate(table, metadata=None, where=None, metric='jaccard', phylogeny=None)
-    This method wraps multiple QIIME 2 methods to perform ordination and 
+    This method wraps multiple QIIME 2 methods to perform ordination and
     returns Artifact object containing PCoA results.
-    
-    Under the hood, this method filters the samples (if requested), performs 
-    rarefying to the sample with the minimum read depth, computes distance 
+
+    Under the hood, this method filters the samples (if requested), performs
+    rarefying to the sample with the minimum read depth, computes distance
     matrix, and then runs PCoA.
-    
+
     Parameters
     ----------
     table : str
@@ -520,22 +546,22 @@ ordinate(table, metadata=None, where=None, metric='jaccard', phylogeny=None)
         Metric used for distance matrix computation ('jaccard',
         'bray_curtis', 'unweighted_unifrac', or 'weighted_unifrac').
     phylogeny : str, optional
-        Rooted tree file. Required if using 'unweighted_unifrac', or 
+        Rooted tree file. Required if using 'unweighted_unifrac', or
         'weighted_unifrac' as metric.
-    
+
     Returns
     -------
     qiime2.Artifact
         Artifact object containing PCoA results.
-    
+
     See Also
     --------
     beta_2d_plot
     beta_3d_plot
-    
+
     Notes
     -----
-    The resulting Artifact object can be directly used for plotting by the 
+    The resulting Artifact object can be directly used for plotting by the
     beta_2d_plot() method.
 ```
 
@@ -580,7 +606,7 @@ plt.tight_layout()
 ```
 read_quality_plot(demux, strand='forward', ax=None, figsize=None, artist_kwargs=None)
     This method creates a read quality plot.
-    
+
     Parameters
     ----------
     demux : str or qiime2.Visualization
@@ -593,12 +619,12 @@ read_quality_plot(demux, strand='forward', ax=None, figsize=None, artist_kwargs=
         Width, height in inches. Format: (float, float).
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
-    
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-    
+
     Notes
     -----
     Example usage of the q2-demux plugin:
@@ -638,9 +664,9 @@ plt.tight_layout()
 
 ```
 denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, pseudocount=False, order=None, hide_nsizes=False, artist_kwargs=None)
-    This method creates a grouped box chart using denoising statistics from 
+    This method creates a grouped box chart using denoising statistics from
     the DADA 2 algorithm.
-    
+
     Parameters
     ----------
     stats : str or qiime2.Artifact
@@ -661,12 +687,12 @@ denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, pseudocount=
         Hide sample size from x-axis labels.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
-    
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-    
+
     Notes
     -----
     Example usage of the q2-dada2 plugin:
@@ -701,7 +727,7 @@ plt.tight_layout()
 ```
 alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, hue_order=None, artist_kwargs=None)
     This method creates an alpha rarefaction plot.
-    
+
     Parameters
     ----------
     rarefaction : str or qiime2.Visualization
@@ -718,12 +744,12 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
         Specify the order of categorical levels of the 'hue' semantic.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
-    
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-    
+
     Notes
     -----
     Example usage of the q2-diversity plugin:
@@ -770,7 +796,7 @@ plt.tight_layout()
 ```
 alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None, artist_kwargs=None)
     This method creates an alpha diversity plot.
-    
+
     Parameters
     ----------
     significance : str or qiime2.Visualization
@@ -787,12 +813,12 @@ alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=F
         Order to plot the categorical levels in.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
-    
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-    
+
     Notes
     -----
     Example usage of the q2-diversity plugin:
@@ -826,7 +852,7 @@ plt.tight_layout()
 ```
 beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, hue_order=None, style_order=None, legend_type='brief', artist_kwargs=None)
     This method creates a 2D beta diversity plot.
-    
+
     Parameters
     ----------
     ordination : str or qiime2.Artifact
@@ -839,7 +865,7 @@ beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, a
         Grouping variable that will produce points with different sizes.
     style : str, optional
         Grouping variable that will produce points with different markers.
-    s : int, default: 80
+    s : float, default: 80
         Marker size.
     alpha : float, optional
         Proportional opacity of the points.
@@ -855,17 +881,17 @@ beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, a
         Legend type as in seaborn.scatterplot ('brief' or 'full').
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
-    
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-    
+
     See Also
     --------
     ordinate
     beta_3d_plot
-    
+
     Notes
     -----
     Example usage of the q2-diversity plugin:
@@ -921,7 +947,7 @@ plt.tight_layout()
 ```
 beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, figsize=None, hue_order=None, artist_kwargs=None)
     This method creates a 3D beta diversity plot.
-    
+
     Parameters
     ----------
     ordination : str or qiime2.Artifact
@@ -934,7 +960,7 @@ beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, f
         Elevation viewing angle.
     elev : int, default: 30
         Azimuthal viewing angle.
-    s : int, default: 80
+    s : float, default: 80
         Marker size.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
@@ -944,17 +970,17 @@ beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, f
         Specify the order of categorical levels of the 'hue' semantic.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
-    
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-    
+
     See Also
     --------
     ordinate
     beta_2d_plot
-    
+
     Notes
     -----
     Example usage of the q2-diversity plugin:
@@ -1005,7 +1031,7 @@ plt.tight_layout()
 ```
 distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None, artist_kwargs=None)
     This method creates a histogram from a distance matrix.
-    
+
     Parameters
     ----------
     distance_matrix : str or qiime2.Artifact
@@ -1020,12 +1046,12 @@ distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=Non
         Width, height in inches. Format: (float, float).
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
-    
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-    
+
     Notes
     -----
     Example usage of the q2-diversity-lib plugin:
@@ -1069,10 +1095,10 @@ plt.tight_layout()
 ```
 taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, colors=None, label_columns=None, orders=None, sample_names=None, csv_file=None, taxa_names=None, sort_by_mean1=True, sort_by_mean2=True, sort_by_mean3=True, show_others=True, artist_kwargs=None)
     This method creates a taxa abundance plot.
-    
-    Although the input visualization file should contain medatadata already, 
+
+    Although the input visualization file should contain medatadata already,
     you can replace it with new metadata by using the 'metadata' option.
-    
+
     Parameters
     ----------
     taxa : str or qiime2.Visualization
@@ -1082,9 +1108,9 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=
     level : int, default: 1
         Taxonomic level at which the features should be collapsed.
     by : list, optional
-        Column name(s) to be used for sorting the samples. Using 'index' will 
-        sort the samples by their name, in addition to other column name(s) 
-        that may have been provided. If multiple items are provided, sorting 
+        Column name(s) to be used for sorting the samples. Using 'index' will
+        sort the samples by their name, in addition to other column name(s)
+        that may have been provided. If multiple items are provided, sorting
         will occur by the order of the items.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
@@ -1109,9 +1135,9 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=
     label_columns : list, optional
         The column names to be used as the x-axis labels.
     orders : dict, optional
-        Dictionary of {column1: [element1, element2, ...], column2: 
-        [element1, element2...], ...} to indicate the order of items. Used to 
-        sort the sampels by the user-specified order instead of ordering 
+        Dictionary of {column1: [element1, element2, ...], column2:
+        [element1, element2...], ...} to indicate the order of items. Used to
+        sort the sampels by the user-specified order instead of ordering
         numerically or alphabetically.
     sample_names : list, optional
         List of sample IDs to be included.
@@ -1122,25 +1148,25 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=
     sort_by_mean1 : bool, default: True
         Sort taxa by their mean relative abundance before sample filtration.
     sort_by_mean2 : bool, default: True
-        Sort taxa by their mean relative abundance after sample filtration by 
+        Sort taxa by their mean relative abundance after sample filtration by
         'include_samples' or 'exclude_samples'.
     sort_by_mean3 : bool, default: True
-        Sort taxa by their mean relative abundance after sample filtration by 
+        Sort taxa by their mean relative abundance after sample filtration by
         'sample_names'.
     show_others : bool, default: True
         Include the 'Others' category.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
-    
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-    
+
     See Also
     --------
     taxa_abundance_box_plot
-    
+
     Notes
     -----
     Example usage of the q2-taxa plugin:
@@ -1311,7 +1337,7 @@ plt.tight_layout()
 ```
 taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, level=1, by=None, ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, sample_names=None, csv_file=None, size=5, pseudocount=False, taxa_names=None, brief_xlabels=False, show_means=False, meanprops=None, show_others=True, sort_by_mean=True, artist_kwargs=None)
     This method creates a taxa abundance box plot.
-    
+
     Parameters
     ----------
     taxa : str or qiime2.Visualization
@@ -1325,9 +1351,9 @@ taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, le
     level : int, default: 1
         Taxonomic level at which the features should be collapsed.
     by : list, optional
-        Column name(s) to be used for sorting the samples. Using 'index' will 
-        sort the samples by their name, in addition to other column name(s) 
-        that may have been provided. If multiple items are provided, sorting 
+        Column name(s) to be used for sorting the samples. Using 'index' will
+        sort the samples by their name, in addition to other column name(s)
+        that may have been provided. If multiple items are provided, sorting
         will occur by the order of the items.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
@@ -1367,17 +1393,17 @@ taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, le
         Sort taxa by their mean relative abundance after sample filtration.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
-    
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-    
+
     See Also
     --------
     taxa_abundance_bar_plot
     addpairs
-    
+
     Notes
     -----
     Example usage of the q2-taxa plugin:
@@ -1451,9 +1477,9 @@ plt.tight_layout()
 ## ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
-ancom_volcano_plot(ancom, ax=None, figsize=None, artist_kwargs=None)
+ancom_volcano_plot(ancom, ax=None, figsize=None, s=80, artist_kwargs=None)
     This method creates an ANCOM volcano plot.
-    
+
     Parameters
     ----------
     ancom : str
@@ -1462,14 +1488,16 @@ ancom_volcano_plot(ancom, ax=None, figsize=None, artist_kwargs=None)
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
+    s : float, default: 80
+        Marker size.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
-    
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-    
+
     Notes
     -----
     Example usage of the q2-composition plugin:
@@ -1503,7 +1531,7 @@ plt.tight_layout()
 ```
 addsig(x1, x2, y, t='', h=1.0, lw=1.0, lc='black', tc='black', ax=None, figsize=None)
     This method adds signifiance annotation between two groups in a box plot.
-    
+
     Parameters
     ----------
     x1 : float
@@ -1526,7 +1554,7 @@ addsig(x1, x2, y, t='', h=1.0, lw=1.0, lc='black', tc='black', ax=None, figsize=
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    
+
     Returns
     -------
     matplotlib.axes.Axes
@@ -1563,11 +1591,11 @@ plt.tight_layout()
 
 ```
 addpairs(taxon, csv_file, subject, category, group1, group2, p1=-0.2, p2=0.2, ax=None, figsize=None)
-    This method adds lines between two groups in a plot generated by the 
+    This method adds lines between two groups in a plot generated by the
     taxa_abundance_box_plot() method.
-    
+
     This method also prints the p-value for Wilcoxon signed-rank test.
-    
+
     Parameters
     ----------
     taxon : str
@@ -1590,12 +1618,12 @@ addpairs(taxon, csv_file, subject, category, group1, group2, p1=-0.2, p2=0.2, ax
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    
+
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-    
+
     See Also
     --------
     taxa_abundance_box_plot
@@ -1777,12 +1805,3 @@ api.addsig(-0.2, 0.2, 65, t='p-value = 0.0625', ax=ax)
 ```
 
 [[images/Dokdo-API/addpairs-1C.png]]
-
-
-
-
-
-
-
-
-
