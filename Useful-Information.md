@@ -243,8 +243,8 @@ As of December 14, 2020, ANCOM in QIIME 2 does not support paired testing. Howev
 
 ADLEx2 is an unified platform for differential abundance analysis. It involves a sampling process as described below:
 
-> sequences that map to each feature are enumer- ated and the table of read counts for each feature in each sample is converted to a distribution of posterior proba- bilities through Monte Carlo sampling from the Dirichlet distribution for each sample:
+> First, sequences that map to each feature are enumerated and the table of read counts for each feature in each sample is converted to a distribution of posterior probabilities through Monte Carlo sampling from the Dirichlet distribution for each sample:
 
 <img src="images/Useful-Information/dirichlet-distribution.gif" height="50"/>
 
-> An uninformative prior of 1/2 is used to model the fre- quency of features with zero counts [28,29].
+> An uninformative prior of 1/2 is used to model the frequency of features with zero counts [28,29].
