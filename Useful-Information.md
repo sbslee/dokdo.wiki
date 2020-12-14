@@ -9,6 +9,7 @@
 * [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
 * [RuntimeError by Click Only in SGE](#RuntimeError-by-Click-Only-in-SGE)
 * [Differential Abundance](#Differential-Abundance)
+    * [Paired Testing](#Paired-Testing)
 
 
 
@@ -223,3 +224,7 @@ Below are some informative posts from the QIIME 2 forum:
 
 
 
+
+## Paired Testing <a name="Paired-Testing"></a>
+
+As of December 14, 2020, ANCOM in QIIME 2 does not support paired testing. However, ANCOM in scikit-bio does allow paired testing. For more details, see my `best-of-the-forum` [post](#https://forum.qiime2.org/t/differential-abundance-analysis-e-g-ancom-for-paired-samples-e-g-normal-tissue-vs-tumor-tissue-from-cancer-patients/17649) in the QIIME 2 forum. In this post, I also show that the ALDEx2 program is a good alternative for ANCOM when it comes to differential abundance analysis with paired testing.
