@@ -10,6 +10,7 @@
 * [RuntimeError by Click Only in SGE](#RuntimeError-by-Click-Only-in-SGE)
 * [Differential Abundance](#Differential-Abundance)
     * [Paired Testing](#Paired-Testing)
+    * [ALDEx2](#ALDEx2)
 
 
 
@@ -227,4 +228,23 @@ Below are some informative posts from the QIIME 2 forum:
 
 ## Paired Testing <a name="Paired-Testing"></a>
 
-As of December 14, 2020, ANCOM in QIIME 2 does not support paired testing. However, ANCOM in scikit-bio does allow paired testing. For more details, see my `best-of-the-forum` [post](#https://forum.qiime2.org/t/differential-abundance-analysis-e-g-ancom-for-paired-samples-e-g-normal-tissue-vs-tumor-tissue-from-cancer-patients/17649) in the QIIME 2 forum. In this post, I also show that the ALDEx2 program is a good alternative for ANCOM when it comes to differential abundance analysis with paired testing.
+As of December 14, 2020, ANCOM in QIIME 2 does not support paired testing. However, ANCOM in scikit-bio does allow paired testing. For more details, see my `best-of-the-forum` [post](https://forum.qiime2.org/t/differential-abundance-analysis-e-g-ancom-for-paired-samples-e-g-normal-tissue-vs-tumor-tissue-from-cancer-patients/17649) in the QIIME 2 forum. In this post, I also show that the ALDEx2 program is a good alternative for ANCOM when it comes to differential abundance analysis with paired testing.
+
+
+
+
+
+
+
+
+
+
+## ALDEx2 <a name="ALDEx2"></a>
+
+ADLEx2 is an unified platform for differential abundance analysis. It involves a sampling process as described below:
+
+> sequences that map to each feature are enumer- ated and the table of read counts for each feature in each sample is converted to a distribution of posterior proba- bilities through Monte Carlo sampling from the Dirichlet distribution for each sample:
+
+<img src="images/Useful-Information/dirichlet-distribution.gif" height="50"/>
+
+> An uninformative prior of 1/2 is used to model the fre- quency of features with zero counts [28,29].
