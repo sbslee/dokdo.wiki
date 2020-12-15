@@ -15,6 +15,7 @@
 * [Differential Abundance](#Differential-Abundance)
 * [Taxonomy to Sequence](#Taxonomy-to-Sequence)
 * [Exporting Artifacts](#Exporting-Artifacts)
+* [Biplot](#Biplot)
 
 
 
@@ -550,3 +551,57 @@ biom convert \
 Related posts:
 
 [Exporting data](https://docs.qiime2.org/2020.8/tutorials/exporting/)
+
+
+
+
+
+
+
+
+
+
+# Biplot <a name="Biplot"></a>
+
+```
+# Rarefy the feature table.
+qiime feature-table rarefy \
+--i-table filtered-table.qza \
+--p-sampling-depth 11972 \
+--o-rarefied-table rarefied-table.qza
+
+# Generate FeatureTable[RelativeFrequency].
+qiime feature-table relative-frequency \
+--i-table rarefied-table.qza \
+--o-relative-frequency-table relative-frequency-table.qza
+
+# Compute distiance matrix.
+qiime diversity-lib unweighted-unifrac \
+--i-table rarefied-table.qza \
+--i-phylogeny rooted-tree.qza \
+--o-distance-matrix unweighted-unifrac-matrix.qza
+
+# Perform PCoA.
+qiime diversity pcoa \
+--i-distance-matrix unweighted-unifrac-matrix.qza \
+--p-number-of-dimensions 10 \
+--o-pcoa unweighted-unifrac-pcoa.qza
+
+# Create biplot.
+qiime diversity pcoa-biplot \
+--i-pcoa unweighted-unifrac-pcoa.qza \
+--i-features relative-frequency-table.qza \
+--o-biplot unweighted-unifrac-biplot.qza
+
+# Create biplot visualization.
+qiime emperor biplot \
+--i-biplot unweighted-unifrac-biplot.qza \
+--m-sample-metadata-file sample-metadata.tsv \
+--m-feature-metadata-file taxonomy-c0.qza \
+--o-visualization unweighted-unifrac-biplot.qzv
+```
+
+Related posts:
+
+* [How to use pcoa-biplot](https://forum.qiime2.org/t/how-to-use-pcoa-biplot/7953)
+* [Biplot visualization error](https://forum.qiime2.org/t/biplot-visualization-error/12507)
