@@ -5,7 +5,7 @@
     * [Setting Figure Properties](#Setting-Figure-Properties)
         * [Aesthetics](#Aesthetics)
         * [Plot Size](#Plot-Size)
-        * [Title, Axis, Legend, Font Size](#Title,-Axis,-Legend,-Font-Size)
+        * [Title, Axis, Legend, Font Size](#_artist)
     * [Plotting Legend Separately](#Plotting-Legend-Separately)
     * [Plotting QIIME 2 Objects](#Plotting-QIIME-2-Objects)
 * [General Methods](#General-Methods)
@@ -18,6 +18,8 @@
     * [alpha_diversity_plot](#alpha_diversity_plot)
     * [beta_2d_plot](#beta_2d_plot)
     * [beta_3d_plot](#beta_3d_plot)
+    * [beta_scree_plot](#beta_scree_plot)
+    * [beta_parallel_plot](#beta_parallel_plot)
     * [distance_matrix_plot](#distance_matrix_plot)
     * [taxa_abundance_bar_plot](#taxa_abundance_bar_plot)
     * [taxa_abundance_box_plot](#taxa_abundance_box_plot)
@@ -25,6 +27,8 @@
 * [Other Plotting Methods](#Other-Plotting-Methods)
     * [addsig](#addsig)
     * [addpairs](#addpairs)
+    * [addbiplot](#addbiplot)
+    * [barplot](#barplot)
 
 
 
@@ -37,17 +41,19 @@
 
 # Introduction <a name="Introduction"></a>
 
-This page describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Make sure your notebook is open within an environment where QIIME 2 is installed. **This page assumes you are using the latest Dokdo version 1.2.0. If you are using an older version, please consider updating.**
+**Important note: This page assumes you are using the latest Dokdo version 1.3.0. If you are using an older version, please consider updating.**
 
-At the beginning of your notebook, enter the following to import the Dokdo API.
+This page describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Before using the Dokdo API, please make sure your notebook is open within an environment where QIIME 2 is already installed.
+
+First, at the beginning of your notebook, enter the following to import the Dokdo API.
 
 ```
 import sys
-sys.path.append('/path/to/dokdo') # You should change this.
+sys.path.append('/Users/sbslee/Desktop/dokdo') # You should change this.
 import api
 ```
 
-Add the following to make figures. You should have the `matplotlib` package already installed in your environment because it is included in QIIME 2 installation. With the magic function `%matplotlib inline`, the output of plotting methods will be displayed inline within Jupyter Notebook.
+Next, add the following to make figures. You should have the `matplotlib` package already installed in your environment because it is included in QIIME 2 installation. With the magic function `%matplotlib inline`, the output of plotting methods will be displayed inline within Jupyter Notebook.
 
 ```
 import matplotlib.pyplot as plt
@@ -67,32 +73,37 @@ import matplotlib.pyplot as plt
 
 ## Setting Figure Properties <a name="Setting-Figure-Properties"></a>
 
-In this section, you'll learn how to control various properties of a figure using the `denoising_stats_plot()` method as an example. This method creates a grouped box chart using denoising statistics from the DADA 2 algorithm.
+In this section, you'll learn how to control various properties of a figure using the plotting method `denoising_stats_plot` as an example. This method creates a grouped box chart using denoising statistics from the DADA 2 algorithm. For more details about the method, see the [denoising_stats_plot](#denoising_stats_plot) section.
 
 Let's start with a toy example. The figure below does not have a legend, which is bad, but let's not worry about that now.
 
 ```
 qza_file = 'data/atacama-soil-microbiome-tutorial/denoising-stats.qza'
 metadata_file = 'data/atacama-soil-microbiome-tutorial/sample-metadata.tsv'
+where = 'transect-name'
 
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name')
+args = [qza_file, metadata_file, where]
+
+api.denoising_stats_plot(*args)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-1C.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-1C.png]]
 
 ### Aesthetics <a name="Aesthetics"></a>
 
-We can change the figure style. I personally like the `seaborn` package's default style.
+The first thing we can do is changing the figure style. I personally like the `seaborn` package's default style.
 
 ```
 import seaborn as sns
 
 with sns.axes_style('darkgrid'):
-    api.denoising_stats_plot(qza_file, metadata_file, 'transect-name')
+    api.denoising_stats_plot(*args)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-2C.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-2C.png]]
@@ -103,24 +114,24 @@ If you're coming from the world of R software, you may find the `ggplot` style m
 import matplotlib.pyplot as plt
 
 with plt.style.context('ggplot'):
-    api.denoising_stats_plot(qza_file, metadata_file, 'transect-name')
+    api.denoising_stats_plot(*args)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-3C.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-3C.png]]
 
-Note that in both cases, the styling is set locally. If you are planning to make many plots and if you want to set the style for all of them (i.e. globally), use the following:
+Note that in both cases, the styling is set locally. If you plan to make many plots and want to set the style for all of them (i.e. globally), use the following.
 
 ```
 import seaborn as sns
 sns.set()
-
 # import matplotlib.pyplot as plt
 # plt.style.use('ggplot')
 ```
 
-Finally, if you want to turn off the styling at any point after setting it globally, use the following:
+Finally, you can turn off the styling at any point after setting it globally with the following.
 
 ```
 # import matplotlib
@@ -132,48 +143,51 @@ Finally, if you want to turn off the styling at any point after setting it globa
 There are various ways you can control the figure size. The easiest way is to use the `figsize` argument in a plotting method call, as shown below.
 
 ```
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', figsize=(9, 3))
+api.denoising_stats_plot(*args, figsize=(9, 3))
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-4C.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-4C.png]]
 
-If you plan to draw more than one plot in the same figure, you can specify the figure size using the `figsize` argument in the following way.
+If you plan to draw more than one plot in the same figure (i.e. multiple "subplots"), you can specify size for the entire figure in the following way.
 
 ```
 fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(9, 3))
 
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax1)
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax2)
+api.denoising_stats_plot(*args, ax=ax1)
+api.denoising_stats_plot(*args, ax=ax2)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-5C.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-5C.png]]
 
-You can also set the figure width/height ratios using `width_ratios` and `height_ratios` from `gridspec_kw`.
+You can also set the width and/or height of individual subplots using `width_ratios` and `height_ratios` from `gridspec_kw`.
 
 ```
 fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(9, 3), gridspec_kw={'width_ratios': [8, 2]})
 
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax1)
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax2)
+api.denoising_stats_plot(*args, ax=ax1)
+api.denoising_stats_plot(*args, ax=ax2)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-6C.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-6C.png]]
 
-Alternatively, you can combine plot spaces to control the width/height ratios using `gridspec`.
+Alternatively, you can combine empty subplots to create a bigger subplot using `gridspec`.
 
 ```
 import matplotlib.gridspec as gridspec
 
 fig, axes  = plt.subplots(2, 2, figsize=(9, 5))
 
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=axes[0][0])
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=axes[1][0])
+api.denoising_stats_plot(*args, ax=axes[0][0])
+api.denoising_stats_plot(*args, ax=axes[1][0])
 
 gs = axes[0, 1].get_gridspec()
 
@@ -181,19 +195,24 @@ for ax in axes[0:2, 1]:
     ax.remove()
 
 axbig = fig.add_subplot(gs[0:2, 1])
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=axbig)
+api.denoising_stats_plot(*args, ax=axbig)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-7C.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-7C.png]]
 
-### Title, Axis, Legend, Font Size <a name="Title,-Axis,-Legend,-Font-Size"></a>
+### Title, Axis, Legend, Font Size <a name="_artist"></a>
 
-Each plotting method takes a dictionary argument called `artist_kwargs` as input that is passed down to the private method `_artist()` as shown below. For example, the `show_legend` argument is set as `False` by default, which means if you want to include a figure legend, you should include `artist_kwargs=dict(show_legend=True)` in the method call. Note that different methods can have a different set of default keyword arguments (e.g. `xlabel` is different between the `denoising_stats_plot()` and `read_quality_plot()` methods).
+Each main plotting method takes a dictionary argument called `artist_kwargs` as input that is passed down to the private method `_artist` as shown below. For example, the `show_legend` argument defined in `_artist` is set as `False` by default, which means if you want to include the figure legend, you should include `artist_kwargs=dict(show_legend=True)` in your method call.
+
+Note that internally, different plotting methods use a different set of default keyword arguments for `_artist`. For example, by default, the `denoising_stats_plot` method passes `ylabel='Read depth'` to `_artist` whereas the `taxa_abundance_bar_plot` method passes `ylabel='Relative abundance (%)'`. Of course, you can always easily change the y-axis label with `artist_kwargs=dict(ylabel='My new y-axis label')`
 
 ```
-_artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, ylabel=None, ylabel_fontsize=None, zlabel=None, zlabel_fontsize=None, hide_xtexts=False, hide_ytexts=False, hide_ztexts=False, hide_xlabel=False, hide_ylabel=False, hide_zlabel=False, hide_xticks=False, hide_yticks=False, hide_zticks=False, hide_xticklabels=False, hide_yticklabels=False, hide_zticklabels=False, xticks=None, yticks=None, xticklabels=None, xticklabels_fontsize=None, yticklabels=None, yticklabels_fontsize=None, xrot=None, xha=None, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, show_legend=False, legend_loc='best', legend_ncol=1, legend_labels=None, legend_short=False, remove_duplicates=False, legend_only=False, legend_fontsize=None, legend_markerscale=None)
+Help on function _artist in module api:
+
+_artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, ylabel=None, ylabel_fontsize=None, zlabel=None, zlabel_fontsize=None, xticks=None, yticks=None, xticklabels=None, xticklabels_fontsize=None, yticklabels=None, yticklabels_fontsize=None, hide_xtexts=False, hide_ytexts=False, hide_ztexts=False, hide_xlabel=False, hide_ylabel=False, hide_zlabel=False, hide_xticks=False, hide_yticks=False, hide_zticks=False, hide_xticklabels=False, hide_yticklabels=False, hide_zticklabels=False, xrot=None, xha=None, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, show_legend=False, legend_loc='best', legend_ncol=1, legend_labels=None, legend_short=False, remove_duplicates=False, legend_only=False, legend_fontsize=None, legend_markerscale=None)
     This method controls various properties of a figure.
 
     Parameters
@@ -216,6 +235,18 @@ _artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, 
         Set the z-axis label.
     zlabel_fontsize : float or str, optional
         Sets the z-axis label font size.
+    xticks : list, optional
+        Positions of x-axis ticks.
+    yticks : list, optional
+        Positions of y-axis ticks.
+    xticklabels : list, optional
+        Tick labels for the x-axis.
+    xticklabels_fontsize : float or str, optional
+        Font size for the x-axis tick labels.
+    yticklabels : list, optional
+        Tick labels for the y-axis.
+    yticklabels_fontsize : float or str, optional
+        Font size for the y-axis tick labels.
     hide_xtexts : bool, default: False
         Hides all the x-axis texts.
     hide_ytexts : bool, default: False
@@ -240,18 +271,6 @@ _artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, 
         Hides tick labels for the y-axis.
     hide_zticklabels : bool, default: False
         Hides tick labels for the z-axis.
-    xticks : list, optional
-        Positions of x-axis ticks.
-    yticks : list, optional
-        Positions of y-axis ticks.
-    xticklabels : list, optional
-        Tick labels for the x-axis.
-    xticklabels_fontsize : float or str, optional
-        Font size for the x-axis tick labels.
-    yticklabels : list, optional
-        Tick labels for the y-axis.
-    yticklabels_fontsize : float or str, optional
-        Font size for the y-axis tick labels.
     xrot : float, optional
         Rotation degree of tick labels for the x-axis.
     xha : str, optional
@@ -295,9 +314,6 @@ _artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, 
 Below are some simple examples.
 
 ```
-qza_file = 'data/atacama-soil-microbiome-tutorial/denoising-stats.qza'
-metadata_file = 'data/atacama-soil-microbiome-tutorial/sample-metadata.tsv'
-
 fig, [[ax1, ax2, ax3], [ax4, ax5, ax6]] = plt.subplots(2, 3, figsize=(15, 8))
 
 artist_kwargs1 = dict(title='My title')
@@ -307,12 +323,12 @@ artist_kwargs4 = dict(title='hide_yticks=True', hide_yticks=True)
 artist_kwargs5 = dict(title='title_fontsize=20', title_fontsize=20)
 artist_kwargs6 = dict(title='legend_fontsize=15', show_legend=True, legend_ncol=2, legend_fontsize=15)
 
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax1, artist_kwargs=artist_kwargs1)
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax2, artist_kwargs=artist_kwargs2)
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax3, artist_kwargs=artist_kwargs3)
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax4, artist_kwargs=artist_kwargs4)
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax5, artist_kwargs=artist_kwargs5)
-api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', ax=ax6, artist_kwargs=artist_kwargs6)
+api.denoising_stats_plot(*args, ax=ax1, artist_kwargs=artist_kwargs1)
+api.denoising_stats_plot(*args, ax=ax2, artist_kwargs=artist_kwargs2)
+api.denoising_stats_plot(*args, ax=ax3, artist_kwargs=artist_kwargs3)
+api.denoising_stats_plot(*args, ax=ax4, artist_kwargs=artist_kwargs4)
+api.denoising_stats_plot(*args, ax=ax5, artist_kwargs=artist_kwargs5)
+api.denoising_stats_plot(*args, ax=ax6, artist_kwargs=artist_kwargs6)
 
 plt.tight_layout()
 plt.savefig('images/Dokdo-API/Setting-Figure-Properties-8D.png')
@@ -322,18 +338,19 @@ plt.savefig('images/Dokdo-API/Setting-Figure-Properties-8D.png')
 
 ## Plotting Legend Separately <a name="Plotting-Legend-Separately"></a>
 
-In some situations, we may wish to plot the graph and the legend separately. For example, the `taxa_abundance_bar_plot()` method by default displays the whole taxa name, which can be quite long and disrupting as shown below.
+In some situations, we may wish to plot the graph and the legend separately. For example, the `taxa_abundance_bar_plot` method by default displays the whole taxa name, which can be quite long and disrupting as shown below.
 
 ```
 qzv_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
 api.taxa_abundance_bar_plot(qzv_file, level=2, count=8, figsize=(9, 5), artist_kwargs=dict(show_legend=True))
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Plotting-Legend-Separately-1C.png')
 ```
 
 [[images/Dokdo-API/Plotting-Legend-Separately-1C.png]]
 
-We can ameliorate the issue by plotting the legend separately with `legend_only=True` (note that in this particular case, there is also the `short_legend=True` option which makes a pretty legend for the taxaonomy bar plot).
+We can ameliorate the issue by plotting the legend separately with `legend_only=True`.
 
 ```
 fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(11, 5), gridspec_kw={'width_ratios': [9, 1]})
@@ -342,6 +359,7 @@ api.taxa_abundance_bar_plot(qzv_file, ax=ax1, level=2, count=8)
 api.taxa_abundance_bar_plot(qzv_file, ax=ax2, level=2, count=8, artist_kwargs=dict(legend_loc='upper left', legend_only=True))
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Plotting-Legend-Separately-2C.png')
 ```
 
 [[images/Dokdo-API/Plotting-Legend-Separately-2C.png]]
@@ -357,9 +375,9 @@ plt.tight_layout()
 
 ## Plotting QIIME 2 Objects <a name="Plotting-QIIME-2-Objects"></a>
 
-Thus far, for plotting purposes, we have only used files created by the QIIME 2 CLI (i.e. `.qza` and `.qzv` files). However, we can also plot objects created by the QIIME 2 API.
+Thus far, for plotting purposes, we have only used files created by the QIIME 2 CLI (i.e. `.qza` and `.qzv` files). However, we can also plot Python objects created by the QIIME 2 API.
 
-For example, we can directly plot the Artifact object from the `diversity.visualizers.alpha_rarefaction()` method (i.e. QIIME 2 API).
+For example, we can directly plot the Artifact object from the `diversity.visualizers.alpha_rarefaction` method (i.e. QIIME 2 API).
 
 ```
 from qiime2 import Artifact
@@ -376,11 +394,12 @@ rarefaction = rarefaction_result.visualization
 api.alpha_rarefaction_plot(rarefaction)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Plotting-QIIME-2-Objects-1C.png')
 ```
 
 [[images/Dokdo-API/Plotting-QIIME-2-Objects-1C.png]]
 
-As expected, above gives the same result as using the Visualization file created by the `qiime diversity alpha-rarefaction` command (QIIME 2 CLI).
+As expected, above gives the same result as using the Visualization file created by the `qiime diversity alpha-rarefaction` command (i.e. QIIME 2 CLI).
 
 ```
 qzv_file = 'data/moving-pictures-tutorial/alpha-rarefaction.qzv'
@@ -388,6 +407,7 @@ qzv_file = 'data/moving-pictures-tutorial/alpha-rarefaction.qzv'
 api.alpha_rarefaction_plot(qzv_file)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/Plotting-QIIME-2-Objects-2C.png')
 ```
 
 [[images/Dokdo-API/Plotting-QIIME-2-Objects-2C.png]]
@@ -526,18 +546,23 @@ mf.head()
 ## ordinate <a name="ordinate"></a>
 
 ```
-ordinate(table, metadata=None, where=None, metric='jaccard', phylogeny=None)
+Help on function ordinate in module api:
+
+ordinate(table, metadata=None, where=None, metric='jaccard', sampling_depth=-1, phylogeny=None, number_of_dimensions=None, biplot=False)
     This method wraps multiple QIIME 2 methods to perform ordination and
     returns Artifact object containing PCoA results.
 
     Under the hood, this method filters the samples (if requested), performs
-    rarefying to the sample with the minimum read depth, computes distance
-    matrix, and then runs PCoA.
+    rarefying of the feature table (if requested), computes distance matrix,
+    and then runs PCoA.
+
+    By default, the method returns PCoAResults. For creating a biplot, make
+    sure to use `biplot=True` which returns PCoAResults % Properties('biplot').
 
     Parameters
     ----------
-    table : str
-        Table file.
+    table : str or qiime2.Artifact
+        Artifact file or object corresponding to FeatureTable[Frequency].
     metadata : str or qiime2.Metadata, optional
         Metadata file or object.
     where : str, optional
@@ -545,50 +570,77 @@ ordinate(table, metadata=None, where=None, metric='jaccard', phylogeny=None)
     metric : str, default: 'jaccard'
         Metric used for distance matrix computation ('jaccard',
         'bray_curtis', 'unweighted_unifrac', or 'weighted_unifrac').
+    sampling_depth : int, default: -1
+        If negative, skip rarefying. If 0, rarefy to the sample with minimum
+        depth. Otherwise, rarefy to the provided sampling depth.
     phylogeny : str, optional
         Rooted tree file. Required if using 'unweighted_unifrac', or
         'weighted_unifrac' as metric.
+    number_of_dimensions : int, optional
+        Dimensions to reduce the distance matrix to.
+    biplot : bool, default: False
+        If true, return PCoAResults % Properties('biplot').
 
     Returns
     -------
     qiime2.Artifact
-        Artifact object containing PCoA results.
+        Artifact object corresponding to PCoAResults or
+        PCoAResults % Properties('biplot').
 
     See Also
     --------
     beta_2d_plot
     beta_3d_plot
+    beta_scree_plot
+    beta_parallel_plot
 
     Notes
     -----
-    The resulting Artifact object can be directly used for plotting by the
-    beta_2d_plot() method.
+    The resulting Artifact object can be directly used for plotting.
 ```
 
 Below is a simple example. Note that the default distance metric used is `jaccard`. The resulting object `pcoa` can be directly used for plotting by the `beta_2d_plot` method as shown below.
 
 ```
-qza_file = 'data/moving-pictures-tutorial/table.qza'
+table_file = 'data/moving-pictures-tutorial/table.qza'
 metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
 
-pcoa = api.ordinate(qza_file)
-api.beta_2d_plot(pcoa, metadata=metadata_file, hue='body-site', artist_kwargs=dict(show_legend=True))
+pcoa_results = api.ordinate(table_file)
+api.beta_2d_plot(pcoa_results, metadata=metadata_file, hue='body-site', artist_kwargs=dict(show_legend=True))
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/ordinate-1-20201223.png')
 ```
 
-[[images/Dokdo-API/ordinate-1C.png]]
+[[images/Dokdo-API/ordinate-1-20201223.png]]
 
 You can choose a subset of samples.
 
 ```
-pcoa = api.ordinate(qza_file, metadata=metadata_file, where="[body-site] IN ('gut', 'left palm')")
-api.beta_2d_plot(pcoa, metadata=metadata_file, hue='body-site', artist_kwargs=dict(show_legend=True))
+pcoa_results = api.ordinate(table_file, metadata=metadata_file, where="[body-site] IN ('gut', 'left palm')")
+api.beta_2d_plot(pcoa_results, metadata=metadata_file, hue='body-site', artist_kwargs=dict(show_legend=True))
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/ordinate-2-20201223.png')
 ```
 
-[[images/Dokdo-API/ordinate-2C.png]]
+[[images/Dokdo-API/ordinate-2-20201223.png]]
+
+You can also generate a biplot.
+
+```
+pcoa_results = api.ordinate(table_file, biplot=True, number_of_dimensions=10)
+
+fig, ax = plt.subplots(1, 1, figsize=(8, 8))
+
+api.beta_2d_plot(pcoa_results, ax=ax, metadata=metadata_file, hue='body-site', artist_kwargs=dict(show_legend=True))
+api.addbiplot(pcoa_results, ax=ax, count=7)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/ordinate-3-20201223.png')
+```
+
+[[images/Dokdo-API/ordinate-3-20201223.png]]
 
 
 
@@ -604,6 +656,8 @@ plt.tight_layout()
 ## read_quality_plot <a name="read_quality_plot"></a>
 
 ```
+Help on function read_quality_plot in module api:
+
 read_quality_plot(demux, strand='forward', ax=None, figsize=None, artist_kwargs=None)
     This method creates a read quality plot.
 
@@ -647,6 +701,7 @@ api.read_quality_plot(qzv_file, strand='forward', ax=ax1, artist_kwargs=artist_k
 api.read_quality_plot(qzv_file, strand='reverse', ax=ax2, artist_kwargs=artist_kwargs2)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/read_quality_plot-1C.png')
 ```
 
 [[images/Dokdo-API/read_quality_plot-1C.png]]
@@ -663,6 +718,8 @@ plt.tight_layout()
 ## denoising_stats_plot <a name="denoising_stats_plot"></a>
 
 ```
+Help on function denoising_stats_plot in module api:
+
 denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, pseudocount=False, order=None, hide_nsizes=False, artist_kwargs=None)
     This method creates a grouped box chart using denoising statistics from
     the DADA 2 algorithm.
@@ -709,6 +766,7 @@ metadata_file = 'data/atacama-soil-microbiome-tutorial/sample-metadata.tsv'
 api.denoising_stats_plot(qza_file, metadata_file, 'transect-name', artist_kwargs=dict(show_legend=True))
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/denoising_stats_plot-1C.png')
 ```
 
 [[images/Dokdo-API/denoising_stats_plot-1C.png]]
@@ -725,6 +783,8 @@ plt.tight_layout()
 ## alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
+Help on function alpha_rarefaction_plot in module api:
+
 alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, hue_order=None, artist_kwargs=None)
     This method creates an alpha rarefaction plot.
 
@@ -755,6 +815,7 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
     Example usage of the q2-diversity plugin:
         CLI -> qiime diversity alpha-rarefaction [OPTIONS]
         API -> from qiime2.plugins.diversity.visualizers import alpha_rarefaction
+
 ```
 
 Below is a simple example.
@@ -766,6 +827,7 @@ artist_kwargs = dict(show_legend=True, legend_ncol=5)
 api.alpha_rarefaction_plot(qzv_file, figsize=(8, 5), artist_kwargs=artist_kwargs)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/alpha_rarefaction_plot-1C.png')
 ```
 
 [[images/Dokdo-API/alpha_rarefaction_plot-1C.png]]
@@ -778,6 +840,7 @@ artist_kwargs = dict(show_legend=True)
 api.alpha_rarefaction_plot(qzv_file, hue='body-site', metric='observed_features', figsize=(8, 5), artist_kwargs=artist_kwargs)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/alpha_rarefaction_plot-2C.png')
 ```
 
 [[images/Dokdo-API/alpha_rarefaction_plot-2C.png]]
@@ -794,6 +857,8 @@ plt.tight_layout()
 ## alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
+Help on function alpha_diversity_plot in module api:
+
 alpha_diversity_plot(significance, where, ax=None, figsize=None, add_swarmplot=False, order=None, artist_kwargs=None)
     This method creates an alpha diversity plot.
 
@@ -834,6 +899,7 @@ qzv_file = 'data/moving-pictures-tutorial/faith-pd-group-significance.qzv'
 api.alpha_diversity_plot(qzv_file, 'body-site')
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/alpha_diversity_plot-1C.png')
 ```
 
 [[images/Dokdo-API/alpha_diversity_plot-1C.png]]
@@ -850,13 +916,16 @@ plt.tight_layout()
 ## beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, hue_order=None, style_order=None, legend_type='brief', artist_kwargs=None)
-    This method creates a 2D beta diversity plot.
+Help on function beta_2d_plot in module api:
+
+beta_2d_plot(pcoa_results, metadata=None, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, hue_order=None, style_order=None, legend_type='brief', artist_kwargs=None)
+    This method creates a 2D scatter plot from PCoA results.
 
     Parameters
     ----------
-    ordination : str or qiime2.Artifact
-        Artifact file or object from the q2-diversity plugin.
+    pcoa_results : str or qiime2.Artifact
+        Artifact file or object corresponding to PCoAResults or
+        PCoAResults % Properties('biplot').
     metadata : str or qiime2.Metadata, optional
         Metadata file or object.
     hue : str, optional
@@ -865,7 +934,7 @@ beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, a
         Grouping variable that will produce points with different sizes.
     style : str, optional
         Grouping variable that will produce points with different markers.
-    s : float, default: 80
+    s : float, default: 80.0
         Marker size.
     alpha : float, optional
         Proportional opacity of the points.
@@ -891,6 +960,9 @@ beta_2d_plot(ordination, metadata=None, hue=None, size=None, style=None, s=80, a
     --------
     ordinate
     beta_3d_plot
+    beta_scree_plot
+    beta_parallel_plot
+    addbiplot
 
     Notes
     -----
@@ -907,6 +979,7 @@ qza_file = 'data/moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza'
 api.beta_2d_plot(qza_file)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/beta_2d_plot-1C.png')
 ```
 
 [[images/Dokdo-API/beta_2d_plot-1C.png]]
@@ -929,6 +1002,7 @@ api.beta_2d_plot(qza_file, metadata_file, ax=ax3, size='days-since-experiment-st
 api.beta_2d_plot(qza_file, metadata_file, ax=ax4, hue='body-site', style='subject', size='days-since-experiment-start', artist_kwargs=artist_kwargs4)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/beta_2d_plot-2C.png')
 ```
 
 [[images/Dokdo-API/beta_2d_plot-2C.png]]
@@ -945,14 +1019,17 @@ plt.tight_layout()
 ## beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
-beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, figsize=None, hue_order=None, artist_kwargs=None)
-    This method creates a 3D beta diversity plot.
+Help on function beta_3d_plot in module api:
+
+beta_3d_plot(pcoa_results, metadata=None, hue=None, azim=-60, elev=30, s=80, ax=None, figsize=None, hue_order=None, artist_kwargs=None)
+    This method creates a 3D scatter plot from PCoA results.
 
     Parameters
     ----------
-    ordination : str or qiime2.Artifact
-        Artifact file or object from the q2-diversity plugin.
-    metadata : str or qiime2.Metadata
+    pcoa_results : str or qiime2.Artifact
+        Artifact file or object corresponding to PCoAResults or
+        PCoAResults % Properties('biplot').
+    metadata : str or qiime2.Metadata, optional
         Metadata file or object.
     hue : str, optional
         Grouping variable that will produce points with different colors.
@@ -960,7 +1037,7 @@ beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, f
         Elevation viewing angle.
     elev : int, default: 30
         Azimuthal viewing angle.
-    s : float, default: 80
+    s : float, default: 80.0
         Marker size.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
@@ -980,12 +1057,16 @@ beta_3d_plot(ordination, metadata, hue=None, azim=-60, elev=30, s=80, ax=None, f
     --------
     ordinate
     beta_2d_plot
+    beta_scree_plot
+    beta_parallel_plot
+    addbiplot
 
     Notes
     -----
     Example usage of the q2-diversity plugin:
         CLI -> qiime diversity pcoa [OPTIONS]
         API -> from qiime2.plugins.diversity.methods import pcoa
+
 ```
 
 Below is a simple example.
@@ -997,6 +1078,7 @@ metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
 api.beta_3d_plot(qza_file, metadata_file, 'body-site', figsize=(6, 6), artist_kwargs=dict(show_legend=True))
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/beta_3d_plot-1C.png')
 ```
 
 [[images/Dokdo-API/beta_3d_plot-1C.png]]
@@ -1013,6 +1095,7 @@ api.beta_3d_plot(qza_file, metadata_file, ax=ax1, hue='body-site', elev=15)
 api.beta_3d_plot(qza_file, metadata_file, ax=ax2, hue='body-site', azim=70)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/beta_3d_plot-2C.png')
 ```
 
 [[images/Dokdo-API/beta_3d_plot-2C.png]]
@@ -1026,9 +1109,156 @@ plt.tight_layout()
 
 
 
+## beta_scree_plot <a name="beta_scree_plot"></a>
+
+```
+Help on function beta_scree_plot in module api:
+
+beta_scree_plot(pcoa_results, count=5, ax=None, figsize=None, color='blue', artist_kwargs=None)
+    This method creates a scree plot from PCoA results.
+
+    Parameters
+    ----------
+    pcoa_results : str or qiime2.Artifact
+        Artifact file or object corresponding to PCoAResults.
+    count : int, default: 5
+        Number of principal components to be displayed.
+    ax : matplotlib.axes.Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
+    color : str, default: 'blue'
+        Bar color.
+    artist_kwargs : dict, optional
+        Keyword arguments passed down to the _artist() method.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
+
+    See Also
+    --------
+    ordinate
+    beta_2d_plot
+    beta_3d_plot
+    beta_parallel_plot
+
+    Notes
+    -----
+    Example usage of the q2-diversity plugin:
+        CLI -> qiime diversity pcoa [OPTIONS]
+        API -> from qiime2.plugins.diversity.methods import pcoa
+```
+
+Below is a simple example.
+
+```
+qza_file = 'data/moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza'
+
+api.beta_scree_plot(qza_file)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/beta_scree_plot-1-20201217.png')
+```
+
+[[images/Dokdo-API/beta_scree_plot-1-20201217.png]]
+
+
+
+
+
+
+
+
+
+
+## beta_parallel_plot <a name="beta_parallel_plot"></a>
+
+```
+Help on function beta_parallel_plot in module api:
+
+beta_parallel_plot(pcoa_results, hue=None, hue_order=None, metadata=None, count=5, ax=None, figsize=None, artist_kwargs=None)
+    This method creates a parallel plot from PCoA results.
+
+    Parameters
+    ----------
+    pcoa_results : str or qiime2.Artifact
+        Artifact file or object corresponding to PCoAResults.
+    hue : str, optional
+        Grouping variable that will produce lines with different colors.
+    hue_order : list, optional
+        Specify the order of categorical levels of the 'hue' semantic.
+    metadata : str or qiime2.Metadata, optional
+        Metadata file or object. Required if 'hue' is used.
+    count : int, default: 5
+        Number of principal components to be displayed.
+    ax : matplotlib.axes.Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
+    artist_kwargs : dict, optional
+        Keyword arguments passed down to the _artist() method.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
+
+    See Also
+    --------
+    ordinate
+    beta_2d_plot
+    beta_3d_plot
+    beta_scree_plot
+
+    Notes
+    -----
+    Example usage of the q2-diversity plugin:
+        CLI -> qiime diversity pcoa [OPTIONS]
+        API -> from qiime2.plugins.diversity.methods import pcoa
+```
+
+Below is a simple example.
+
+```
+qza_file = 'data/moving-pictures-tutorial/unweighted_unifrac_pcoa_results.qza'
+
+api.beta_parallel_plot(qza_file)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/beta_parallel_plot-1-20201217.png')
+```
+
+[[images/Dokdo-API/beta_parallel_plot-1-20201217.png]]
+
+We can group the lines by body-site.
+
+```
+metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
+
+api.beta_parallel_plot(qza_file, metadata=metadata_file, hue='body-site', artist_kwargs=dict(show_legend=True))
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/beta_parallel_plot-2-20201217.png')
+```
+
+[[images/Dokdo-API/beta_parallel_plot-2-20201217.png]]
+
+
+
+
+
+
+
+
+
+
 ## distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
+Help on function distance_matrix_plot in module api:
+
 distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None, artist_kwargs=None)
     This method creates a histogram from a distance matrix.
 
@@ -1067,6 +1297,7 @@ qza_file = 'data/moving-pictures-tutorial/unweighted_unifrac_distance_matrix.qza
 api.distance_matrix_plot(qza_file)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/distance_matrix_plot-1C.png')
 ```
 
 [[images/Dokdo-API/distance_matrix_plot-1C.png]]
@@ -1077,6 +1308,7 @@ We can indicate the distance between any two samples on top of the histogram usi
 api.distance_matrix_plot(qza_file, pairs=[['L1S8', 'L1S57'], ['L2S175', 'L2S204']])
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/distance_matrix_plot-2C.png')
 ```
 
 [[images/Dokdo-API/distance_matrix_plot-2C.png]]
@@ -1093,6 +1325,8 @@ plt.tight_layout()
 ## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
+Help on function taxa_abundance_bar_plot in module api:
+
 taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, colors=None, label_columns=None, orders=None, sample_names=None, csv_file=None, taxa_names=None, sort_by_mean1=True, sort_by_mean2=True, sort_by_mean3=True, show_others=True, artist_kwargs=None)
     This method creates a taxa abundance plot.
 
@@ -1182,6 +1416,7 @@ qzv_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
 api.taxa_abundance_bar_plot(qzv_file, figsize=(10, 7), artist_kwargs=dict(show_legend=True))
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-1C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_bar_plot-1C.png]]
@@ -1192,6 +1427,7 @@ We can change the taxonomic rank from kingdom to species by setting `level=7`. N
 api.taxa_abundance_bar_plot(qzv_file, figsize=(10, 7), level=7)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-2C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_bar_plot-2C.png]]
@@ -1203,6 +1439,7 @@ artist_kwargs = dict(show_legend=True, legend_loc='upper left', legend_short=Tru
 api.taxa_abundance_bar_plot(qzv_file, figsize=(10, 7), level=7, count=8, artist_kwargs=artist_kwargs)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-3C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_bar_plot-3C.png]]
@@ -1218,6 +1455,7 @@ api.taxa_abundance_bar_plot(qzv_file, ax=ax1, level=7, count=8)
 api.taxa_abundance_bar_plot(qzv_file, ax=ax2, level=7, count=8, artist_kwargs=artist_kwargs)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-4C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_bar_plot-4C.png]]
@@ -1235,6 +1473,7 @@ api.taxa_abundance_bar_plot(qzv_file,
                             artist_kwargs=artist_kwargs)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-5C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_bar_plot-5C.png]]
@@ -1254,6 +1493,7 @@ api.taxa_abundance_bar_plot(qzv_file,
                             artist_kwargs=artist_kwargs)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-6C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_bar_plot-6C.png]]
@@ -1275,6 +1515,7 @@ api.taxa_abundance_bar_plot(qzv_file, ax=ax1, **kwargs)
 api.taxa_abundance_bar_plot(qzv_file, ax=ax2, artist_kwargs=artist_kwargs, **kwargs)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-7C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_bar_plot-7C.png]]
@@ -1299,6 +1540,7 @@ api.taxa_abundance_bar_plot(qzv_file, ax=ax4, artist_kwargs=artist_kwargs4, incl
 api.taxa_abundance_bar_plot(qzv_file, ax=ax5, artist_kwargs=artist_kwargs5, **kwargs)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-8C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_bar_plot-8C.png]]
@@ -1319,6 +1561,7 @@ api.taxa_abundance_bar_plot(qzv_file, ax=ax2, artist_kwargs=artist_kwargs2, **kw
 api.taxa_abundance_bar_plot(qzv_file, ax=ax3, artist_kwargs=artist_kwargs3, colors=['tab:blue', 'tab:orange', 'tab:gray'], **kwargs)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-9C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_bar_plot-9C.png]]
@@ -1335,6 +1578,8 @@ plt.tight_layout()
 ## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
+Help on function taxa_abundance_box_plot in module api:
+
 taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, level=1, by=None, ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, sample_names=None, csv_file=None, size=5, pseudocount=False, taxa_names=None, brief_xlabels=False, show_means=False, meanprops=None, show_others=True, sort_by_mean=True, artist_kwargs=None)
     This method creates a taxa abundance box plot.
 
@@ -1419,6 +1664,7 @@ qzv_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
 api.taxa_abundance_box_plot(qzv_file, level=2)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_box_plot-1C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_box_plot-1C.png]]
@@ -1441,6 +1687,7 @@ api.taxa_abundance_box_plot(qzv_file, ax=ax3, count=4, artist_kwargs=artist_kwar
 api.taxa_abundance_box_plot(qzv_file, ax=ax4, taxa_names=['k__Bacteria;p__Firmicutes', 'k__Bacteria;p__Proteobacteria'], artist_kwargs=artist_kwargs4, **kwargs)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_box_plot-2C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_box_plot-2C.png]]
@@ -1461,6 +1708,7 @@ api.taxa_abundance_box_plot(qzv_file,
                             artist_kwargs=artist_kwargs)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_box_plot-3C.png')
 ```
 
 [[images/Dokdo-API/taxa_abundance_box_plot-3C.png]]
@@ -1477,6 +1725,8 @@ plt.tight_layout()
 ## ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
+Help on function ancom_volcano_plot in module api:
+
 ancom_volcano_plot(ancom, ax=None, figsize=None, s=80, artist_kwargs=None)
     This method creates an ANCOM volcano plot.
 
@@ -1488,7 +1738,7 @@ ancom_volcano_plot(ancom, ax=None, figsize=None, s=80, artist_kwargs=None)
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
-    s : float, default: 80
+    s : float, default: 80.0
         Marker size.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
@@ -1511,6 +1761,7 @@ Below is a simple example.
 api.ancom_volcano_plot('data/moving-pictures-tutorial/ancom-subject.qzv', figsize=(8, 5))
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/ancom_volcano_plot-1C.png')
 ```
 
 [[images/Dokdo-API/ancom_volcano_plot-1C.png]]
@@ -1529,7 +1780,9 @@ plt.tight_layout()
 ## addsig <a name="addsig"></a>
 
 ```
-addsig(x1, x2, y, t='', h=1.0, lw=1.0, lc='black', tc='black', ax=None, figsize=None)
+Help on function addsig in module api:
+
+addsig(x1, x2, y, t='', h=1.0, lw=1.0, lc='black', tc='black', ax=None, figsize=None, fontsize=None)
     This method adds signifiance annotation between two groups in a box plot.
 
     Parameters
@@ -1554,12 +1807,13 @@ addsig(x1, x2, y, t='', h=1.0, lw=1.0, lc='black', tc='black', ax=None, figsize=
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
+    fontsize : float, optional
+        Sets the fontsize.
 
     Returns
     -------
     matplotlib.axes.Axes
         Returns the Axes object with the plot drawn onto it.
-
 ```
 
 Below is a simple example.
@@ -1574,6 +1828,7 @@ api.addsig(0, 1, 20, t='***', ax=ax)
 api.addsig(1, 2, 22, t='ns', ax=ax)
 
 plt.tight_layout()
+plt.savefig('images/Dokdo-API/addsig-1C.png')
 ```
 
 [[images/Dokdo-API/addsig-1C.png]]
@@ -1590,6 +1845,8 @@ plt.tight_layout()
 ## addpairs <a name="addpairs"></a>
 
 ```
+Help on function addpairs in module api:
+
 addpairs(taxon, csv_file, subject, category, group1, group2, p1=-0.2, p2=0.2, ax=None, figsize=None)
     This method adds lines between two groups in a plot generated by the
     taxa_abundance_box_plot() method.
@@ -1802,6 +2059,190 @@ ax = api.taxa_abundance_box_plot(qzv_file,
 plt.tight_layout()
 api.addpairs('k__Bacteria;p__Proteobacteria', 'output/Dokdo-API/addpairs.csv', 'days-since-experiment-start', 'body-site', 'left palm', 'right palm', ax=ax)
 api.addsig(-0.2, 0.2, 65, t='p-value = 0.0625', ax=ax)
+plt.savefig('images/Dokdo-API/addpairs-1C.png')
 ```
 
 [[images/Dokdo-API/addpairs-1C.png]]
+
+
+
+
+
+
+
+
+
+
+## addbiplot <a name="addbiplot"></a>
+
+```
+Help on function addbiplot in module api:
+
+addbiplot(pcoa_results, taxonomy=None, dim=2, scale=1.0, count=5, fontsize=None, name_type='feature', level=None, ax=None, figsize=None)
+    This methods adds arrows (i.e. features) to a PCoA scatter plot (both 2D
+    and 3D).
+
+    Parameters
+    ----------
+    pcoa_results : str or qiime2.Artifact
+        Artifact file or object corresponding to
+        PCoAResults % Properties('biplot').
+    taxonomy : str or qiime2.Artifact
+        Artifact file or object corresponding to FeatureData[Taxonomy].
+        Required if `name_type='taxon'` or `name_type='confidence'.
+    dim : [2, 3], default: 2
+        Dimension of the input scatter plot.
+    scale : float, default: 1.0
+        Scale for arrow length.
+    count : int, default: 5
+        Number of important features to be displayed.
+    fontsize : float or str, optional
+        Sets font size.
+    name_type : ['feature', 'taxon', 'confidence'], default: 'feature'
+        Determines the type of names displayed. Using 'taxon' and 'confidence'
+        requires taxonomy.
+    level : int, optional
+        Taxonomic rank to be displayed. Only use with `name_type='taxon'`.
+    ax : matplotlib.axes.Axes, optional
+        Axes object to draw the plot onto, otherwise uses the current Axes.
+    figsize : tuple, optional
+        Width, height in inches. Format: (float, float).
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        Returns the Axes object with the plot drawn onto it.
+
+    See Also
+    --------
+    ordinate
+    beta_2d_plot
+    beta_3d_plot
+```
+
+Below is a simple example.
+
+```
+table_file = 'data/moving-pictures-tutorial/table.qza'
+metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
+
+pcoa_results = api.ordinate(table_file, sampling_depth=0, biplot=True, number_of_dimensions=10)
+
+ax = api.beta_2d_plot(pcoa_results, hue='body-site', metadata=metadata_file, figsize=(8, 8), artist_kwargs=dict(show_legend=True))
+
+api.addbiplot(pcoa_results, ax=ax, count=3)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/addbiplot-1-20201217.png')
+```
+
+[[images/Dokdo-API/addbiplot-1-20201217.png]]
+
+We can also draw a 3D biplot.
+
+```
+ax = api.beta_3d_plot(pcoa_results, hue='body-site', metadata=metadata_file, figsize=(8, 8), artist_kwargs=dict(show_legend=True))
+
+api.addbiplot(pcoa_results, ax=ax, count=3, dim=3)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/addbiplot-2-20201217.png')
+```
+
+[[images/Dokdo-API/addbiplot-2-20201217.png]]
+
+Finally, we can display taxonomic classification instead of feature ID.
+
+```
+taxonomy_file = 'data/moving-pictures-tutorial/taxonomy.qza'
+
+ax = api.beta_3d_plot(pcoa_results, hue='body-site', metadata=metadata_file, figsize=(8, 8), artist_kwargs=dict(show_legend=True))
+
+api.addbiplot(pcoa_results, ax=ax, count=3, dim=3, taxonomy=taxonomy_file, name_type='taxon', level=6)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/addbiplot-3-20201217.png')
+```
+
+[[images/Dokdo-API/addbiplot-3-20201217.png]]
+
+
+
+
+
+
+
+
+
+
+## barplot <a name="barplot"></a>
+
+```
+Help on function barplot in module api:
+
+barplot(barplot_file, group, axis=0, figsize=(10, 10), level=1, count=0, items=None, by=None, label_columns=None, metadata=None, artist_kwargs=None, ylabel_fontsize=None, xaxis_repeated=False)
+    This method creates a grouped abundance bar plot.
+
+    Under the hood, this method essentially wraps the
+    `taxa_abundance_bar_plot` method.
+
+    Parameters
+    ----------
+    barplot_file : str or qiime2.Visualization
+        Visualization file or object from the q2-taxa plugin.
+    group : str
+        Metadata column.
+    axis : int, default : 0
+        By default, charts will be stacked vertically. Use 1 for horizontal
+        stacking.
+    figsize : tuple, default: (10, 10)
+        Width, height in inches. Format: (float, float).
+    level : int, default: 1
+        Taxonomic level at which the features should be collapsed.
+    count : int, default: 0
+        The number of taxa to display. When 0, display all.
+    items : list, optional
+        Specify the order of charts.
+    by : list, optional
+        Column name(s) to be used for sorting the samples. Using 'index' will
+        sort the samples by their name, in addition to other column name(s)
+        that may have been provided. If multiple items are provided, sorting
+        will occur by the order of the items.
+    label_columns : list, optional
+        The column names to be used as the x-axis labels.
+    metadata : str or qiime2.Metadata, optional
+        Metadata file or object.
+    artist_kwargs : dict, optional
+        Keyword arguments passed down to the _artist() method.
+    ylabel_fontsize : float or str, optional
+        Sets the y-axis label font size.
+    xaxis_repeated : bool, default: False
+        If true, remove all x-axis tick labels except for the bottom subplot.
+        Ignored if `axis=1`.
+
+    See Also
+    --------
+    taxa_abundance_bar_plot
+```
+
+Below is a simple example.
+
+```
+barplot_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
+
+api.barplot(barplot_file, 'body-site', axis=1, figsize=(10, 6), level=6, count=8)
+
+plt.savefig('images/Dokdo-API/barplot-1-20201217.png')
+```
+
+[[images/Dokdo-API/barplot-1-20201217.png]]
+
+We can draw the subplots vertically, which is particularly useful when the samples are matched.
+
+```
+api.barplot(barplot_file, 'body-site', axis=0, figsize=(8, 10), level=6, count=8, xaxis_repeated=True)
+
+plt.savefig('images/Dokdo-API/barplot-2-20201217.png')
+```
+
+[[images/Dokdo-API/barplot-2-20201217.png]]
