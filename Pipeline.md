@@ -7,6 +7,10 @@
     * [Total-Frequency-Based Filtering](#Total-Frequency-Based-Filtering)
     * [Taxonomy-Based Filtering](#Taxonomy-Based-Filtering)
     * [Summarize Filtered Table](#Summarize-Filtered-Table)
+* [Build Phylogenetic Tree](#Build-Phylogenetic-Tree)
+* [Create Rarefaction Curves](#Create-Rarefaction-Curves)
+* [Compute Core Metrics](#Compute-Core-Metrics)
+
 
 
 
@@ -184,4 +188,97 @@ Frequency per feature:
 0.50        387.0
 0.75       1163.5
 1.00    6576141.0
+```
+
+# Build Phylogenetic Tree <a name="Build-Phylogenetic-Tree"></a>
+
+We build a rooted phylogenetic tree from the filtered sequences.
+
+```
+qiime alignment mafft \
+--i-sequences filtered-rep-seqs.qza \
+--o-alignment aligned-rep-seqs.qza
+
+qiime alignment mask \
+--i-alignment aligned-rep-seqs.qza \
+--o-masked-alignment masked-aligned-rep-seqs.qza
+
+qiime phylogeny fasttree \
+--i-alignment masked-aligned-rep-seqs.qza \
+--o-tree unrooted-tree.qza
+
+qiime phylogeny midpoint-root \
+--i-tree unrooted-tree.qza \
+--o-rooted-tree rooted-tree.qza
+```
+
+To give:
+
+```
+Saved FeatureData[AlignedSequence] to: aligned-rep-seqs.qza
+aved FeatureData[AlignedSequence] to: masked-aligned-rep-seqs.qza
+Saved Phylogeny[Unrooted] to: unrooted-tree.qza
+Saved Phylogeny[Rooted] to: rooted-tree.qza
+```
+
+# Create Rarefaction Curves <a name="Create-Rarefaction-Curves"></a>
+
+```
+qiime diversity alpha-rarefaction \
+--i-table filtered-table.qza \
+--i-phylogeny rooted-tree.qza \
+--p-max-depth 2902 \
+--p-iterations 3 \
+--p-steps 100 \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization alpha-rarefaction-min.qzv
+
+qiime diversity alpha-rarefaction \
+--i-table filtered-table.qza \
+--i-phylogeny rooted-tree.qza \
+--p-max-depth 367878 \
+--p-iterations 3 \
+--p-steps 100 \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization alpha-rarefaction-max.qzv
+```
+
+To give:
+
+```
+Saved Visualization to: alpha-rarefaction-min.qzv
+Saved Visualization to: alpha-rarefaction-max.qzv
+```
+
+# Compute Core Metrics <a name="Compute-Core-Metrics"></a>
+
+```
+qiime diversity core-metrics-phylogenetic \
+--i-table filtered-table.qza \
+--i-phylogeny rooted-tree.qza \
+--p-sampling-depth 2902 \
+--m-metadata-file sample-metadata.tsv \
+--output-dir core-metrics-results
+```
+
+To give:
+
+```
+Saved FeatureTable[Frequency] to: core-metrics-results/rarefied_table.qza
+Saved SampleData[AlphaDiversity] to: core-metrics-results/faith_pd_vector.qza
+Saved SampleData[AlphaDiversity] to: core-metrics-results/observed_features_vector.qza
+Saved SampleData[AlphaDiversity] to: core-metrics-results/shannon_vector.qza
+Saved SampleData[AlphaDiversity] to: core-metrics-results/evenness_vector.qza
+Saved DistanceMatrix to: core-metrics-results/unweighted_unifrac_distance_matrix.qza
+Saved DistanceMatrix to: core-metrics-results/weighted_unifrac_distance_matrix.qza
+Saved DistanceMatrix to: core-metrics-results/jaccard_distance_matrix.qza
+Saved DistanceMatrix to: core-metrics-results/bray_curtis_distance_matrix.qza
+Saved PCoAResults to: core-metrics-results/unweighted_unifrac_pcoa_results.qza
+Saved PCoAResults to: core-metrics-results/weighted_unifrac_pcoa_results.qza
+Saved PCoAResults to: core-metrics-results/jaccard_pcoa_results.qza
+Saved PCoAResults to: core-metrics-results/bray_curtis_pcoa_results.qza
+Saved Visualization to: core-metrics-results/unweighted_unifrac_emperor.qzv
+Saved Visualization to: core-metrics-results/weighted_unifrac_emperor.qzv
+Saved Visualization to: core-metrics-results/jaccard_emperor.qzv
+Saved Visualization to: core-metrics-results/bray_curtis_emperor.qzv
 ```
