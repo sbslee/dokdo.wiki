@@ -2,9 +2,11 @@
 
 * [Introduction](#Introduction)
 * [Filter ASV Table](#Filter-ASV-Table)
+    * [Summarize Original Table](#Summarize-Original-Table)
     * [Contingency-Based Filtering](#Contingency-Based-Filtering)
     * [Total-Frequency-Based Filtering](#Total-Frequency-Based-Filtering)
     * [Taxonomy-Based Filtering](#Taxonomy-Based-Filtering)
+    * [Summarize Filtered Table](#Summarize-Filtered-Table)
 
 
 
@@ -20,6 +22,8 @@ This page describes my data processing/analysis pipeline.
 
 
 # Filter ASV Table <a name="Filter-ASV-Table"></a>
+
+## Summarize Original Table <a name="Summarize-Original-Table"></a>
 
 We need to find the range of ASV frequency.
 
@@ -137,4 +141,47 @@ To give:
 
 ```
 Saved FeatureTable[Frequency] to: filtered-table.qza
+```
+
+We filter the representative sequences one last time.
+
+```
+qiime feature-table filter-seqs \
+--i-data rep-seqs-s2-f10.qza \
+--i-table filtered-table.qza \
+--o-filtered-data filtered-rep-seqs.qza
+```
+
+To give:
+
+```
+Saved FeatureData[Sequence] to: filtered-rep-seqs.qza
+```
+
+## Summarize Filtered Table <a name="Summarize-Filtered-Table"></a>
+
+We need to find the range of ASV frequency.
+
+```
+python3 ~/dokdo/cli.py summarize filtered-table.qza
+```
+
+To give:
+
+```
+Number of samples: 338
+Number of features: 2583
+Total frequency: 21026677.0
+Frequency per sample:
+0.00      2902.00
+0.25     34001.25
+0.50     53299.00
+0.75     72941.00
+1.00    367878.00
+Frequency per feature:
+0.00         10.0
+0.25        124.0
+0.50        387.0
+0.75       1163.5
+1.00    6576141.0
 ```
