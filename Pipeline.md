@@ -2,6 +2,7 @@
 
 * [Introduction](#Introduction)
 * [Filter ASV Table](#Filter-ASV-Table)
+    * [Contingency-Based Filtering](#Contingency-Based-Filtering)
 
 
 
@@ -43,6 +44,8 @@ Frequency per feature:
 0.75        172.0
 1.00    6576141.0
 ```
+
+## Contingency-Based Filtering <a name="Contingency-Based-Filtering"></a>
 
 We filter out ASVs that are present only in a single sample.
 
