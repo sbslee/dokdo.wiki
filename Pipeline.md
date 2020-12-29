@@ -3,6 +3,8 @@
 * [Introduction](#Introduction)
 * [Filter ASV Table](#Filter-ASV-Table)
     * [Contingency-Based Filtering](#Contingency-Based-Filtering)
+    * [Total-Frequency-Based Filtering](#Total-Frequency-Based-Filtering)
+    * [Taxonomy-Based Filtering](#Taxonomy-Based-Filtering)
 
 
 
@@ -62,6 +64,8 @@ To give:
 Saved FeatureTable[Frequency] to: table-s2.qza
 ```
 
+## Total-Frequency-Based Filtering <a name="Total-Frequency-Based-Filtering"></a>
+
 We filter out ASVs with a total abundance (summed across all samples) of less than 10.
 
 ```
@@ -77,4 +81,60 @@ To give:
 Saved FeatureTable[Frequency] to: table-s2-f10.qza
 ```
 
+## Taxonomy-Based Filtering <a name="Taxonomy-Based-Filtering"></a>
+
 We filter the representative sequences according to the new ASV table.
+
+```
+qiime feature-table filter-seqs \
+--i-data rep-seqs.qza \
+--i-table table-s2-f10.qza \
+--o-filtered-data rep-seqs-s2-f10.qza
+```
+
+To give:
+
+```
+Saved FeatureData[Sequence] to: rep-seqs-s2-f10.qza
+```
+
+We assign taxonomy to the filtered sequences. This step takes the most computational resource; therefore, instead of running it locally, run it in a server. Make a shell script named `taxonomy.sh`. I usually use 40 nodes.
+
+```
+#!/bin/bash
+
+export LC_ALL=en_US.utf-8
+export LANG=en_US.utf-8
+
+qiime feature-classifier classify-sklearn \
+--i-classifier <path_to_classifier> \
+--i-reads rep-seqs-s2-f10.qza \
+--p-n-jobs 40 \
+--o-classification taxonomy.qza
+```
+
+```
+qsub -S /bin/sh -cwd -q biall.q -V -pe pePAC 45 taxonomy.sh
+```
+
+To give:
+
+```
+Your job 9505790 ("taxonomy.sh") has been submitted
+```
+
+We filter out ASVs that were annotated as either mitochondria or chloroplast.
+
+```
+qiime taxa filter-table \
+--i-table table-s2-f10.qza \
+--i-taxonomy taxonomy-c0.qza \
+--p-exclude mitochondria,chloroplast \
+--o-filtered-table filtered-table.qza
+```
+
+To give:
+
+```
+Saved FeatureTable[Frequency] to: filtered-table.qza
+```
