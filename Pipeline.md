@@ -11,6 +11,7 @@
 * [Create Rarefaction Curves](#Create-Rarefaction-Curves)
 * [Compute Core Metrics](#Compute-Core-Metrics)
 * [Compute Alpha Diversity](#Compute-Alpha-Diversity)
+* [Create Taxonomy Barplot](#Create-Taxonomy-Barplot)
 
 
 
@@ -310,4 +311,20 @@ To give:
 Saved Visualization to: core-metrics-results/faith_pd_group-significance.qzv
 Saved Visualization to: core-metrics-results/evenness_group-significance.qzv
 Saved Visualization to: core-metrics-results/shannon_group-significance.qzv
+```
+
+# Create Taxonomy Barplot <a name="Create-Taxonomy-Barplot"></a>
+
+```
+qiime taxa barplot \
+--i-table filtered-table.qza \
+--i-taxonomy taxonomy.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization taxa-bar-plots.qzv
+```
+
+To give:
+
+```
+Saved Visualization to: taxa-bar-plots.qzv
 ```
