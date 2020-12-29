@@ -9,3 +9,5 @@
 [QIIME 2 CLI](QIIME-2-CLI)
 
 [QIIME 2 API](QIIME-2-API)
+
+[Analysis Pipeline](Analysis-Pipeline)
