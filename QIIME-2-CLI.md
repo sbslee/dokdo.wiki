@@ -10,7 +10,7 @@
 * [Alpha Diversity](#Alpha-Diversity)
 * [Phylogenetic Tree](#Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
-    * [Identifier-Based Filtering](#Identifier-Based-Filtering)
+    * [Sample-ID-Based Filtering](#Sample-ID-Based-Filtering)
 * [Taxonomy Classifier](#Taxonomy-Classifier)
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Differential Abundance](#Differential-Abundance)
@@ -341,7 +341,7 @@ qiime feature-table filter-seqs \
 --o-filtered-data filtered-rep-seqs.qza
 ```
 
-## Identifier-Based Filtering <a name="Identifier-Based-Filtering"></a>
+## Sample-ID-Based Filtering <a name="Sample-ID-Based-Filtering"></a>
 
 ```
 echo SampleID > output/QIIME-2-CLI/samples-to-keep.tsv
