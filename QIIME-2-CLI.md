@@ -366,22 +366,36 @@ echo L1S8 >> output/QIIME-2-CLI/samples-to-remove.tsv
 qiime feature-table filter-samples \
 --i-table output/QIIME-2-CLI/sample-id-keep-table.qza \
 --m-metadata-file output/QIIME-2-CLI/samples-to-remove.tsv \
+--p-exclude-ids \
 --o-filtered-table output/QIIME-2-CLI/sample-id-remove-table.qza
 ```
 
 ## Feature-ID-Based Filtering <a name="Feature-ID-Based-Filtering"></a>
 
+The following will retain the features specified in a metadata file.
+
 ```
 echo FeatureID > output/QIIME-2-CLI/features-to-keep.tsv
 echo 4b5eeb300368260019c1fbc7a3c718fc >> output/QIIME-2-CLI/features-to-keep.tsv
 echo fe30ff0f71a38a39cf1717ec2be3a2fc >> output/QIIME-2-CLI/features-to-keep.tsv
-```
 
-```
 qiime feature-table filter-features \
 --i-table data/moving-pictures-tutorial/table.qza \
 --m-metadata-file output/QIIME-2-CLI/features-to-keep.tsv \
---o-filtered-table output/QIIME-2-CLI/feature-id-filtered-table.qza
+--o-filtered-table output/QIIME-2-CLI/feature-id-keep-table.qza
+```
+
+The following will remove the features specified in a metadata file.
+
+```
+echo FeatureID > output/QIIME-2-CLI/features-to-remove.tsv
+echo 4b5eeb300368260019c1fbc7a3c718fc >> output/QIIME-2-CLI/features-to-remove.tsv
+
+qiime feature-table filter-features \
+--i-table output/QIIME-2-CLI/feature-id-keep-table.qza \
+--m-metadata-file output/QIIME-2-CLI/features-to-remove.tsv \
+--p-exclude-ids \
+--o-filtered-table output/QIIME-2-CLI/feature-id-remove-table.qza
 ```
 
 Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a comprehensive QIIME2 tutorial related to filtering data.
