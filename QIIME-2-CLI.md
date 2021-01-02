@@ -344,17 +344,29 @@ qiime feature-table filter-seqs \
 
 ## Sample-ID-Based Filtering <a name="Sample-ID-Based-Filtering"></a>
 
+The following will retain the samples specified in a metadata file.
+
 ```
 echo SampleID > output/QIIME-2-CLI/samples-to-keep.tsv
 echo L1S8 >> output/QIIME-2-CLI/samples-to-keep.tsv
 echo L1S105 >> output/QIIME-2-CLI/samples-to-keep.tsv
-```
 
-```
 qiime feature-table filter-samples \
 --i-table data/moving-pictures-tutorial/table.qza \
 --m-metadata-file output/QIIME-2-CLI/samples-to-keep.tsv \
---o-filtered-table output/QIIME-2-CLI/sample-id-filtered-table.qza
+--o-filtered-table output/QIIME-2-CLI/sample-id-keep-table.qza
+```
+
+The following will remove the samples specified in a metadata file.
+
+```
+echo SampleID > output/QIIME-2-CLI/samples-to-remove.tsv
+echo L1S8 >> output/QIIME-2-CLI/samples-to-remove.tsv
+
+qiime feature-table filter-samples \
+--i-table output/QIIME-2-CLI/sample-id-keep-table.qza \
+--m-metadata-file output/QIIME-2-CLI/samples-to-remove.tsv \
+--o-filtered-table output/QIIME-2-CLI/sample-id-remove-table.qza
 ```
 
 ## Feature-ID-Based Filtering <a name="Feature-ID-Based-Filtering"></a>
@@ -371,8 +383,6 @@ qiime feature-table filter-features \
 --m-metadata-file output/QIIME-2-CLI/features-to-keep.tsv \
 --o-filtered-table output/QIIME-2-CLI/feature-id-filtered-table.qza
 ```
-
-TEST
 
 Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a comprehensive QIIME2 tutorial related to filtering data.
 
