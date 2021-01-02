@@ -11,6 +11,7 @@
 * [Phylogenetic Tree](#Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
     * [Sample-ID-Based Filtering](#Sample-ID-Based-Filtering)
+    * [Feature-ID-Based Filtering](#Feature-ID-Based-Filtering)
 * [Taxonomy Classifier](#Taxonomy-Classifier)
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Differential Abundance](#Differential-Abundance)
@@ -355,6 +356,23 @@ qiime feature-table filter-samples \
 --m-metadata-file output/QIIME-2-CLI/samples-to-keep.tsv \
 --o-filtered-table output/QIIME-2-CLI/sample-id-filtered-table.qza
 ```
+
+## Feature-ID-Based Filtering <a name="Feature-ID-Based-Filtering"></a>
+
+```
+echo FeatureID > output/QIIME-2-CLI/features-to-keep.tsv
+echo 4b5eeb300368260019c1fbc7a3c718fc >> output/QIIME-2-CLI/features-to-keep.tsv
+echo fe30ff0f71a38a39cf1717ec2be3a2fc >> output/QIIME-2-CLI/features-to-keep.tsv
+```
+
+```
+qiime feature-table filter-features \
+--i-table data/moving-pictures-tutorial/table.qza \
+--m-metadata-file output/QIIME-2-CLI/features-to-keep.tsv \
+--o-filtered-table output/QIIME-2-CLI/feature-id-filtered-table.qza
+```
+
+TEST
 
 Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a comprehensive QIIME2 tutorial related to filtering data.
 
