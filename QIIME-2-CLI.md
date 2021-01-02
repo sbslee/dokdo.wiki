@@ -10,6 +10,7 @@
 * [Alpha Diversity](#Alpha-Diversity)
 * [Phylogenetic Tree](#Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
+    * [Identifier-Based Filtering](#Identifier-Based-Filtering)
 * [Taxonomy Classifier](#Taxonomy-Classifier)
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Differential Abundance](#Differential-Abundance)
@@ -338,6 +339,21 @@ qiime feature-table filter-seqs \
 --i-data rep-seqs.qza \
 --i-table filtered-table.qza \
 --o-filtered-data filtered-rep-seqs.qza
+```
+
+## Identifier-Based Filtering <a name="Identifier-Based-Filtering"></a>
+
+```
+echo SampleID > output/QIIME-2-CLI/samples-to-keep.tsv
+echo L1S8 >> output/QIIME-2-CLI/samples-to-keep.tsv
+echo L1S105 >> output/QIIME-2-CLI/samples-to-keep.tsv
+```
+
+```
+qiime feature-table filter-samples \
+--i-table data/moving-pictures-tutorial/table.qza \
+--m-metadata-file output/QIIME-2-CLI/samples-to-keep.tsv \
+--o-filtered-table output/QIIME-2-CLI/sample-id-filtered-table.qza
 ```
 
 Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a comprehensive QIIME2 tutorial related to filtering data.
