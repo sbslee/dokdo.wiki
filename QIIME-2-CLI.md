@@ -272,9 +272,9 @@ q-value = adjusted p-value = p-value * (total number of hypotheses tested) / (ra
 
 # Phylogenetic Tree <a name="Phylogenetic-Tree"></a>
 
-Phylogenetic trees are important for many downstream analyses. We can construct a phylogenetic tree by following the four steps described below.
+Constructing a phylogenetic tree of observed features is crucial for many of the downstream analyses. We can easily build a phylogenetic tree by following the four steps described below.
 
-Step 1: Carry out multiple sequence alignment using the Mafft program. This step can take a long time if you have many features. Use `--p-n-threads` to speed up the process.
+Step 1: Carry out multiple sequence alignment using the Mafft program. This step can take a long time if you have many features; use `--p-n-threads` to speed up the process.
 
 ```
 qiime alignment mafft \
@@ -290,7 +290,7 @@ qiime alignment mask \
 --o-masked-alignment masked-aligned-rep-seqs.qza
 ```
 
-Step 3: Create the tree using the Fasttree program
+Step 3: Create the tree using the Fasttree program. This step can take a long time if you have many features; use `--p-n-threads` to speed up the process.
 
 ```
 qiime phylogeny fasttree \
