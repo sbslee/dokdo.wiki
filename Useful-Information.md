@@ -11,6 +11,7 @@
 * [Differential Abundance](#Differential-Abundance)
     * [Paired Testing](#Paired-Testing)
     * [ALDEx2](#ALDEx2)
+* [Common Contaminants and Negative Controls](#Common-Contaminants-and-Negative-Controls)
 
 
 
@@ -248,3 +249,18 @@ ADLEx2 is an unified platform for differential abundance analysis. It involves a
 <img src="images/Useful-Information/dirichlet-distribution.gif" height="50"/>
 
 > An uninformative prior of 1/2 is used to model the frequency of features with zero counts [28,29].
+
+
+
+
+
+
+
+
+
+
+# Common Contaminants and Negative Controls <a name="Common-Contaminants-and-Negative-Controls"></a>
+
+## Index Hopping <a name="Index-Hopping"></a>
+
+> It can occur 0%–10% of the sequenced data (Sinha et al. 2017a), depending on the used Illumina platform.
