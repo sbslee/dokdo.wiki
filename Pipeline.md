@@ -1,6 +1,7 @@
 # Table of Contents
 
 * [Introduction](#Introduction)
+* [Merge Sequencing Runs](#Merge-Sequencing-Runs)
 * [Filter ASV Table](#Filter-ASV-Table)
     * [Summarize Original Table](#Summarize-Original-Table)
     * [Contingency-Based Filtering](#Contingency-Based-Filtering)
@@ -25,6 +26,39 @@
 # Introduction <a name="Introduction"></a>
 
 This page describes my data processing/analysis pipeline.
+
+
+
+
+
+
+
+
+
+
+# Merge Sequencing Runs <a name="Merge-Sequencing-Runs"></a>
+
+```
+qiime feature-table merge \
+--i-tables table-1.qza \
+--i-tables table-2.qza \
+--i-tables table-3.qza \
+--o-merged-table table.qza
+
+qiime feature-table merge-seqs \
+--i-data rep-seqs-1.qza \
+--i-data rep-seqs-2.qza \
+--i-data rep-seqs-3.qza \
+--o-merged-data rep-seqs.qza
+```
+
+
+
+
+
+
+
+
 
 
 # Filter ASV Table <a name="Filter-ASV-Table"></a>
