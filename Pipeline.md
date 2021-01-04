@@ -38,6 +38,8 @@ This page describes my data processing/analysis pipeline.
 
 # Merge Sequencing Runs <a name="Merge-Sequencing-Runs"></a>
 
+If there were multiple sequencing runs, we can merge the data:
+
 ```
 qiime feature-table merge \
 --i-tables table-1.qza \
@@ -52,7 +54,12 @@ qiime feature-table merge-seqs \
 --o-merged-data rep-seqs.qza
 ```
 
+To give:
 
+```
+Saved FeatureTable[Frequency] to: table.qza
+Saved FeatureData[Sequence] to: rep-seqs.qza
+```
 
 
 
@@ -232,7 +239,7 @@ We build a rooted phylogenetic tree from the filtered sequences.
 
 ```
 qiime alignment mafft \
---i-sequences filtered-rep-seqs.qza \
+--i-sequences rep-seqs.qza \
 --o-alignment aligned-rep-seqs.qza
 
 qiime alignment mask \
