@@ -181,23 +181,15 @@ The net result is that each read is denoised by replacing it with the central se
 
 # RuntimeError by Click in Non-US Server <a name="RuntimeError-by-Click-in-Non-US-Server"></a>
 
-If you are running QIIME 2 in a non-US server -- like I do in South Korea -- there is a high chance you will encounter `RuntimeError` by the [Click](https://click.palletsprojects.com/en/7.x/) package when you try to submit a job to the Sun Grid Engine (SGE) with `qsub`. This is apparently caused by some of the language issues.
-
-
-Note that the issue only appears if you are running QIIME 2 commands in SGE instead of the interactive shell. The issue can be overcome by adding `export LC_ALL=en_US.utf-8` and `export LANG=en_US.utf-8` in your script.
+If you are running QIIME 2 in a non-US server -- like I do in South Korea -- there is a high chance you will encounter `RuntimeError` by the [Click](https://click.palletsprojects.com/en/7.x/) package when you try to submit a job to the Sun Grid Engine (SGE) with `qsub`. QIIME 2 uses the package to create its CLI, and the error is usually caused because the non-US server's locale environment is not compatible with Click (i.e. language issues). Note that this error only appears if you are running QIIME 2 commands in SGE instead of the interactive shell. The error can be avoided by adding `export LC_ALL=en_US.utf-8` and `export LANG=en_US.utf-8` in your script. Here's an example template (`qsubme.sh`):
 
 ```
-$ cat classify.sh
 #!/bin/bash
 
 export LC_ALL=en_US.utf-8
 export LANG=en_US.utf-8
 
-qiime feature-classifier classify-sklearn \
---i-classifier /home/sbslee/microbiome/qiime2/classifiers/silva-138-99-nb-classifier.qza \
---i-reads filtered-rep-seqs.qza \
---p-n-jobs 20 \
---o-classification taxonomy.qza
+Your QIIME 2 command...
 ```
 
 Click [here](https://forum.qiime2.org/t/runtimeerror-click-will-abort-further-execution-because-python-3-was-configured-to-use-ascii-as-encoding-for-the-environment/7460) to see a relevant post in the QIIME 2 Forum.
