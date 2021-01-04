@@ -12,7 +12,8 @@
     * [Paired Testing](#Paired-Testing)
     * [ALDEx2](#ALDEx2)
 * [Common Contaminants and Negative Controls](#Common-Contaminants-and-Negative-Controls)
-
+    * [Index Hopping](#Index-Hopping)
+    * [Removing Contaminants](#Removing-Contaminants)
 
 
 
@@ -268,3 +269,17 @@ According to Hornung et al. (PMID: 30997495):
 > It can occur 0%–10% of the sequenced data (Sinha et al. 2017a), depending on the used Illumina platform.
 
 > In practice, the negative controls might contain exactly the same profile as the sequenced samples. In these cases it is impossible to distinguish between true contamination and index hopping, making the controls (negative as well as positive) potentially useless.
+
+## Removing Contaminants <a name="Removing-Contaminants"></a>
+
+According to Karstens et al. (PMID: 31164452):
+
+1. Identify and remove sequences that have been previously identified as contaminants in published databases or reference lists.
+
+2. Apply an abundance filter to remove all sequences that are below a defined relative abundance threshold.
+
+3. Remove sequences that are present in a negative-control sample.
+
+4. Identify bacterial sequences that have an inverse correlation with bacterial DNA concentration after 16S rRNA library preparation.
+
+5. Use a Bayesian approach implemented in SourceTracker (21) to predict the proportion of an experimental sample that arose from a defined contaminant source.
