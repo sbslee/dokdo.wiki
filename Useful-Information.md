@@ -263,4 +263,8 @@ ADLEx2 is an unified platform for differential abundance analysis. It involves a
 
 ## Index Hopping <a name="Index-Hopping"></a>
 
+According to Hornung et al. (PMID: 30997495):
+
 > It can occur 0%–10% of the sequenced data (Sinha et al. 2017a), depending on the used Illumina platform.
+
+> In practice, the negative controls might contain exactly the same profile as the sequenced samples. In these cases it is impossible to distinguish between true contamination and index hopping, making the controls (negative as well as positive) potentially useless.
