@@ -7,7 +7,7 @@
     * [UniFrac Distance](#UniFrac-Distance)
     * [Does PCoA Generate Loadings?](#Does-PCoA-Generate-Loadings?)
 * [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
-* [RuntimeError by Click in Sun Grid Engine](#RuntimeError-by-Click-in-Sun-Grid-Engine)
+* [RuntimeError by Click in Non-US Server](#RuntimeError-by-Click-in-Non-US-Server)
 * [Differential Abundance](#Differential-Abundance)
     * [Paired Testing](#Paired-Testing)
     * [ALDEx2](#ALDEx2)
@@ -179,9 +179,12 @@ The net result is that each read is denoised by replacing it with the central se
 
 
 
-# RuntimeError by Click in Sun Grid Engine <a name="RuntimeError-by-Click-in-Sun-Grid-Engine"></a>
+# RuntimeError by Click in Non-US Server <a name="RuntimeError-by-Click-in-Non-US-Server"></a>
 
-If you are running QIIME 2 in a non-US server -- like I do in South Korea -- there is a high chance you will encounter `RuntimeError` by the [Click](https://click.palletsprojects.com/en/7.x/) package when you try to submit a job to the Sun Grid Engine (SGE) with `qsub`. Note that the issue only appears if you are running QIIME 2 commands in SGE instead of the interactive shell. The issue can be overcome by adding `export LC_ALL=en_US.utf-8` and `export LANG=en_US.utf-8` in your script.
+If you are running QIIME 2 in a non-US server -- like I do in South Korea -- there is a high chance you will encounter `RuntimeError` by the [Click](https://click.palletsprojects.com/en/7.x/) package when you try to submit a job to the Sun Grid Engine (SGE) with `qsub`. This is apparently caused by some of the language issues.
+
+
+Note that the issue only appears if you are running QIIME 2 commands in SGE instead of the interactive shell. The issue can be overcome by adding `export LC_ALL=en_US.utf-8` and `export LANG=en_US.utf-8` in your script.
 
 ```
 $ cat classify.sh
