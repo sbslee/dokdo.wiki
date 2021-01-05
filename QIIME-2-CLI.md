@@ -389,13 +389,13 @@ qiime feature-table filter-features \
 
 ## Contingency-Based Filtering <a name="Contingency-Based-Filtering"></a>
 
-Filter out the ASVs that show up in only one sample.
+To filter out features that show up in only one sample:
 
 ```
 qiime feature-table filter-features \
 --i-table table.qza \
 --p-min-samples 2 \
---o-filtered-table table-s2.qza
+--o-filtered-table filtered-table.qza
 ```
 
 To filter for samples whose `body-site` is either `left palm` or `right palm`:
