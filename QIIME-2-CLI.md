@@ -12,6 +12,9 @@
 * [Filtering Data](#Filtering-Data)
     * [Sample-ID-Based Filtering](#Sample-ID-Based-Filtering)
     * [Feature-ID-Based Filtering](#Feature-ID-Based-Filtering)
+    * [Contingency-Based Filtering](#Contingency-Based-Filtering)
+    * [Total-Frequency-Based Filtering](#Total-Frequency-Based-Filtering)
+    * [Taxonomy-Based Filtering](#Taxonomy-Based-Filtering)
 * [Taxonomy Classifier](#Taxonomy-Classifier)
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Differential Abundance](#Differential-Abundance)
@@ -320,20 +323,6 @@ qiime phylogeny midpoint-root \
 In QIIME 2, we can perform filtering on ASV tables, sequences, and even distance matrices.
 
 ```
-# Filter out the ASVs that show up in only one sample.
-
-qiime feature-table filter-features \
---i-table table.qza \
---p-min-samples 2 \
---o-filtered-table filtered-table.qza
-
-# Filter out the ASVs with a total abundance of less than 10.
-
-qiime feature-table filter-features \
---i-table table.qza \
---p-min-frequency 10 \
---o-filtered-table filtered-table.qza
-
 # Filter sequences based on an already filtered ASV table.
 
 qiime feature-table filter-seqs \
@@ -398,9 +387,49 @@ qiime feature-table filter-features \
 --o-filtered-table output/QIIME-2-CLI/feature-id-remove-table.qza
 ```
 
+## Contingency-Based Filtering <a name="Contingency-Based-Filtering"></a>
+
+Filter out the ASVs that show up in only one sample.
+
+```
+qiime feature-table filter-features \
+--i-table table.qza \
+--p-min-samples 2 \
+--o-filtered-table table-s2.qza
+```
+
+To filter for samples whose `body-site` is either `left palm` or `right palm`:
+
+```
+qiime feature-table filter-samples \
+--i-table table.qza \
+--m-metadata-file sample-metadata.tsv \
+--p-where "[body-site] IN ('left palm', 'right palm')" \
+--o-filtered-table filtered-table.qza
+```
+
+## Total-Frequency-Based Filtering <a name="Total-Frequency-Based-Filtering"></a>
+
+We filter out ASVs with a total abundance (summed across all samples) of less than 10.
+
+```
+qiime feature-table filter-features \
+--i-table table-s2.qza \
+--p-min-frequency 10 \
+--o-filtered-table table-s2-f10.qza
+```
+
+## Taxonomy-Based Filtering <a name="Taxonomy-Based-Filtering"></a>
+
 Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a comprehensive QIIME2 tutorial related to filtering data.
 
-
+```
+qiime taxa filter-table \
+--i-table table-s2-f10.qza \
+--i-taxonomy taxonomy-c0.qza \
+--p-exclude mitochondria,chloroplast \
+--o-filtered-table filtered-table.qza
+```
 
 
 
