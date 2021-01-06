@@ -298,6 +298,11 @@ Important note from the authors of decontam:
 
 The prevalence-based method works in the following way:
 
-> For each sequence feature, a chi-square statistic on the 2 × 2 presence-absence table in true samples and negative controls is computed, and a score statistic P is de- fined as the tail probability of the chi-square distribution at that value.
+> For each sequence feature, a chi-square statistic on the 2 × 2 presence-absence table in true samples and negative controls is computed, and a score statistic P is defined as the tail probability of the chi-square distribution at that value.
+
+| Word | Description | Description | Description |
+| --- | --- | --- | --- |
+| FUCs | Frequently used commands. | Frequently used commands. | Frequently used commands. |
+| SGE | Sun Grid Engine. | Sun Grid Engine. | Sun Grid Engine. |
 
 Reference: Simple statistical identification and removal of contaminant sequences in marker-gene and metagenomics data (PMID: 30558668)
