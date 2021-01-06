@@ -2,7 +2,6 @@
 * [Introduction](#Introduction)
 * [Getting Started](#Getting-Started)
 * [Package Purpose](#Package-Purpose)
-* [Package Name](#Package-Name)
 * [Replicating the Examples](#Replicating-the-Examples)
 
 
