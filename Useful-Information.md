@@ -287,12 +287,17 @@ Decontam provides two methods for contaminant identification: 1) frequency-based
 The frequency-based method assumes in the limit S >> C,
 
 Fc = C/(C + S) ~ 1/T
+
 Fs = S/(C + S) ~ 1
 
-> For each sequence feature, two models are compared: a contaminant model, in which expected frequency varies inversely with total DNA concentration, and a non-contaminant model, in which expected frequency is independent of total DNA concentration. 
+> For each sequence feature, two models are compared: a contaminant model, in which expected frequency varies inversely with total DNA concentration, and a non-contaminant model, in which expected frequency is independent of total DNA concentration.
 
 Important note from the authors of decontam:
 
 > Frequency-based contaminant identification is not recommended for extremely low-biomass samples (C~S or C > S) because the simple approximations we are making for the dependence of contaminant frequency on total DNA concentration break down when contaminants comprise a large fraction of sequencing reads.
 
-The prevalence-based method assumes
+The prevalence-based method works in the following way:
+
+> For each sequence feature, a chi-square statistic on the 2 × 2 presence-absence table in true samples and negative controls is computed, and a score statistic P is de- fined as the tail probability of the chi-square distribution at that value.
+
+Reference: Simple statistical identification and removal of contaminant sequences in marker-gene and metagenomics data (PMID: 30558668)
