@@ -53,7 +53,7 @@ Alternatively, you can use [Anaconda Navigator](https://docs.anaconda.com/anacon
 
 # Package Purpose <a name="Package-Purpose"></a>
 
-QIIME 2 is one of the most well-documented and easy-to-use tools I have ever worked with. I also love the QIIME 2 community which is supportive and respectful to one another. If you haven't visited [QIIME 2 Forum](https://forum.qiime2.org/) yet, I strongly invite you to go there and explore the endless abyss of microbiome-analysis knowledge! You will also find me and my posts there. There is no doubt that QIIME 2 is superb for beginners to get started with microbiome bioinformatics. That being said, I wrote the Dokdo package for advanced QIIME 2 users to:
+QIIME 2 is one of the most well-documented and easy-to-use tools I have ever worked with. There is no doubt that QIIME 2 is superb for beginners to get started with microbiome bioinformatics. I also love the QIIME 2 community which is supportive and respectful to one another. If you haven't visited [QIIME 2 Forum](https://forum.qiime2.org/) yet, I strongly invite you to go there and explore the endless abyss of microbiome-analysis knowledge! You will also find me and my posts there. That being said, I wrote the Dokdo package to:
 
 1. Make publication-quality figures with [Jupyter Notebook](https://jupyter.org/) using the output files from QIIME 2<sup>*</sup>.
 2. Perform secondary analyses that are not supported by QIIME 2 or its existing plugins.
