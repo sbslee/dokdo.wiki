@@ -75,7 +75,7 @@ That being said, I wrote the Dokdo package for advanced QIIME 2 users to:
 
 # Replicating the Examples <a name="Replicating-the-Examples"></a>
 
-If you wish to replicate the examples, simply clone the Wiki repository. There, you will find the all codes and datasets used for the examples. Note that the datasets were downloaded from publicly available QIIME 2 tutorials, including [Moving Pictures](https://docs.qiime2.org/2020.8/tutorials/moving-pictures/) and [Atacama soil microbiome](https://docs.qiime2.org/2020.8/tutorials/atacama-soils/).
+If you wish to replicate the examples, simply clone the Wiki repository where you will find the all code and datasets. Note that some of the datasets were downloaded from publicly available QIIME 2 tutorials, including [Moving Pictures](https://docs.qiime2.org/2020.8/tutorials/moving-pictures/) and [Atacama soil microbiome](https://docs.qiime2.org/2020.8/tutorials/atacama-soils/).
 
 ```
 $ git clone https://github.com/sbslee/dokdo.wiki
