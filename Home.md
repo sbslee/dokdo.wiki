@@ -38,7 +38,7 @@ $ git clone https://github.com/sbslee/dokdo
 Dokdo is built with the QIIME 2 API, so it must be run in an environment where QIIME 2 is already installed. For example, if you use the [Anaconda](https://www.anaconda.com/) distribution, activate your conda environment with QIIME 2 before using Dokdo. This can be done in Terminal with the following:
 
 ```
-$ conda activate <environment_name>
+$ conda activate <your_environment_name>
 ```
 
 Alternatively, you can use [Anaconda Navigator](https://docs.anaconda.com/anaconda/navigator/) which is the desktop graphical user interface (GUI) for Anaconda: Anaconda Navigator > Environments > Your Environment Name > Open with Jupyter Notebook.
@@ -74,22 +74,9 @@ That being said, I wrote the Dokdo package for advanced QIIME 2 users to:
 
 
 
-# Package Name <a name="Package-Name"></a>
-
-If you have never heard of the word 'Dokdo', it is the name of a beautiful small [island](https://dokdo.mofa.go.kr/eng/) of South Korea, located in East Sea. For some reason, I have always liked the word 'Dokdo', and I decided to use it to name the package because I got lazy.
-
-
-
-
-
-
-
-
-
-
 # Replicating the Examples <a name="Replicating-the-Examples"></a>
 
-If you wish to replicate the examples in this page, simply clone the Wiki repository. There, you will find the codes and datasets for replicating the examples. Note that the datasets were downloaded from publicly available QIIME 2 tutorials, including [Moving Pictures](https://docs.qiime2.org/2020.8/tutorials/moving-pictures/) and [Atacama soil microbiome](https://docs.qiime2.org/2020.8/tutorials/atacama-soils/).
+If you wish to replicate the examples, simply clone the Wiki repository. There, you will find the all codes and datasets used for the examples. Note that the datasets were downloaded from publicly available QIIME 2 tutorials, including [Moving Pictures](https://docs.qiime2.org/2020.8/tutorials/moving-pictures/) and [Atacama soil microbiome](https://docs.qiime2.org/2020.8/tutorials/atacama-soils/).
 
 ```
 $ git clone https://github.com/sbslee/dokdo.wiki
