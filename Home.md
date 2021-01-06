@@ -20,9 +20,7 @@
 
 Welcome to the Wiki page for Dokdo!
 
-Dokdo is a lightweight Python package for microbiome sequencing analysis, which can be used as a command line tool and as a Python module. Dokdo is designed to be used with [QIIME 2](https://qiime2.org/), a powerful community-developed platform for microbiome bioinformatics.
-
-Similar to QIIME 2, Dokdo can also be used with both command line interface (CLI) and application programming interface (API). Visit the [Dokdo CLI](Dokdo-CLI) and [Dokdo API](Dokdo-API) pages in the sidebar for more details. You can also click the [QIIME 2 CLI](QIIME-2-CLI) and [QIIME 2 API](QIIME-2-API) pages for my explanation of the commonly used QIIME 2 utilities. The [Useful Information](Useful-Information) page contains some of the most basic concepts in microbiome bioinformatics, which could be informative for beginners.
+Dokdo is a super lightweight Python package for microbiome sequencing analysis, which can be used as a command line tool and as a Python module. Dokdo is designed to be used with [QIIME 2](https://qiime2.org/), a powerful community-developed platform for microbiome bioinformatics. Similar to QIIME 2, Dokdo can  be used with both command line interface (CLI) and application programming interface (API). Visit the [Dokdo CLI](Dokdo-CLI) and [Dokdo API](Dokdo-API) pages in the sidebar for more details. You can also click the [QIIME 2 CLI](QIIME-2-CLI) and [QIIME 2 API](QIIME-2-API) pages for my explanation of commonly used QIIME 2 utilities. The [Useful Information](Useful-Information) page contains some of the most basic concepts in microbiome bioinformatics, which could be informative for beginners. Finally, the [Pipeline](Pipeline) page layouts a sequence of QIIME 2 and Dokdo utilities that I use to process and analyze data from the 16S rRNA amplicon sequencing.
 
 
 
@@ -104,12 +102,3 @@ If you wish to replicate the examples in this page, simply clone the Wiki reposi
 ```
 $ git clone https://github.com/sbslee/dokdo.wiki
 ```
-
-
-
-
-
-
-
-
-
