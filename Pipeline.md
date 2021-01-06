@@ -266,6 +266,8 @@ Saved Phylogeny[Rooted] to: rooted-tree.qza
 
 # Create Rarefaction Curves <a name="Create-Rarefaction-Curves"></a>
 
+I usually perform two separate rarefactions, one with the minimum sample frequency and another with the maximum. The former is useful for checking whether all samples are sufficiently sequenced (i.e. whether the lines hit the plateau), while the latter is useful for seeing the global trend of sample depth.
+
 ```
 qiime diversity alpha-rarefaction \
 --i-table filtered-table.qza \
