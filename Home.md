@@ -55,12 +55,15 @@ Alternatively, you can use [Anaconda Navigator](https://docs.anaconda.com/anacon
 
 QIIME 2 is one of the most well-documented and easy-to-use tools I have ever worked with. There is no doubt that QIIME 2 is superb for beginners to get started with microbiome bioinformatics. I also love the QIIME 2 community which is supportive and respectful to one another. If you haven't visited [QIIME 2 Forum](https://forum.qiime2.org/) yet, I strongly invite you to go there and explore the endless abyss of microbiome-analysis knowledge! You will also find me and my posts there. That being said, I wrote the Dokdo package to:
 
-1. Make publication-quality figures with [Jupyter Notebook](https://jupyter.org/) using the output files from QIIME 2<sup>*</sup>.
-2. Perform secondary analyses that are not supported by QIIME 2 or its existing plugins.
-3. Create input files for QIIME 2 (e.g. a manifest file or a sample-metadata file).
-4. Create convenience or pipeline commands that combine several QIIME 2 methods.
+1. **Make publication-quality figures with [Jupyter Notebook](https://jupyter.org/) using the output files from QIIME 2.** Note that QIIME 2 already provides ways to create high-quality figures with visualization data files (.qzv files). Those files are excellent at allowing the user to interactively explore the data; however, they are not optimized for presentation (e.g. PowerPoint or publication) due to the lack of options to control various aspects of a figure (size, legend, title, labels, etc.). Moreover, once created, those visualization files cannot be modified to, for example, make a subset of the samples (e.g. a taxonomic bar plot). Therefore, the user would have to go way back to perform sample filtration, redo the analysis, and create a new visualization file again, which can be burdensome and time-consuming. Finally, some visualization files simply do not support the user to download a given figure, only allowing the user to interactively explore the data (e.g. an alpha rarefaction plot). With the Dokdo API, the user can directly manipulate a given visualization file to make necessary figures.
 
-<sup>*</sup>Note that QIIME 2 already provides ways to create high-quality figures with visualization data files (.qzv files). Those files are excellent at allowing the user to interactively explore the data; however, they are not optimized for presentation (e.g. PowerPoint or publication) due to the lack of options to control various aspects of a figure (size, legend, title, labels, etc.). Moreover, once created, those visualization files cannot be modified to, for example, make a subset of the samples (e.g. a taxonomic bar plot). Therefore, the user would have to go way back to perform sample filtration, redo the analysis, and create a new visualization file again, which can be burdensome and time-consuming. Finally, some visualization files simply do not support the user to download a given figure, only allowing the user to interactively explore the data (e.g. an alpha rarefaction plot). With the Dokdo API, the user can directly manipulate a given visualization file to make necessary figures.
+2. **Perform secondary analyses that are not supported by QIIME 2 or its existing plugins.**
+
+3. **Create input files for QIIME 2 (e.g. a manifest file or a sample-metadata file).**
+
+4. **Create convenience or pipeline commands that combine several QIIME 2 methods.**
+
+
 
 
 
