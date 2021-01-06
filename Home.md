@@ -1,8 +1,6 @@
 # Table of Contents
 * [Introduction](#Introduction)
-* [Requirements](#Requirements)
-    * [Dokdo Installation](#Dokdo-Installation)
-    * [QIIME 2 Environment](#QIIME-2-Environment)
+* [Getting Started](#Getting-Started)
 * [Package Purpose](#Package-Purpose)
 * [Package Name](#Package-Name)
 * [Replicating the Examples](#Replicating-the-Examples)
@@ -29,9 +27,7 @@ Welcome to the Wiki page for Dokdo! Dokdo is a super lightweight Python package 
 
 
 
-# Requirements <a name="Requirements"></a>
-
-## Dokdo Installation <a name="Dokdo-Installation"></a>
+# Getting Started <a name="Getting-Started"></a>
 
 No installation is necessary. Simply clone the Dokdo repository and off you go!
 
@@ -39,15 +35,13 @@ No installation is necessary. Simply clone the Dokdo repository and off you go!
 $ git clone https://github.com/sbslee/dokdo
 ```
 
-## QIIME 2 Environment <a name="QIIME-2-Environment"></a>
-
-Since Dokdo is built with the QIIME 2 API, it must be run in an environment where QIIME 2 is already installed. If you are using the [Anaconda](https://www.anaconda.com/) distribution, for example, activate your conda environment with QIIME 2 before using Dokdo. This can be done in Terminal with the following command.
+Dokdo is built with the QIIME 2 API, so it must be run in an environment where QIIME 2 is already installed. For example, if you use the [Anaconda](https://www.anaconda.com/) distribution, activate your conda environment with QIIME 2 before using Dokdo. This can be done in Terminal with the following:
 
 ```
 $ conda activate <environment_name>
 ```
 
-Alternatively, you can use [Anaconda Navigator](https://docs.anaconda.com/anaconda/navigator/) which is the desktop graphical user interface (GUI) for Anaconda: `Anaconda Navigator` > `Environments` > `<environment_name>` > `Open with Jupyter Notebook`.
+Alternatively, you can use [Anaconda Navigator](https://docs.anaconda.com/anaconda/navigator/) which is the desktop graphical user interface (GUI) for Anaconda: Anaconda Navigator > Environments > Your Environment Name > Open with Jupyter Notebook.
 
 
 
