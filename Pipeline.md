@@ -37,6 +37,8 @@ This page describes my pipeline for processing and analyzing data from the 16S r
 
 # Directory Structure <a name="Directory-Structure"></a>
 
+Below figure displays my typical directory structure **after** the pipeline is run. Note that for this toy example, I only have two sequencing runs, but you can easily modify the structure to accommodate a scenario where there are more than two runs. 
+
 ```
 Project
  |__FASTQ
