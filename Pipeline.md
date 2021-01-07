@@ -26,7 +26,7 @@
 
 # Introduction <a name="Introduction"></a>
 
-This page describes my data processing/analysis pipeline.
+This page describes my pipeline for processing and analyzing data from the 16S rRNA amplicon sequencing with paired-end reads.
 
 
 
@@ -104,6 +104,9 @@ Project
      |__Taxa_Barplots
      ...
 ```
+
+
+
 
 
 
