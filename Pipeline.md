@@ -2,7 +2,7 @@
 
 * [Introduction](#Introduction)
 * [Directory Structure](#Directory-Structure)
-* [Merge Sequencing Runs](#Merge-Sequencing-Runs)
+    1. [Step 1. Merge Sequencing Runs](#Merge-Sequencing-Runs)
 * [Filter ASV Table](#Filter-ASV-Table)
     * [Summarize Original Table](#Summarize-Original-Table)
     * [Contingency-Based Filtering](#Contingency-Based-Filtering)
