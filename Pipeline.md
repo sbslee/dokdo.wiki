@@ -26,7 +26,11 @@
 
 # Introduction <a name="Introduction"></a>
 
-This page describes my pipeline for processing and analyzing data from the 16S rRNA amplicon sequencing with paired-end reads.
+This page describes my pipeline for processing and analyzing data from the 16S rRNA amplicon sequencing.
+
+Obviously, the pipeline will not be suitable for everyone, so I highly recommend that you first go through the checklist below and make sure you check all the boxes before proceeding.
+
+- [ ] My data contain paired-end reads.
 
 
 
