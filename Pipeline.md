@@ -27,6 +27,8 @@ This page describes my pipeline for processing and analyzing data from the 16S r
 - [ ] Sequencing data are paired-end reads.
 - [ ] Paired reads have "enough" overlaps.
 
+Throughout the page, you may see many Dokdo and QIIME 2 actions that you are not familiar with. Even though I will try to provide a brief explanation for each of the actions, if you want more detailed explanation, please refer to the appropriate page(s) in the Wiki page (e.g. [QIIME 2 CLI](QIIME-2-CLI)).
+
 
 
 
@@ -130,28 +132,37 @@ I use Illumina's `bcl2fastq` software to demultiplex the sequencing data.
 
 # Step 2. Merge Sequencing Runs <a name="Merge-Sequencing-Runs"></a>
 
-If there were multiple sequencing runs, we can merge the data:
+**Note: This step can be skipped if there was only one sequencing run.**
+
+We can merge multiple feature tables with the following:
 
 ```
 qiime feature-table merge \
---i-tables table-1.qza \
---i-tables table-2.qza \
---i-tables table-3.qza \
---o-merged-table table.qza
+--i-tables table-run1.qza \
+--i-tables table-run2.qza \
+--i-tables table-run3.qza \
+--o-merged-table table-merged.qza
+'''
 
+'''
+Saved FeatureTable[Frequency] to: table-merged.qza
+```
+
+We can also merge multiple representative sequences with the following:
+
+```
 qiime feature-table merge-seqs \
---i-data rep-seqs-1.qza \
---i-data rep-seqs-2.qza \
---i-data rep-seqs-3.qza \
---o-merged-data rep-seqs.qza
+--i-data rep-seqs-run1.qza \
+--i-data rep-seqs-run2.qza \
+--i-data rep-seqs-run3.qza \
+--o-merged-data rep-seqs-merged.qza
+'''
+
+'''
+Saved FeatureData[Sequence] to: rep-seqs-merged.qza
 ```
 
-To give:
 
-```
-Saved FeatureTable[Frequency] to: table.qza
-Saved FeatureData[Sequence] to: rep-seqs.qza
-```
 
 
 
