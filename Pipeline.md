@@ -37,7 +37,7 @@ This page describes my data processing/analysis pipeline.
 
 
 
-# Introduction <a name="Directory-Structure"></a>
+# Directory Structure <a name="Directory-Structure"></a>
 
 ```
 Project
@@ -64,6 +64,14 @@ Project
  |   |__denoising-stats-run2.qza
  |   |__demux-run1.qzv
  |   |__demux-run2.qzv
+ |   |__table-merged.qza
+ |   |__rep-seqs-merged.qza
+ |   |__sample-metadata.tsv
+ |   |__core-metrics-results
+ |   |__aligned-rep-seqs.qza
+ |   |__masked-aligned-rep-seqs.qza
+ |   |__unrooted-tree.qza
+ |   |__rooted-tree.qza
  |__Analysis
 ```
 
