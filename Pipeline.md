@@ -1,6 +1,7 @@
 # Table of Contents
 
 * [Introduction](#Introduction)
+* [Directory Structure](#Directory-Structure)
 * [Merge Sequencing Runs](#Merge-Sequencing-Runs)
 * [Filter ASV Table](#Filter-ASV-Table)
     * [Summarize Original Table](#Summarize-Original-Table)
@@ -29,6 +30,40 @@ This page describes my data processing/analysis pipeline.
 
 
 
+
+
+
+
+
+
+
+# Introduction <a name="Directory-Structure"></a>
+
+```
+Project
+ |__FASTQ
+ |   |__Run1
+ |   |   |__sample_S1_R1_001.fastq.gz
+ |   |   |__sample_S1_R2_001.fastq.gz
+ |   |   ...
+ |   |__Run2
+ |   |   |__sample_S1_R1_001.fastq.gz
+ |   |   |__sample_S1_R2_001.fastq.gz
+ |   |   ...
+ |   |__Run3
+ |   |   |__sample_S1_R1_001.fastq.gz
+ |   |   |__sample_S1_R2_001.fastq.gz
+ |   |   ...
+ |__Demux_Data
+ |   |__manifest-file-run1.tsv
+ |   |__manifest-file-run2.tsv
+ |   |__manifest-file-run3.tsv
+ |   |__paired-end-demux-run1.qza
+ |   |__paired-end-demux-run2.qza
+ |   |__paired-end-demux-run3.qza
+ |__Pipeline
+ |__Analysis
+```
 
 
 
