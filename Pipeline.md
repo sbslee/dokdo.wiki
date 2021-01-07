@@ -4,7 +4,7 @@
 * [Directory Structure](#Directory-Structure)
 * [Step 1. Demultiplexing](#Demultiplexing)
 * [Step 2. Merge Sequencing Runs](#Merge-Sequencing-Runs)
-* [Step 3. Filter ASV Table](#Filter-ASV-Table)
+* [Step 3. Summarize and Filter ASV Table](#Summarize-and-Filter-ASV-Table)
 * [Step 4. Build Phylogenetic Tree](#Build-Phylogenetic-Tree)
 * [Step 5. Create Rarefaction Curves](#Create-Rarefaction-Curves)
 * [Step 6. Compute Core Metrics](#Compute-Core-Metrics)
@@ -119,6 +119,8 @@ Project
 
 # Step 1. Demultiplexing <a name="Demultiplexing"></a>
 
+**Note: This step can be skipped if you already have demultiplexed FASTQ files.**
+
 I use Illumina's `bcl2fastq` software to demultiplex the sequencing data.
 
 
@@ -142,9 +144,9 @@ qiime feature-table merge \
 --i-tables table-run2.qza \
 --i-tables table-run3.qza \
 --o-merged-table table-merged.qza
-'''
+```
 
-'''
+```
 Saved FeatureTable[Frequency] to: table-merged.qza
 ```
 
@@ -156,9 +158,9 @@ qiime feature-table merge-seqs \
 --i-data rep-seqs-run2.qza \
 --i-data rep-seqs-run3.qza \
 --o-merged-data rep-seqs-merged.qza
-'''
+```
 
-'''
+```
 Saved FeatureData[Sequence] to: rep-seqs-merged.qza
 ```
 
@@ -171,7 +173,11 @@ Saved FeatureData[Sequence] to: rep-seqs-merged.qza
 
 
 
-# Step 3. Filter ASV Table <a name="Filter-ASV-Table"></a>
+# Step 3. Summarize and Filter ASV Table <a name="Summarize-and-Filter-ASV-Table"></a>
+
+**Note: In this step, the filtering part can be skipped when it's justifiable.**
+
+At this point, your (merged) feature table will probably contain lots of false positive signals from contaminants, especially if the input DNA is from low-biomass samples.
 
 ## Summarize Original Table <a name="Summarize-Original-Table"></a>
 
