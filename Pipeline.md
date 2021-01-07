@@ -67,11 +67,31 @@ Project
  |   |__table-merged.qza
  |   |__rep-seqs-merged.qza
  |   |__sample-metadata.tsv
- |   |__core-metrics-results
  |   |__aligned-rep-seqs.qza
  |   |__masked-aligned-rep-seqs.qza
  |   |__unrooted-tree.qza
  |   |__rooted-tree.qza
+ |   |__core-metrics-results
+ |       |__jaccard_distance_matrix.qza
+ |       |__jaccard_pcoa_results.qza
+ |       |__jaccard_emperor.qzv
+ |       |__bray_curtis_distance_matrix.qza
+ |       |__bray_curtis_pcoa_results.qza
+ |       |__bray_curtis_emperor.qzv
+ |       |__unweighted_unifrac_distance_matrix.qza
+ |       |__unweighted_unifrac_pcoa_results.qza
+ |       |__unweighted_unifrac_emperor.qzv
+ |       |__weighted_unifrac_distance_matrix.qza
+ |       |__weighted_unifrac_pcoa_results.qza
+ |       |__weighted_unifrac_emperor.qzv
+ |       |__evenness_vector.qza
+ |       |__evenness_group-significance.qzv
+ |       |__shannon_vector.qza
+ |       |__shannon_group-significance.qzv
+ |       |__faith_pd_vector.qza
+ |       |__faith_pd_group-significance.qzv
+ |       |__observed_features_vector.qza
+ |       |__observed_features_group-significance.qzv
  |__Analysis
 ```
 
