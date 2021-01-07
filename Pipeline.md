@@ -50,18 +50,20 @@ Project
  |   |   |__sample_S1_R1_001.fastq.gz
  |   |   |__sample_S1_R2_001.fastq.gz
  |   |   ...
- |   |__Run3
- |   |   |__sample_S1_R1_001.fastq.gz
- |   |   |__sample_S1_R2_001.fastq.gz
- |   |   ...
  |__Demux_Data
  |   |__manifest-file-run1.tsv
  |   |__manifest-file-run2.tsv
- |   |__manifest-file-run3.tsv
  |   |__paired-end-demux-run1.qza
  |   |__paired-end-demux-run2.qza
- |   |__paired-end-demux-run3.qza
  |__Pipeline
+ |   |__table-run1.qza
+ |   |__table-run2.qza
+ |   |__rep-seqs-run1.qza
+ |   |__rep-seqs-run2.qza
+ |   |__denoising-stats-run1.qza
+ |   |__denoising-stats-run2.qza
+ |   |__demux-run1.qzv
+ |   |__demux-run2.qzv
  |__Analysis
 ```
 
