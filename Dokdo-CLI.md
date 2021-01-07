@@ -6,6 +6,7 @@
     * [make_manifest](#make_manifest)
     * [add_metadata](#add_metadata)
     * [merge_metadata](#merge_metadata)
+    * [summarize](#summarize)
 
 
 
@@ -179,3 +180,19 @@ optional arguments:
 
 
 
+## summarize <a name="summarize"></a>
+
+```
+$ python3 /path/to/dokdo/cli.py summarize -h
+usage: cli.py summarize [-h] [-v] input
+
+This command extracts summary statistics from an Artifact file with the
+semantic type `FeatureTable[Frequency]`.
+
+positional arguments:
+  input          Path to the input Artifact file.
+
+optional arguments:
+  -h, --help     show this help message and exit
+  -v, --verbose  Print a verbose version of the results.
+```
