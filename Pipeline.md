@@ -67,10 +67,14 @@ Project
  |   |__table-merged.qza
  |   |__rep-seqs-merged.qza
  |   |__sample-metadata.tsv
+ |   |__alpha-rarefaction-max.qzv
+ |   |__alpha-rarefaction-min.qzv
  |   |__aligned-rep-seqs.qza
  |   |__masked-aligned-rep-seqs.qza
  |   |__unrooted-tree.qza
  |   |__rooted-tree.qza
+ |   |__taxonomy.qza
+ |   |__taxa-bar-plots.qzv
  |   |__core-metrics-results
  |       |__jaccard_distance_matrix.qza
  |       |__jaccard_pcoa_results.qza
@@ -93,6 +97,12 @@ Project
  |       |__observed_features_vector.qza
  |       |__observed_features_group-significance.qzv
  |__Analysis
+     |__Read_Quality
+     |__Rarefaction_Curve
+     |__Alpha_Diversity
+     |__Beta_Diversity
+     |__Taxa_Barplots
+     ...
 ```
 
 
