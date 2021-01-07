@@ -2,18 +2,13 @@
 
 * [Introduction](#Introduction)
 * [Directory Structure](#Directory-Structure)
-    1. [Step 1. Merge Sequencing Runs](#Merge-Sequencing-Runs)
-* [Filter ASV Table](#Filter-ASV-Table)
-    * [Summarize Original Table](#Summarize-Original-Table)
-    * [Contingency-Based Filtering](#Contingency-Based-Filtering)
-    * [Total-Frequency-Based Filtering](#Total-Frequency-Based-Filtering)
-    * [Taxonomy-Based Filtering](#Taxonomy-Based-Filtering)
-    * [Summarize Filtered Table](#Summarize-Filtered-Table)
-* [Build Phylogenetic Tree](#Build-Phylogenetic-Tree)
-* [Create Rarefaction Curves](#Create-Rarefaction-Curves)
-* [Compute Core Metrics](#Compute-Core-Metrics)
-* [Compute Alpha Diversity](#Compute-Alpha-Diversity)
-* [Create Taxonomy Barplot](#Create-Taxonomy-Barplot)
+* [Step 1. Merge Sequencing Runs](#Merge-Sequencing-Runs)
+* [Step 2. Filter ASV Table](#Filter-ASV-Table)
+* [Step 3. Build Phylogenetic Tree](#Build-Phylogenetic-Tree)
+* [Step 4. Create Rarefaction Curves](#Create-Rarefaction-Curves)
+* [Step 5. Compute Core Metrics](#Compute-Core-Metrics)
+* [Step 6. Compute Alpha Diversity](#Compute-Alpha-Diversity)
+* [Step 7. Create Taxonomy Barplot](#Create-Taxonomy-Barplot)
 
 
 
@@ -117,7 +112,7 @@ Project
 
 
 
-# Merge Sequencing Runs <a name="Merge-Sequencing-Runs"></a>
+# Step 1. Merge Sequencing Runs <a name="Merge-Sequencing-Runs"></a>
 
 If there were multiple sequencing runs, we can merge the data:
 
@@ -149,7 +144,7 @@ Saved FeatureData[Sequence] to: rep-seqs.qza
 
 
 
-# Filter ASV Table <a name="Filter-ASV-Table"></a>
+# Step 2. Filter ASV Table <a name="Filter-ASV-Table"></a>
 
 ## Summarize Original Table <a name="Summarize-Original-Table"></a>
 
@@ -314,7 +309,7 @@ Frequency per feature:
 1.00    6576141.0
 ```
 
-# Build Phylogenetic Tree <a name="Build-Phylogenetic-Tree"></a>
+# Step 3. Build Phylogenetic Tree <a name="Build-Phylogenetic-Tree"></a>
 
 We build a rooted phylogenetic tree from the filtered sequences.
 
@@ -345,7 +340,7 @@ Saved Phylogeny[Unrooted] to: unrooted-tree.qza
 Saved Phylogeny[Rooted] to: rooted-tree.qza
 ```
 
-# Create Rarefaction Curves <a name="Create-Rarefaction-Curves"></a>
+# Step 4. Create Rarefaction Curves <a name="Create-Rarefaction-Curves"></a>
 
 I usually perform two separate rarefactions, one with the minimum sample frequency and another with the maximum. The former is useful for checking whether all samples are sufficiently sequenced (i.e. whether the lines hit the plateau), while the latter is useful for seeing the global trend of sample depth.
 
@@ -375,7 +370,7 @@ Saved Visualization to: alpha-rarefaction-min.qzv
 Saved Visualization to: alpha-rarefaction-max.qzv
 ```
 
-# Compute Core Metrics <a name="Compute-Core-Metrics"></a>
+# Step 5. Compute Core Metrics <a name="Compute-Core-Metrics"></a>
 
 ```
 qiime diversity core-metrics-phylogenetic \
@@ -408,7 +403,7 @@ Saved Visualization to: core-metrics-results/jaccard_emperor.qzv
 Saved Visualization to: core-metrics-results/bray_curtis_emperor.qzv
 ```
 
-# Compute Alpha Diversity <a name="Compute-Alpha-Diversity"></a>
+# Step 6. Compute Alpha Diversity <a name="Compute-Alpha-Diversity"></a>
 
 We compute alpha diversity using three different metrics: Faith's phylogenetic diversity (PD), Pielou's evenness index, and the Shannon diversity index.
 
@@ -437,7 +432,7 @@ Saved Visualization to: core-metrics-results/evenness_group-significance.qzv
 Saved Visualization to: core-metrics-results/shannon_group-significance.qzv
 ```
 
-# Create Taxonomy Barplot <a name="Create-Taxonomy-Barplot"></a>
+# Step 7. Create Taxonomy Barplot <a name="Create-Taxonomy-Barplot"></a>
 
 ```
 qiime taxa barplot \
