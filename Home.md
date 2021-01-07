@@ -57,11 +57,9 @@ QIIME 2 is one of the most well-documented and easy-to-use tools I have ever wor
 
 1. **Dynamically create publication-quality figures with [Jupyter Notebook](https://jupyter.org/) using output files/instances from QIIME 2.** QIIME 2 already provides high-quality, interactive figures via Visualizations (e.g. `.qzv` files) and [QIIME 2 View](https://view.qiime2.org/). Visualizations are excellent at allowing users to interactively explore the data; however, they are not optimized for presentation (e.g. PowerPoint or publication) due to the lack of options to control various aspects of a figure (size, legend, labels, etc.). Moreover, once created, those visualizations cannot be modified, for example, to make a subset of the samples (e.g. a taxonomic bar plot). Therefore, the user would have to go way back to perform sample filtration, redo the analysis, and create a new visualization again, which can be burdensome and time-consuming. Finally, some visualizations simply do not support the user to download a given figure (e.g. an alpha rarefaction plot). With the Dokdo API, the user can directly manipulate a given visualization to make necessary figures. At this point, let me be very clear: I’m not saying QIIME 2 Visualizations should be able to do all the things I mentioned above. I would say it’s actually better QIIME 2 doesn’t do those because then its code can stay simple and focused on the method’s core functionality. That's what programs like Dokdo are for!
 
-2. **Perform secondary analyses that are not supported by QIIME 2 or its existing plugins.**
+2. **Create convenience or pipeline commands that combine several QIIME 2 methods.** For example, the `make_manifest` command in the Dokdo CLI automatically creates a manifest file that can be used by QIIME 2 from a directory containing FASTQ files.
 
-3. **Create convenience or pipeline commands that combine several QIIME 2 methods.** For example, the `make_manifest` command in the Dokdo CLI automatically creates a manifest file that can be used for QIIME 2.
-
-
+3. **Perform secondary analyses that are not supported by QIIME 2 or its existing plugins.** For example, the `summarize` command in the Dokdo CLI extracts summary statistics from a feature table.
 
 
 
