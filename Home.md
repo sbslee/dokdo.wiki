@@ -59,9 +59,7 @@ QIIME 2 is one of the most well-documented and easy-to-use tools I have ever wor
 
 2. **Perform secondary analyses that are not supported by QIIME 2 or its existing plugins.**
 
-3. **Create input files for QIIME 2 (e.g. a manifest file or a sample-metadata file).**
-
-4. **Create convenience or pipeline commands that combine several QIIME 2 methods.**
+3. **Create convenience or pipeline commands that combine several QIIME 2 methods.** For example, the `make_manifest` command in the Dokdo CLI automatically creates a manifest file that can be used for QIIME 2.
 
 
 
