@@ -3,13 +3,14 @@
 * [Introduction](#Introduction)
 * [Directory Structure](#Directory-Structure)
 * [Step 1. Demultiplexing](#Demultiplexing)
-* [Step 2. Merge Sequencing Runs](#Merge-Sequencing-Runs)
-* [Step 3. Summarize and Filter ASV Table](#Summarize-and-Filter-ASV-Table)
-* [Step 4. Build Phylogenetic Tree](#Build-Phylogenetic-Tree)
-* [Step 5. Create Rarefaction Curves](#Create-Rarefaction-Curves)
-* [Step 6. Compute Core Metrics](#Compute-Core-Metrics)
-* [Step 7. Compute Alpha Diversity](#Compute-Alpha-Diversity)
-* [Step 8. Create Taxonomy Barplot](#Create-Taxonomy-Barplot)
+* [Step 2. Denoising](#Denoising)
+* [Step 3. Merge Sequencing Runs](#Merge-Sequencing-Runs)
+* [Step 4. Summarize and Filter ASV Table](#Summarize-and-Filter-ASV-Table)
+* [Step 5. Build Phylogenetic Tree](#Build-Phylogenetic-Tree)
+* [Step 6. Create Rarefaction Curves](#Create-Rarefaction-Curves)
+* [Step 7. Compute Core Metrics](#Compute-Core-Metrics)
+* [Step 8. Compute Alpha Diversity](#Compute-Alpha-Diversity)
+* [Step 9. Create Taxonomy Barplot](#Create-Taxonomy-Barplot)
 
 
 
@@ -132,7 +133,18 @@ I use Illumina's `bcl2fastq` software to demultiplex the sequencing data.
 
 
 
-# Step 2. Merge Sequencing Runs <a name="Merge-Sequencing-Runs"></a>
+# Step 2. Denoising <a name="Denoising"></a>
+
+
+
+
+
+
+
+
+
+
+# Step 3. Merge Sequencing Runs <a name="Merge-Sequencing-Runs"></a>
 
 **Note: This step can be skipped if there was only one sequencing run.**
 
@@ -173,7 +185,7 @@ Saved FeatureData[Sequence] to: rep-seqs-merged.qza
 
 
 
-# Step 3. Summarize and Filter ASV Table <a name="Summarize-and-Filter-ASV-Table"></a>
+# Step 4. Summarize and Filter ASV Table <a name="Summarize-and-Filter-ASV-Table"></a>
 
 **Note: In this step, the filtering part can be skipped when it's justifiable.**
 
@@ -342,7 +354,7 @@ Frequency per feature:
 1.00    6576141.0
 ```
 
-# Step 4. Build Phylogenetic Tree <a name="Build-Phylogenetic-Tree"></a>
+# Step 5. Build Phylogenetic Tree <a name="Build-Phylogenetic-Tree"></a>
 
 We build a rooted phylogenetic tree from the filtered sequences.
 
@@ -373,7 +385,7 @@ Saved Phylogeny[Unrooted] to: unrooted-tree.qza
 Saved Phylogeny[Rooted] to: rooted-tree.qza
 ```
 
-# Step 5. Create Rarefaction Curves <a name="Create-Rarefaction-Curves"></a>
+# Step 6. Create Rarefaction Curves <a name="Create-Rarefaction-Curves"></a>
 
 I usually perform two separate rarefactions, one with the minimum sample frequency and another with the maximum. The former is useful for checking whether all samples are sufficiently sequenced (i.e. whether the lines hit the plateau), while the latter is useful for seeing the global trend of sample depth.
 
@@ -403,7 +415,7 @@ Saved Visualization to: alpha-rarefaction-min.qzv
 Saved Visualization to: alpha-rarefaction-max.qzv
 ```
 
-# Step 6. Compute Core Metrics <a name="Compute-Core-Metrics"></a>
+# Step 7. Compute Core Metrics <a name="Compute-Core-Metrics"></a>
 
 ```
 qiime diversity core-metrics-phylogenetic \
@@ -436,7 +448,7 @@ Saved Visualization to: core-metrics-results/jaccard_emperor.qzv
 Saved Visualization to: core-metrics-results/bray_curtis_emperor.qzv
 ```
 
-# Step 7. Compute Alpha Diversity <a name="Compute-Alpha-Diversity"></a>
+# Step 8. Compute Alpha Diversity <a name="Compute-Alpha-Diversity"></a>
 
 We compute alpha diversity using three different metrics: Faith's phylogenetic diversity (PD), Pielou's evenness index, and the Shannon diversity index.
 
@@ -465,7 +477,7 @@ Saved Visualization to: core-metrics-results/evenness_group-significance.qzv
 Saved Visualization to: core-metrics-results/shannon_group-significance.qzv
 ```
 
-# Step 8. Create Taxonomy Barplot <a name="Create-Taxonomy-Barplot"></a>
+# Step 9. Create Taxonomy Barplot <a name="Create-Taxonomy-Barplot"></a>
 
 ```
 qiime taxa barplot \
