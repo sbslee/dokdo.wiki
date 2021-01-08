@@ -121,9 +121,9 @@ Project
 
 # Step 1. Demultiplexing <a name="Demultiplexing"></a>
 
-**Note: This step can be skipped if you already have demultiplexed FASTQ files.**
+**Note: Skip this step if you already have demultiplexed FASTQ files.**
 
-I use Illumina's `bcl2fastq` software to demultiplex the sequencing data.
+I use Illumina's `bcl2fastq` software to demultiplex sequencing data. The end product should be a directory containing two FASTQ files per sample (i.e. forward and reverse reads). Do not store FASTQ files from different sequencing runs in the same directory.
 
 
 
