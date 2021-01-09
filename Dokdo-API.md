@@ -1,3 +1,5 @@
+**Important note: This page assumes you are using the latest Dokdo version 1.4.0. If you are using an older version, please consider updating.**
+
 # Table of Contents
 
 * [Introduction](#Introduction)
@@ -7,7 +9,7 @@
         * [Plot Size](#Plot-Size)
         * [Title, Axis, Legend, Font Size](#_artist)
     * [Plotting Legend Separately](#Plotting-Legend-Separately)
-    * [Plotting QIIME 2 Objects](#Plotting-QIIME-2-Objects)
+    * [Plotting QIIME 2 Files vs. Objects](#Plotting-QIIME-2-Files-vs-Objects)
 * [General Methods](#General-Methods)
     * [get_mf](#get_mf)
     * [ordinate](#ordinate)
@@ -29,6 +31,7 @@
     * [addpairs](#addpairs)
     * [addbiplot](#addbiplot)
     * [barplot](#barplot)
+    * [heatmap](#heatmap)
 
 
 
@@ -41,9 +44,7 @@
 
 # Introduction <a name="Introduction"></a>
 
-**Important note: This page assumes you are using the latest Dokdo version 1.3.0. If you are using an older version, please consider updating.**
-
-This page describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Before using the Dokdo API, please make sure your notebook is open within an environment where QIIME 2 is already installed.
+This page describes the Dokdo API, which is designed to be used with Jupyter Notebook in Python. Before using the Dokdo API, make sure your notebook is open within an environment where QIIME 2 is already installed.
 
 First, at the beginning of your notebook, enter the following to import the Dokdo API.
 
@@ -58,6 +59,13 @@ Next, add the following to make figures. You should have the `matplotlib` packag
 ```
 import matplotlib.pyplot as plt
 %matplotlib inline
+```
+
+Finally, set the seed so that our results are reproducible.
+
+```
+import numpy as np
+np.random.seed(1)
 ```
 
 
@@ -212,7 +220,7 @@ Note that internally, different plotting methods use a different set of default 
 ```
 Help on function _artist in module api:
 
-_artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, ylabel=None, ylabel_fontsize=None, zlabel=None, zlabel_fontsize=None, xticks=None, yticks=None, xticklabels=None, xticklabels_fontsize=None, yticklabels=None, yticklabels_fontsize=None, hide_xtexts=False, hide_ytexts=False, hide_ztexts=False, hide_xlabel=False, hide_ylabel=False, hide_zlabel=False, hide_xticks=False, hide_yticks=False, hide_zticks=False, hide_xticklabels=False, hide_yticklabels=False, hide_zticklabels=False, xrot=None, xha=None, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, show_legend=False, legend_loc='best', legend_ncol=1, legend_labels=None, legend_short=False, remove_duplicates=False, legend_only=False, legend_fontsize=None, legend_markerscale=None)
+_artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, ylabel=None, ylabel_fontsize=None, zlabel=None, zlabel_fontsize=None, xticks=None, yticks=None, xticklabels=None, xticklabels_fontsize=None, yticklabels=None, yticklabels_fontsize=None, xrot=None, xha=None, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, hide_xtexts=False, hide_ytexts=False, hide_ztexts=False, hide_xlabel=False, hide_ylabel=False, hide_zlabel=False, hide_xticks=False, hide_yticks=False, hide_zticks=False, hide_xticklabels=False, hide_yticklabels=False, hide_zticklabels=False, show_legend=False, legend_loc='best', legend_ncol=1, legend_labels=None, legend_short=False, remove_duplicates=False, legend_only=False, legend_fontsize=None, legend_markerscale=None, legend_lw=None, plot_method=None)
     This method controls various properties of a figure.
 
     Parameters
@@ -247,6 +255,22 @@ _artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, 
         Tick labels for the y-axis.
     yticklabels_fontsize : float or str, optional
         Font size for the y-axis tick labels.
+    xrot : float, optional
+        Rotation degree of tick labels for the x-axis.
+    xha : str, optional
+        Horizontal alignment of tick labels for the x-axis.
+    xmin : float, optional
+        Minimum value for the x-axis.
+    xmax : float, optional
+        Maximum value for the x-axis.
+    ymin : float, optional
+        Minimum value for the y-axis.
+    ymax : float, optional
+        Maximum value for the x-axis.
+    xlog : bool, default: False
+        Draw the x-axis in log scale.
+    ylog : bool, default: False
+        Draw the y-axis in log scale.
     hide_xtexts : bool, default: False
         Hides all the x-axis texts.
     hide_ytexts : bool, default: False
@@ -271,22 +295,6 @@ _artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, 
         Hides tick labels for the y-axis.
     hide_zticklabels : bool, default: False
         Hides tick labels for the z-axis.
-    xrot : float, optional
-        Rotation degree of tick labels for the x-axis.
-    xha : str, optional
-        Horizontal alignment of tick labels for the x-axis.
-    xmin : float, optional
-        Minimum value for the x-axis.
-    xmax : float, optional
-        Maximum value for the x-axis.
-    ymin : float, optional
-        Minimum value for the y-axis.
-    ymax : float, optional
-        Maximum value for the x-axis.
-    xlog : bool, default: False
-        Draw the x-axis in log scale.
-    ylog : bool, default: False
-        Draw the y-axis in log scale.
     show_legend : bool, default: False
         Show the figure legend.
     legend_loc : str, default: 'best'
@@ -299,6 +307,11 @@ _artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, 
         Sets the legend font size.
     legend_markerscale : float, optional
         Relative size of legend markers compared with the original.
+    legend_lw : float, optional
+        Width of the lines in the legend.
+    plot_method : str, optional
+        Name of the plotting method. This argument is internally used for
+        the `alpha_rarefaction_plot` method. Not to be used by users.
 
     Returns
     -------
@@ -426,6 +439,8 @@ plt.savefig('images/Dokdo-API/Plotting-QIIME-2-Objects-2C.png')
 ## get_mf <a name="get_mf"></a>
 
 ```
+Help on function get_mf in module api:
+
 get_mf(metadata)
     This method automatically detects the type of input metadata and converts
     it to DataFrame object.
@@ -785,7 +800,7 @@ plt.savefig('images/Dokdo-API/denoising_stats_plot-1C.png')
 ```
 Help on function alpha_rarefaction_plot in module api:
 
-alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, hue_order=None, artist_kwargs=None)
+alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, hue_order=None, units=None, estimator='mean', seed=1, artist_kwargs=None)
     This method creates an alpha rarefaction plot.
 
     Parameters
@@ -793,7 +808,8 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
     rarefaction : str or qiime2.Visualization
         Visualization file or object from the q2-diversity plugin.
     hue : str, default: 'sample-id'
-        Grouping variable that will produce lines with different colors.
+        Grouping variable that will produce lines with different colors. If not
+        provided, sample IDs will be used.
     metric : str, default: 'shannon'
         Diversity metric ('shannon', 'observed_features', or 'faith_pd').
     ax : matplotlib.axes.Axes, optional
@@ -802,6 +818,15 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
         Width, height in inches. Format: (float, float).
     hue_order : list, optional
         Specify the order of categorical levels of the 'hue' semantic.
+    units : str, optional
+        Grouping variable identifying sampling units. When used, a separate
+        line will be drawn for each unit with appropriate semantics, but no
+        legend entry will be added.
+    estimator : str, default: 'mean', optional
+        Method for aggregating across multiple observations of the y variable
+        at the same x level. If None, all observations will be drawn.
+    seed : int, default: 1
+        Seed for reproducible bootstrapping.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
 
@@ -815,7 +840,6 @@ alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, 
     Example usage of the q2-diversity plugin:
         CLI -> qiime diversity alpha-rarefaction [OPTIONS]
         API -> from qiime2.plugins.diversity.visualizers import alpha_rarefaction
-
 ```
 
 Below is a simple example.
@@ -824,26 +848,34 @@ Below is a simple example.
 qzv_file = 'data/moving-pictures-tutorial/alpha-rarefaction.qzv'
 artist_kwargs = dict(show_legend=True, legend_ncol=5)
 
-api.alpha_rarefaction_plot(qzv_file, figsize=(8, 5), artist_kwargs=artist_kwargs)
+api.alpha_rarefaction_plot(qzv_file,
+                           figsize=(8, 5),
+                           artist_kwargs=artist_kwargs)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/alpha_rarefaction_plot-1C.png')
+plt.savefig('images/Dokdo-API/alpha_rarefaction_plot-1-20210109.png')
 ```
 
-[[images/Dokdo-API/alpha_rarefaction_plot-1C.png]]
+[[images/Dokdo-API/alpha_rarefaction_plot-1-20210109.png]]
 
 We can also group the samples by body-site.
 
 ```
 artist_kwargs = dict(show_legend=True)
 
-api.alpha_rarefaction_plot(qzv_file, hue='body-site', metric='observed_features', figsize=(8, 5), artist_kwargs=artist_kwargs)
+api.alpha_rarefaction_plot(qzv_file,
+                           hue='body-site',
+                           metric='observed_features',
+                           figsize=(8, 5),
+                           units='sample-id',
+                           estimator=None,
+                           artist_kwargs=artist_kwargs)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/alpha_rarefaction_plot-2C.png')
+plt.savefig('images/Dokdo-API/alpha_rarefaction_plot-2-20210109.png')
 ```
 
-[[images/Dokdo-API/alpha_rarefaction_plot-2C.png]]
+[[images/Dokdo-API/alpha_rarefaction_plot-2-20210109.png]]
 
 
 
@@ -1066,7 +1098,6 @@ beta_3d_plot(pcoa_results, metadata=None, hue=None, azim=-60, elev=30, s=80, ax=
     Example usage of the q2-diversity plugin:
         CLI -> qiime diversity pcoa [OPTIONS]
         API -> from qiime2.plugins.diversity.methods import pcoa
-
 ```
 
 Below is a simple example.
@@ -1327,7 +1358,7 @@ plt.savefig('images/Dokdo-API/distance_matrix_plot-2C.png')
 ```
 Help on function taxa_abundance_bar_plot in module api:
 
-taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, colors=None, label_columns=None, orders=None, sample_names=None, csv_file=None, taxa_names=None, sort_by_mean1=True, sort_by_mean2=True, sort_by_mean3=True, show_others=True, artist_kwargs=None)
+taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, colors=None, label_columns=None, orders=None, sample_names=None, csv_file=None, taxa_names=None, sort_by_mean1=True, sort_by_mean2=True, sort_by_mean3=True, show_others=True, cmap_name='Accent', artist_kwargs=None)
     This method creates a taxa abundance plot.
 
     Although the input visualization file should contain medatadata already,
@@ -1389,6 +1420,8 @@ taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=
         'sample_names'.
     show_others : bool, default: True
         Include the 'Others' category.
+    cmap_name : str, default: 'Accent'
+        Name of the colormap passed to `matplotlib.cm.get_cmap()`.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
 
@@ -1413,90 +1446,134 @@ Below is a simple example showing taxonomic abundance at the kingdom level (i.e.
 ```
 qzv_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
 
-api.taxa_abundance_bar_plot(qzv_file, figsize=(10, 7), artist_kwargs=dict(show_legend=True))
+api.taxa_abundance_bar_plot(qzv_file,
+                            figsize=(10, 7),
+                            artist_kwargs=dict(show_legend=True))
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-1C.png')
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-1-20210109.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-1C.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-1-20210109.png]]
 
-We can change the taxonomic rank from kingdom to species by setting `level=7`. Note that I removed `show_legend=True` because otherwise there will be too many taxa to display on the legend.
+We can change the taxonomic rank from kingdom to genus by setting `level=6`. Note that I removed `show_legend=True` because otherwise there will be too many taxa to display on the legend. Note also that the colors are recycled in each bar.
 
 ```
-api.taxa_abundance_bar_plot(qzv_file, figsize=(10, 7), level=7)
+api.taxa_abundance_bar_plot(qzv_file,
+                            figsize=(10, 7),
+                            level=6)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-2C.png')
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-2-20210109.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-2C.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-2-20210109.png]]
 
-We can only show the top seven most abundant species plus 'Others' with `count=8`.
+We can only show the top seven most abundant genera plus 'Others' with `count=8`.
 
 ```
-artist_kwargs = dict(show_legend=True, legend_loc='upper left', legend_short=True)
-api.taxa_abundance_bar_plot(qzv_file, figsize=(10, 7), level=7, count=8, artist_kwargs=artist_kwargs)
+api.taxa_abundance_bar_plot(qzv_file,
+                            figsize=(10, 7),
+                            level=6,
+                            count=8,
+                            artist_kwargs=dict(show_legend=True,
+                                               legend_loc='upper left',
+                                               legend_short=True))
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-3C.png')
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-3-20210109.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-3C.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-3-20210109.png]]
 
 We can plot the figure and the legend separately.
 
 ```
 fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(12, 7), gridspec_kw={'width_ratios': [9, 1]})
 
-artist_kwargs = dict(legend_only=True, legend_loc='upper left', legend_short=True)
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax1,
+                            level=6,
+                            count=8)
 
-api.taxa_abundance_bar_plot(qzv_file, ax=ax1, level=7, count=8)
-api.taxa_abundance_bar_plot(qzv_file, ax=ax2, level=7, count=8, artist_kwargs=artist_kwargs)
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax2,
+                            level=6,
+                            count=8,
+                            artist_kwargs=dict(legend_only=True,
+                                               legend_loc='upper left',
+                                               legend_short=True))
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-4C.png')
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-4-20210109.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-4C.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-4-20210109.png]]
+
+We can use a different color map to display more unique genera (e.g. 20).
+
+```
+fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(12, 7), gridspec_kw={'width_ratios': [9, 1]})
+
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax1,
+                            level=6,
+                            count=20,
+                            cmap_name='tab20')
+
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax2,
+                            level=6,
+                            count=20,
+                            cmap_name='tab20',
+                            artist_kwargs=dict(legend_only=True,
+                                               legend_loc='upper left',
+                                               legend_short=True))
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-5-20210109.png')
+```
+
+[[images/Dokdo-API/taxa_abundance_bar_plot-5-20210109.png]]
 
 We can sort the samples by the body-site column in metadata with `by=['body-site']`. To check whether the sorting worked properly, we can change the x-axis tick labels to include each sample's body-site with `label_columns`.
 
 ```
-artist_kwargs = dict(show_legend=True, legend_loc='upper left', legend_short=True)
 api.taxa_abundance_bar_plot(qzv_file,
                             by=['body-site'],
                             label_columns=['body-site', 'sample-id'],
                             figsize=(10, 7),
-                            level=7,
+                            level=6,
                             count=8,
-                            artist_kwargs=artist_kwargs)
+                            artist_kwargs=dict(show_legend=True,
+                                               legend_loc='upper left',
+                                               legend_short=True))
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-5C.png')
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-6-20210109.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-5C.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-6-20210109.png]]
 
 If you want to sort the samples in a certain order instead of ordering numerically or alphabetically, use the `orders` option.
 
 ```
-artist_kwargs = dict(show_legend=True, legend_loc='upper left', legend_short=True)
-
 api.taxa_abundance_bar_plot(qzv_file,
                             by=['body-site'],
                             label_columns=['body-site', 'sample-id'],
                             figsize=(10, 7),
-                            level=7,
+                            level=6,
                             count=8,
                             orders={'body-site': ['left palm', 'tongue', 'gut', 'right palm']},
-                            artist_kwargs=artist_kwargs)
+                            artist_kwargs=dict(show_legend=True,
+                                               legend_loc='upper left',
+                                               legend_short=True))
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-6C.png')
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-7-20210109.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-6C.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-7-20210109.png]]
 
 We can only display the 'gut' and 'tongue' samples with `include_samples`.
 
@@ -1506,65 +1583,114 @@ fig, [ax1, ax2] = plt.subplots(1, 2, figsize=(9, 7), gridspec_kw={'width_ratios'
 kwargs = dict(include_samples={'body-site': ['gut', 'tongue']},
               by=['body-site'],
               label_columns=['body-site', 'sample-id'],
-              level=7,
+              level=6,
               count=8)
 
-artist_kwargs = dict(legend_only=True, legend_loc='upper left', legend_short=True)
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax1,
+                            **kwargs)
 
-api.taxa_abundance_bar_plot(qzv_file, ax=ax1, **kwargs)
-api.taxa_abundance_bar_plot(qzv_file, ax=ax2, artist_kwargs=artist_kwargs, **kwargs)
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax2,
+                            **kwargs,
+                            artist_kwargs=dict(legend_only=True,
+                                               legend_loc='upper left',
+                                               legend_short=True))
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-7C.png')
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-8-20210109.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-7C.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-8-20210109.png]]
 
 We can make multiple bar charts grouped by body-site. When making a grouped bar chart, it's important to include `sort_by_mean2=False` in order to have the same bar colors for the same taxa across different groups.
 
 ```
 fig, [ax1, ax2, ax3, ax4, ax5] = plt.subplots(1, 5, figsize=(16, 7), gridspec_kw={'width_ratios': [2, 2, 2, 2, 1]})
 
-kwargs = {'level': 7, 'count': 8, 'sort_by_mean2': False}
+kwargs = dict(level=6, count=8, sort_by_mean2=False)
 
-artist_kwargs1 = dict(title='gut')
-artist_kwargs2 = dict(title='left palm', hide_ylabel=True, hide_yticks=True)
-artist_kwargs3 = dict(title='right palm', hide_ylabel=True, hide_yticks=True)
-artist_kwargs4 = dict(title='tongue', hide_ylabel=True, hide_yticks=True)
-artist_kwargs5 = dict(legend_only=True, legend_loc='upper left', legend_short=True)
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax1,
+                            include_samples={'body-site': ['gut']},
+                            **kwargs,
+                            artist_kwargs=dict(title='gut'))
 
-api.taxa_abundance_bar_plot(qzv_file, ax=ax1, artist_kwargs=artist_kwargs1, include_samples={'body-site': ['gut']}, **kwargs)
-api.taxa_abundance_bar_plot(qzv_file, ax=ax2, artist_kwargs=artist_kwargs2, include_samples={'body-site': ['left palm']}, **kwargs)
-api.taxa_abundance_bar_plot(qzv_file, ax=ax3, artist_kwargs=artist_kwargs3, include_samples={'body-site': ['right palm']}, **kwargs)
-api.taxa_abundance_bar_plot(qzv_file, ax=ax4, artist_kwargs=artist_kwargs4, include_samples={'body-site': ['tongue']}, **kwargs)
-api.taxa_abundance_bar_plot(qzv_file, ax=ax5, artist_kwargs=artist_kwargs5, **kwargs)
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax2,
+                            include_samples={'body-site': ['left palm']},
+                            **kwargs,
+                            artist_kwargs=dict(title='left palm',
+                                               hide_ylabel=True,
+                                               hide_yticks=True))
+
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax3,
+                            include_samples={'body-site': ['right palm']},
+                            **kwargs,
+                            artist_kwargs=dict(title='right palm',
+                                               hide_ylabel=True,
+                                               hide_yticks=True))
+
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax4,
+                            include_samples={'body-site': ['tongue']},
+                            **kwargs,
+                            artist_kwargs=dict(title='tongue',
+                                               hide_ylabel=True,
+                                               hide_yticks=True))
+
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax5,
+                            **kwargs,
+                            artist_kwargs=dict(legend_only=True,
+                                               legend_loc='upper left',
+                                               legend_short=True))
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-8C.png')
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-9-20210109.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-8C.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-9-20210109.png]]
 
 We can select specific samples with `sample_names`. We can also manually set the x-axis tick labels with `xticklabels`. Finally, you can pick specific colors for the bars.
 
 ```
 fig, [ax1, ax2, ax3] = plt.subplots(1, 3, figsize=(10, 5))
 
-kwargs = dict(level=7, count=3, sample_names=['L2S382', 'L4S112'])
+kwargs = dict(level=6, count=3, sample_names=['L2S382', 'L4S112'])
 
-artist_kwargs1 = dict(show_legend=True, legend_short=True, legend_loc='upper right', title="sample_names=['L2S382', 'L4S112']")
-artist_kwargs2 = dict(show_legend=True, legend_short=True, legend_loc='upper right', title="xticklabels=['A', 'B']", xticklabels=['A', 'B'])
-artist_kwargs3 = dict(show_legend=True, legend_short=True, legend_loc='upper right', title="colors=['tab:blue', 'tab:orange', 'tab:gray']")
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax1,
+                            **kwargs,
+                            artist_kwargs=dict(show_legend=True,
+                                               legend_short=True,
+                                               legend_loc='upper right',
+                                               title="sample_names=['L2S382', 'L4S112']"))
 
-api.taxa_abundance_bar_plot(qzv_file, ax=ax1, artist_kwargs=artist_kwargs1, **kwargs)
-api.taxa_abundance_bar_plot(qzv_file, ax=ax2, artist_kwargs=artist_kwargs2, **kwargs)
-api.taxa_abundance_bar_plot(qzv_file, ax=ax3, artist_kwargs=artist_kwargs3, colors=['tab:blue', 'tab:orange', 'tab:gray'], **kwargs)
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax2,
+                            **kwargs,
+                            artist_kwargs=dict(show_legend=True,
+                                               legend_short=True,
+                                               legend_loc='upper right',
+                                               title="xticklabels=['A', 'B']",
+                                               xticklabels=['A', 'B']))
+
+api.taxa_abundance_bar_plot(qzv_file,
+                            ax=ax3,
+                            colors=['tab:blue', 'tab:orange', 'tab:gray'],
+                            **kwargs,
+                            artist_kwargs=dict(show_legend=True,
+                                               legend_short=True,
+                                               legend_loc='upper right',
+                                               title="colors=['tab:blue', 'tab:orange', 'tab:gray']"))
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-9C.png')
+plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-10-20210109.png')
 ```
 
-[[images/Dokdo-API/taxa_abundance_bar_plot-9C.png]]
+[[images/Dokdo-API/taxa_abundance_bar_plot-10-20210109.png]]
 
 
 
@@ -1580,7 +1706,7 @@ plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-9C.png')
 ```
 Help on function taxa_abundance_box_plot in module api:
 
-taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, level=1, by=None, ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, sample_names=None, csv_file=None, size=5, pseudocount=False, taxa_names=None, brief_xlabels=False, show_means=False, meanprops=None, show_others=True, sort_by_mean=True, artist_kwargs=None)
+taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, level=1, by=None, ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, sample_names=None, csv_file=None, size=5, pseudocount=False, taxa_names=None, brief_xlabels=False, show_means=False, meanprops=None, show_others=True, sort_by_mean=True, jitter=1, alpha=None, artist_kwargs=None)
     This method creates a taxa abundance box plot.
 
     Parameters
@@ -1636,6 +1762,10 @@ taxa_abundance_box_plot(taxa, hue=None, hue_order=None, add_datapoints=False, le
         Include the 'Others' category.
     sort_by_mean : bool, default: True
         Sort taxa by their mean relative abundance after sample filtration.
+    jitter : float, default: 1
+        Amount of jitter (only along the categorical axis) to apply.
+    alpha : float, optional
+        Proportional opacity of the points.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
 
@@ -2246,3 +2376,76 @@ plt.savefig('images/Dokdo-API/barplot-2-20201217.png')
 ```
 
 [[images/Dokdo-API/barplot-2-20201217.png]]
+
+
+
+
+
+
+
+
+
+
+## heatmap <a name="heatmap"></a>
+
+```
+Help on function heatmap in module api:
+
+heatmap(table, metadata=None, where=None, normalize=True, method='average', metric='euclidean', figsize=(10, 10), row_cluster=True, col_cluster=True, cmap_name='Accent')
+    This method creates a heatmap representation of a feature table.
+
+    Parameters
+    ----------
+    table : str or qiime2.Artifact
+        Artifact file or object corresponding to FeatureTable[Frequency].
+    metadata : str or qiime2.Metadata, optional
+        Metadata file or object.
+    where : str, optional
+        SQLite WHERE clause specifying sample metadata criteria.
+    normalize : bool, default: True
+        Normalize the feature table by adding a psuedocount of 1 and then
+        taking the log10 of the table.
+    method : str, default: 'average'
+        Linkage method to use for calculating clusters. See
+        `scipy.cluster.hierarchy.linkage()` documentation for more information.
+    metric : str, default: 'euclidean'
+        Distance metric to use for the data. See
+        `scipy.spatial.distance.pdist()` documentation for more options.
+    figsize : tuple, default: (10, 10)
+        Width, height in inches. Format: (float, float).
+    row_cluster : bool, default: True
+        If True, cluster the rows.
+    col_cluster : bool, default: True
+        If True, cluster the columns.
+    cmap_name : str, default: 'Accent'
+        Name of the colormap passed to `matplotlib.cm.get_cmap()`.
+
+    Returns
+    -------
+    seaborn.matrix.ClusterGrid
+        A ClusterGrid instance.
+```
+
+Below is a simple example.
+
+```
+table_file = 'data/moving-pictures-tutorial/table.qza'
+
+api.heatmap(table_file)
+
+plt.savefig('images/Dokdo-API/heatmap-1-20210105.png')
+```
+
+[[images/Dokdo-API/heatmap-1-20210105.png]]
+
+We can color the samples by body-site.
+
+```
+metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
+
+api.heatmap(table_file, metadata=metadata_file, where='body-site')
+
+plt.savefig('images/Dokdo-API/heatmap-2-20210105.png')
+```
+
+[[images/Dokdo-API/heatmap-2-20210105.png]]
