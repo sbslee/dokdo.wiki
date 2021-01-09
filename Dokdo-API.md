@@ -858,7 +858,7 @@ plt.savefig('images/Dokdo-API/alpha_rarefaction_plot-1-20210109.png')
 
 [[images/Dokdo-API/alpha_rarefaction_plot-1-20210109.png]]
 
-We can also group the samples by body-site.
+We can group the samples by body-site.
 
 ```
 artist_kwargs = dict(show_legend=True)
