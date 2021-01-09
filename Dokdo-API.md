@@ -386,7 +386,7 @@ plt.savefig('images/Dokdo-API/Plotting-Legend-Separately-2C.png')
 
 
 
-## Plotting QIIME 2 Objects <a name="Plotting-QIIME-2-Files-vs-Objects"></a>
+## Plotting QIIME 2 Files vs. Objects <a name="Plotting-QIIME-2-Files-vs-Objects"></a>
 
 Thus far, for plotting purposes, we have only used files created by the QIIME 2 CLI (i.e. `.qza` and `.qzv` files). However, we can also plot Python objects created by the QIIME 2 API.
 
