@@ -877,6 +877,23 @@ plt.savefig('images/Dokdo-API/alpha_rarefaction_plot-2-20210109.png')
 
 [[images/Dokdo-API/alpha_rarefaction_plot-2-20210109.png]]
 
+Alternatively, we can aggregate the samples by body-site.
+
+```
+artist_kwargs = dict(show_legend=True)
+
+api.alpha_rarefaction_plot(qzv_file,
+                           hue='body-site',
+                           metric='observed_features',
+                           figsize=(8, 5),
+                           artist_kwargs=artist_kwargs)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/alpha_rarefaction_plot-3-20210109.png')
+```
+
+[[images/Dokdo-API/alpha_rarefaction_plot-3-20210109.png]]
+
 
 
 
