@@ -182,16 +182,29 @@ qiime demux summarize \
 # Step 3. Denoising <a name="Step-3-Denoising"></a>
 
 ```
+#File: qsubme-denoise-paired-run1.sh
+#!/bin/bash
+
+export LC_ALL=en_US.utf-8
+export LANG=en_US.utf-8
+
 qiime dada2 denoise-paired \
 --i-demultiplexed-seqs paired-end-demux.qza \
 --p-trunc-len-f 245 \
 --p-trunc-len-r 240 \
 --p-trim-left-f 17 \
 --p-trim-left-r 21 \
+--p-n-threads 40 \
 --o-table table.qza \
 --o-representative-sequences rep-seqs.qza \
 --o-denoising-stats denoising-stats.qza
 ```
+
+```
+qsub -S /bin/sh -cwd -l h=$NODE_NAME -V -pe pePAC 45 qsubme-denoise-paired-run1.sh
+```
+
+
 
 
 
@@ -424,7 +437,7 @@ Frequency per feature:
 We build a rooted phylogenetic tree from the representative sequences.
 
 ```
-qsub -S /bin/sh -cwd -l h=cm476 -V -pe pePAC 45 qsubme-denoise-paired.sh
+qsub -S /bin/sh -cwd -l h=$NODE_NAME -V -pe pePAC 45 qsubme-denoise-paired.sh
 ```
 
 ```

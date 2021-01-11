@@ -108,7 +108,7 @@ qiime demux summarize \
 
 # Identification of ASVs <a name="Identification-of-ASVs"></a>
 
-Identifying ASVs is achieved by denoising observed sequence reads that have been imported to QIIME 2 (`paired-end-demux.qza`) using the DADA 2 program. Generally speaking, the command line looks something like this:
+Identifying ASVs is achieved by denoising observed sequence reads that have been imported to QIIME 2 (`paired-end-demux.qza`) using the DADA 2 program. Generally speaking, the command line looks something like below. You can use `--p-n-threads` to speed up the process.
 
 ```
 qiime dada2 denoise-paired \
@@ -120,6 +120,12 @@ qiime dada2 denoise-paired \
 --o-table table.qza \
 --o-representative-sequences rep-seqs.qza \
 --o-denoising-stats denoising-stats.qza
+```
+
+```
+Saved FeatureTable[Frequency] to: table.qza
+Saved FeatureData[Sequence] to: rep-seqs.qza
+Saved SampleData[DADA2Stats] to: denoising-stats.qza
 ```
 
 However, this step often takes a long time and I highly recommend you to use a computing cluster if you have one. For example, I use the below command to submit my job.
