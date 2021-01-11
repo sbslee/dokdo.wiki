@@ -28,6 +28,7 @@ This page describes my pipeline for processing and analyzing data from the 16S r
 
 - [ ] Sequencing data are paired-end reads.
 - [ ] Paired reads have "enough" overlaps.
+- [ ] I have access to a grid computing cluster such as Sun Grid Engine (SGE).
 
 Throughout the page, you may see many Dokdo and QIIME 2 actions that you are not familiar with. Even though I will try to provide a brief explanation for each of the actions, if you want more detailed explanation, please refer to the appropriate page(s) in the Wiki page (e.g. [QIIME 2 CLI](QIIME-2-CLI)).
 
