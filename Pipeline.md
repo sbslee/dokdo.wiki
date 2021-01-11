@@ -6,12 +6,13 @@
 * [Step 2. Import Sequences to QIIME 2](#Step-2-Import-Sequences-to-QIIME-2)
 * [Step 3. Identify ASVs](#Step-3-Identify-ASVs)
 * [Step 4. Merge Sequencing Runs](#Step-4-Merge-Sequencing-Runs)
-* [Step 5. Summarize and Filter ASV Table](#Step-5-Summarize-and-Filter-ASV-Table)
-* [Step 6. Build Phylogenetic Tree](#Step-6-Build-Phylogenetic-Tree)
-* [Step 7. Create Rarefaction Curves](#Step-7-Create-Rarefaction-Curves)
-* [Step 8. Compute Core Metrics](#Step-8-Compute-Core-Metrics)
-* [Step 9. Compute Alpha Diversity](#Step-9-Compute-Alpha-Diversity)
-* [Step 10. Create Taxonomy Barplot](#Step-10-Create-Taxonomy-Barplot)
+* [Step 5. Classify Taxonomy](#Step-5-Classify-Taxonomy)
+* [Step 6. Summarize and Filter ASV Table](#Step-6-Summarize-and-Filter-ASV-Table)
+* [Step 7. Build Phylogenetic Tree](#Step-7-Build-Phylogenetic-Tree)
+* [Step 8. Create Rarefaction Curves](#Step-8-Create-Rarefaction-Curves)
+* [Step 9. Compute Core Metrics](#Step-9-Compute-Core-Metrics)
+* [Step 10. Compute Alpha Diversity](#Step-10-Compute-Alpha-Diversity)
+* [Step 11. Create Taxonomy Barplot](#Step-11-Create-Taxonomy-Barplot)
 
 
 
@@ -258,7 +259,38 @@ Saved FeatureData[Sequence] to: rep-seqs-merged.qza
 
 
 
-# Step 5. Summarize and Filter ASV Table <a name="Step-5-Summarize-and-Filter-ASV-Table"></a>
+# Step 5. Classify Taxonomy <a name="Step-5-Classify-Taxonomy"></a>
+
+We assign taxonomy to the filtered sequences. This step takes the most computational resource; therefore, instead of running it locally, run it in a server. Make a shell script named `taxonomy.sh`. I usually use 40 nodes.
+
+```
+qsub -S /bin/sh -cwd -q biall.q -V -pe pePAC 45 qsubme-classify-sklearn.sh
+```
+
+```
+#File: qsubme-classify-sklearn.sh
+#!/bin/bash
+
+export LC_ALL=en_US.utf-8
+export LANG=en_US.utf-8
+
+qiime feature-classifier classify-sklearn \
+--i-classifier <path_to_classifier> \
+--i-reads rep-seqs-s2-f10.qza \
+--p-n-jobs 40 \
+--o-classification taxonomy.qza
+```
+
+
+
+
+
+
+
+
+
+
+# Step 6. Summarize and Filter ASV Table <a name="Step-6-Summarize-and-Filter-ASV-Table"></a>
 
 **Note: In this step, the filtering part can be skipped when it's justifiable.**
 
@@ -343,30 +375,8 @@ To give:
 Saved FeatureData[Sequence] to: rep-seqs-s2-f10.qza
 ```
 
-We assign taxonomy to the filtered sequences. This step takes the most computational resource; therefore, instead of running it locally, run it in a server. Make a shell script named `taxonomy.sh`. I usually use 40 nodes.
 
-```
-#!/bin/bash
 
-export LC_ALL=en_US.utf-8
-export LANG=en_US.utf-8
-
-qiime feature-classifier classify-sklearn \
---i-classifier <path_to_classifier> \
---i-reads rep-seqs-s2-f10.qza \
---p-n-jobs 40 \
---o-classification taxonomy.qza
-```
-
-```
-qsub -S /bin/sh -cwd -q biall.q -V -pe pePAC 45 taxonomy.sh
-```
-
-To give:
-
-```
-Your job 9505790 ("taxonomy.sh") has been submitted
-```
 
 We filter out ASVs that were annotated as either mitochondria or chloroplast.
 
@@ -436,7 +446,7 @@ Frequency per feature:
 
 
 
-# Step 6. Build Phylogenetic Tree <a name="Step-6-Build-Phylogenetic-Tree"></a>
+# Step 7. Build Phylogenetic Tree <a name="Step-7-Build-Phylogenetic-Tree"></a>
 
 We build a rooted phylogenetic tree from the representative sequences.
 
@@ -479,7 +489,7 @@ qiime phylogeny midpoint-root \
 
 
 
-# Step 7. Create Rarefaction Curves <a name="Step-7-Create-Rarefaction-Curves"></a>
+# Step 8. Create Rarefaction Curves <a name="Step-8-Create-Rarefaction-Curves"></a>
 
 I usually perform two separate rarefactions, one with the minimum sample frequency and another with the maximum. The former is useful for checking whether all samples are sufficiently sequenced (i.e. whether the lines hit the plateau), while the latter is useful for seeing the global trend of sample depth.
 
@@ -509,7 +519,7 @@ Saved Visualization to: alpha-rarefaction-min.qzv
 Saved Visualization to: alpha-rarefaction-max.qzv
 ```
 
-# Step 8. Compute Core Metrics <a name="Step-8-Compute-Core-Metrics"></a>
+# Step 9. Compute Core Metrics <a name="Step-9-Compute-Core-Metrics"></a>
 
 ```
 qiime diversity core-metrics-phylogenetic \
@@ -551,7 +561,7 @@ Saved Visualization to: core-metrics-results/bray_curtis_emperor.qzv
 
 
 
-# Step 9. Compute Alpha Diversity <a name="Step-9-Compute-Alpha-Diversity"></a>
+# Step 10. Compute Alpha Diversity <a name="Step-10-Compute-Alpha-Diversity"></a>
 
 We compute alpha diversity using various metrics.
 
@@ -595,7 +605,7 @@ Saved Visualization to: core-metrics-results/observed_features_group-significanc
 
 
 
-# Step 10. Create Taxonomy Barplot <a name="Step-10-Create-Taxonomy-Barplot"></a>
+# Step 11. Create Taxonomy Barplot <a name="Step-11-Create-Taxonomy-Barplot"></a>
 
 ```
 qiime taxa barplot \
