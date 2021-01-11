@@ -3,7 +3,7 @@
 * [Introduction](#Introduction)
 * [Removal of Adapters and Primers](#Removal-of-Adapters-and-Primers)
 * [Import Sequences to QIIME 2](#Import-Sequences-to-QIIME-2)
-* [Identification of ASVs](#Identification-of-ASVs)
+* [Identify ASVs](#Identify-ASVs)
 * [Merge Multiple Sequencing Runs](#Merge-Multiple-Sequencing-Runs)
 * [Alpha Rarefaction](#Alpha-Rarefaction)
 * [Beta Rarefaction](#Beta-Rarefaction)
@@ -106,7 +106,7 @@ qiime demux summarize \
 
 
 
-# Identification of ASVs <a name="Identification-of-ASVs"></a>
+# Identify ASVs <a name="Identify-ASVs"></a>
 
 Identifying ASVs is achieved by denoising observed sequence reads that have been imported to QIIME 2 (`paired-end-demux.qza`) using the DADA 2 program. Generally speaking, the command line looks something like below. You can use `--p-n-threads` to speed up the process.
 

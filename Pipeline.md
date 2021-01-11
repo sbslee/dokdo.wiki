@@ -4,7 +4,7 @@
 * [Directory Structure](#Directory-Structure)
 * [Step 1. Demultiplexing](#Step-1-Demultiplexing)
 * [Step 2. Import Sequences to QIIME 2](#Step-2-Import-Sequences-to-QIIME-2)
-* [Step 3. Denoising](#Step-3-Denoising)
+* [Step 3. Identify ASVs](#Step-3-Identify-ASVs)
 * [Step 4. Merge Sequencing Runs](#Step-4-Merge-Sequencing-Runs)
 * [Step 5. Summarize and Filter ASV Table](#Step-5-Summarize-and-Filter-ASV-Table)
 * [Step 6. Build Phylogenetic Tree](#Step-6-Build-Phylogenetic-Tree)
@@ -179,7 +179,7 @@ qiime demux summarize \
 
 
 
-# Step 3. Denoising <a name="Step-3-Denoising"></a>
+# Step 3. Identify ASVs <a name="Step-3-Identify-ASVs"></a>
 
 ```
 #File: qsubme-denoise-paired-run1.sh
