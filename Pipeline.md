@@ -424,8 +424,19 @@ Frequency per feature:
 We build a rooted phylogenetic tree from the representative sequences.
 
 ```
+qsub -S /bin/sh -cwd -l h=cm476 -V -pe pePAC 45 qsubme-denoise-paired.sh
+```
+
+```
+#File: qsubme-build-tree.sh
+#!/bin/bash
+
+export LC_ALL=en_US.utf-8
+export LANG=en_US.utf-8
+
 qiime alignment mafft \
 --i-sequences rep-seqs.qza \
+--p-n-threads 40 \
 --o-alignment aligned-rep-seqs.qza
 
 qiime alignment mask \
@@ -434,20 +445,12 @@ qiime alignment mask \
 
 qiime phylogeny fasttree \
 --i-alignment masked-aligned-rep-seqs.qza \
+--p-n-threads 40 \
 --o-tree unrooted-tree.qza
 
 qiime phylogeny midpoint-root \
 --i-tree unrooted-tree.qza \
 --o-rooted-tree rooted-tree.qza
-```
-
-To give:
-
-```
-Saved FeatureData[AlignedSequence] to: aligned-rep-seqs.qza
-Saved FeatureData[AlignedSequence] to: masked-aligned-rep-seqs.qza
-Saved Phylogeny[Unrooted] to: unrooted-tree.qza
-Saved Phylogeny[Rooted] to: rooted-tree.qza
 ```
 
 
