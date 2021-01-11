@@ -2,6 +2,7 @@
 
 * [Introduction](#Introduction)
 * [Removal of Adapters and Primers](#Removal-of-Adapters-and-Primers)
+* [Import Sequences to QIIME 2](#Import-Sequences-to-QIIME-2)
 * [Identification of ASVs](#Identification-of-ASVs)
 * [Merge Multiple Sequencing Runs](#Merge-Multiple-Sequencing-Runs)
 * [Alpha Rarefaction](#Alpha-Rarefaction)
@@ -74,19 +75,38 @@ https://teichlab.github.io/scg_lib_structs/methods_html/SMART-seq_family.html
 
 
 
-# Identification of ASVs <a name="Identification-of-ASVs"></a>
+# Import Sequences to QIIME 2 <a name="Import-Sequences-to-QIIME-2"></a>
+
+Before denoising sequence reads, we have to import those reads to QIIME 2. For paired-end reads, we can use the following command:
 
 ```
 qiime tools import \
 --type 'SampleData[PairedEndSequencesWithQuality]' \
---input-path manifest_file.tsv \
+--input-path manifest-file.tsv \
 --input-format PairedEndFastqManifestPhred33V2 \
 --output-path paired-end-demux.qza
+```
 
+Note that you can easily create a `manifest-file.tsv` using the `make_manifest` [command](https://github.com/sbslee/dokdo/wiki/Dokdo-CLI#make_manifest).
+
+Once importing is finished, I create a `demux.qzv` file in order to assess the read quality.
+
+```
 qiime demux summarize \
 --i-data paired-end-demux.qza \
 --o-visualization demux.qzv
 ```
+
+
+
+
+
+
+
+
+
+
+# Identification of ASVs <a name="Identification-of-ASVs"></a>
 
 This step often takes a long time. I highly recommend you to use a computing cluster if you have one. For example, I use the below command to submit my job.
 
