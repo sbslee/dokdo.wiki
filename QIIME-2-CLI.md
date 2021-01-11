@@ -87,7 +87,7 @@ qiime tools import \
 --output-path paired-end-demux.qza
 ```
 
-Note that you can easily create a `manifest-file.tsv` using the `make_manifest` [command](https://github.com/sbslee/dokdo/wiki/Dokdo-CLI#make_manifest).
+Note that you can easily create a `manifest-file.tsv` using the `make_manifest` [command in Dokdo](https://github.com/sbslee/dokdo/wiki/Dokdo-CLI#make_manifest).
 
 Once importing is finished, I create a `demux.qzv` file in order to assess the read quality.
 
@@ -108,11 +108,7 @@ qiime demux summarize \
 
 # Identification of ASVs <a name="Identification-of-ASVs"></a>
 
-This step often takes a long time. I highly recommend you to use a computing cluster if you have one. For example, I use the below command to submit my job.
-
-```
-qsub -S /bin/sh -cwd -l h=cm476 -V -pe pePAC 20 dada2-n20.sh
-```
+Identifying ASVs is achieved by denoising observed sequence reads that have been imported to QIIME 2 (`paired-end-demux.qza`) using the DADA 2 program. Generally speaking, the command line looks something like this:
 
 ```
 qiime dada2 denoise-paired \
@@ -124,7 +120,33 @@ qiime dada2 denoise-paired \
 --o-table table.qza \
 --o-representative-sequences rep-seqs.qza \
 --o-denoising-stats denoising-stats.qza
+```
 
+However, this step often takes a long time and I highly recommend you to use a computing cluster if you have one. For example, I use the below command to submit my job.
+
+```
+qsub -S /bin/sh -cwd -l h=cm476 -V -pe pePAC 45 qsubme-denoise-paired.sh
+```
+
+```
+# File: qsubme-denoise-paired.sh
+qiime dada2 denoise-paired \
+--i-demultiplexed-seqs paired-end-demux.qza \
+--p-trunc-len-f 245 \
+--p-trunc-len-r 240 \
+--p-trim-left-f 17 \
+--p-trim-left-r 21 \
+--p-n-threads 40 \
+--o-table table.qza \
+--o-representative-sequences rep-seqs.qza \
+--o-denoising-stats denoising-stats.qza
+```
+
+
+
+
+
+```
 qiime feature-table summarize \
 --i-table table.qza \
 --m-sample-metadata-file sample-metadata.tsv \
