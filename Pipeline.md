@@ -261,10 +261,10 @@ Saved FeatureData[Sequence] to: rep-seqs-merged.qza
 
 # Step 5. Classify Taxonomy <a name="Step-5-Classify-Taxonomy"></a>
 
-We assign taxonomy to the filtered sequences. This step takes the most computational resource; therefore, instead of running it locally, run it in a server. Make a shell script named `taxonomy.sh`. I usually use 40 nodes.
+We assign taxonomy to the representative sequences.
 
 ```
-qsub -S /bin/sh -cwd -q biall.q -V -pe pePAC 45 qsubme-classify-sklearn.sh
+qsub -S /bin/sh -cwd -l h=$NODE_NAME -V -pe pePAC 45 qsubme-classify-sklearn.sh
 ```
 
 ```
