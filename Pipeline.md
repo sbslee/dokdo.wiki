@@ -46,69 +46,75 @@ Throughout the page, you may see many Dokdo and QIIME 2 actions that you are not
 Below figure displays my typical directory structure **after** the pipeline is run. Note that for this toy example, I only have two sequencing runs, but you can easily modify the structure to accommodate a scenario where there are more than two runs.
 
 ```
-Project
- |__FASTQ
- |   |__Run1
- |   |   |__sample_S1_R1_001.fastq.gz
- |   |   |__sample_S1_R2_001.fastq.gz
- |   |   ...
- |   |__Run2
- |   |   |__sample_S1_R1_001.fastq.gz
- |   |   |__sample_S1_R2_001.fastq.gz
- |   |   ...
- |__Demux_Data
- |   |__manifest-file-run1.tsv
- |   |__manifest-file-run2.tsv
- |   |__paired-end-demux-run1.qza
- |   |__paired-end-demux-run2.qza
- |__Pipeline
- |   |__table-run1.qza
- |   |__table-run2.qza
- |   |__rep-seqs-run1.qza
- |   |__rep-seqs-run2.qza
- |   |__denoising-stats-run1.qza
- |   |__denoising-stats-run2.qza
- |   |__demux-run1.qzv
- |   |__demux-run2.qzv
- |   |__table-merged.qza
- |   |__rep-seqs-merged.qza
- |   |__sample-metadata.tsv
- |   |__alpha-rarefaction-max.qzv
- |   |__alpha-rarefaction-min.qzv
- |   |__aligned-rep-seqs.qza
- |   |__masked-aligned-rep-seqs.qza
- |   |__unrooted-tree.qza
- |   |__rooted-tree.qza
- |   |__taxonomy.qza
- |   |__taxa-bar-plots.qzv
- |   |__core-metrics-results
- |       |__jaccard_distance_matrix.qza
- |       |__jaccard_pcoa_results.qza
- |       |__jaccard_emperor.qzv
- |       |__bray_curtis_distance_matrix.qza
- |       |__bray_curtis_pcoa_results.qza
- |       |__bray_curtis_emperor.qzv
- |       |__unweighted_unifrac_distance_matrix.qza
- |       |__unweighted_unifrac_pcoa_results.qza
- |       |__unweighted_unifrac_emperor.qzv
- |       |__weighted_unifrac_distance_matrix.qza
- |       |__weighted_unifrac_pcoa_results.qza
- |       |__weighted_unifrac_emperor.qzv
- |       |__evenness_vector.qza
- |       |__evenness_group-significance.qzv
- |       |__shannon_vector.qza
- |       |__shannon_group-significance.qzv
- |       |__faith_pd_vector.qza
- |       |__faith_pd_group-significance.qzv
- |       |__observed_features_vector.qza
- |       |__observed_features_group-significance.qzv
- |__Analysis
-     |__Read_Quality
-     |__Rarefaction_Curve
-     |__Alpha_Diversity
-     |__Beta_Diversity
-     |__Taxa_Barplots
-     ...
+Microbiome
+ |__QIIME2
+ |   |__Classifiers
+ |       |__silva-138-99-nb-classifier.qza
+ |__Project1
+ |   |__FASTQ
+ |   |   |__Run1
+ |   |   |   |__sample_S1_R1_001.fastq.gz
+ |   |   |   |__sample_S1_R2_001.fastq.gz
+ |   |   |   ...
+ |   |   |__Run2
+ |   |       |__sample_S1_R1_001.fastq.gz
+ |   |       |__sample_S1_R2_001.fastq.gz
+ |   |       ...
+ |   |__Demux_Data
+ |   |   |__manifest-file-run1.tsv
+ |   |   |__manifest-file-run2.tsv
+ |   |   |__paired-end-demux-run1.qza
+ |   |   |__paired-end-demux-run2.qza
+ |   |__Pipeline
+ |   |   |__table-run1.qza
+ |   |   |__table-run2.qza
+ |   |   |__rep-seqs-run1.qza
+ |   |   |__rep-seqs-run2.qza
+ |   |   |__denoising-stats-run1.qza
+ |   |   |__denoising-stats-run2.qza
+ |   |   |__demux-run1.qzv
+ |   |   |__demux-run2.qzv
+ |   |   |__table-merged.qza
+ |   |   |__rep-seqs-merged.qza
+ |   |   |__sample-metadata.tsv
+ |   |   |__alpha-rarefaction-max.qzv
+ |   |   |__alpha-rarefaction-min.qzv
+ |   |   |__aligned-rep-seqs.qza
+ |   |   |__masked-aligned-rep-seqs.qza
+ |   |   |__unrooted-tree.qza
+ |   |   |__rooted-tree.qza
+ |   |   |__taxonomy.qza
+ |   |   |__taxa-bar-plots.qzv
+ |   |   |__core-metrics-results
+ |   |       |__jaccard_distance_matrix.qza
+ |   |       |__jaccard_pcoa_results.qza
+ |   |       |__jaccard_emperor.qzv
+ |   |       |__bray_curtis_distance_matrix.qza
+ |   |       |__bray_curtis_pcoa_results.qza
+ |   |       |__bray_curtis_emperor.qzv
+ |   |       |__unweighted_unifrac_distance_matrix.qza
+ |   |       |__unweighted_unifrac_pcoa_results.qza
+ |   |       |__unweighted_unifrac_emperor.qzv
+ |   |       |__weighted_unifrac_distance_matrix.qza
+ |   |       |__weighted_unifrac_pcoa_results.qza
+ |   |       |__weighted_unifrac_emperor.qzv
+ |   |       |__evenness_vector.qza
+ |   |       |__evenness_group-significance.qzv
+ |   |       |__shannon_vector.qza
+ |   |       |__shannon_group-significance.qzv
+ |   |       |__faith_pd_vector.qza
+ |   |       |__faith_pd_group-significance.qzv
+ |   |       |__observed_features_vector.qza
+ |   |       |__observed_features_group-significance.qzv
+ |   |__Analysis
+ |       |__Read_Quality
+ |       |__Rarefaction_Curve
+ |       |__Alpha_Diversity
+ |       |__Beta_Diversity
+ |       |__Taxa_Barplots
+ |       ...
+ |__Project2
+ ...
 ```
 
 
