@@ -283,7 +283,7 @@ qiime feature-classifier classify-sklearn \
 
 See also:
 
-* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#Classify-Taxonomy
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#classify-taxonomy
 
 
 
