@@ -16,7 +16,7 @@
     * [Contingency-Based Filtering](#Contingency-Based-Filtering)
     * [Total-Frequency-Based Filtering](#Total-Frequency-Based-Filtering)
     * [Taxonomy-Based Filtering](#Taxonomy-Based-Filtering)
-* [Taxonomy Classifier](#Taxonomy-Classifier)
+* [Classify Taxonomy](#Classify-Taxonomy)
 * [Taxonomy Classification](#Taxonomy-Classification)
 * [Differential Abundance](#Differential-Abundance)
 * [Taxonomy to Sequence](#Taxonomy-to-Sequence)
@@ -553,7 +553,7 @@ qiime feature-classifier fit-classifier-naive-bayes \
 
 
 
-# Taxonomy Classification <a name="Taxonomy-Classification"></a>
+# Classify Taxonomy <a name="Classify-Taxonomy"></a>
 
 I perform taxonomy classification with the `qiime feature-classifier classify-sklearn` command (click [here](https://docs.qiime2.org/2020.8/plugins/available/feature-classifier/classify-sklearn/) to see the official docs).
 

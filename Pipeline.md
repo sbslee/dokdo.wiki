@@ -281,6 +281,10 @@ qiime feature-classifier classify-sklearn \
 --o-classification taxonomy.qza
 ```
 
+See also:
+
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#classify-taxonomy
+
 
 
 
