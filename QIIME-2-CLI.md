@@ -9,7 +9,7 @@
 * [Beta Rarefaction](#Beta-Rarefaction)
 * [Compute Core Metrics](#Compute-Core-Metrics)
 * [Alpha Diversity](#Alpha-Diversity)
-* [Phylogenetic Tree](#Phylogenetic-Tree)
+* [Build Phylogenetic Tree](#Build-Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
     * [Sample-ID-Based Filtering](#Sample-ID-Based-Filtering)
     * [Feature-ID-Based Filtering](#Feature-ID-Based-Filtering)
@@ -329,11 +329,11 @@ q-value = adjusted p-value = p-value * (total number of hypotheses tested) / (ra
 
 
 
-# Phylogenetic Tree <a name="Phylogenetic-Tree"></a>
+# Build Phylogenetic Tree <a name="Build-Phylogenetic-Tree"></a>
 
-Constructing a phylogenetic tree of observed features is crucial for many of the downstream analyses. We can easily build a phylogenetic tree by following the four steps described below.
+Constructing a phylogenetic tree of observed features (i.e. representative sequences) is crucial for many of the downstream analyses. We can easily build a phylogenetic tree by following the four steps described below.
 
-Step 1: Carry out multiple sequence alignment using the Mafft program. This step can take a long time if you have many features; use `--p-n-threads` to speed up the process.
+**Step 1. Carry out multiple sequence alignment using the Mafft algorithm.** You can use `--p-n-threads` to speed up the process.
 
 ```
 qiime alignment mafft \
@@ -341,7 +341,11 @@ qiime alignment mafft \
 --o-alignment aligned-rep-seqs.qza
 ```
 
-Step 2: Mask unconserved and highly gapped positions from an alignment. These positions are generally considered to add noise to a resulting phylogenetic tree.
+```
+Saved FeatureData[AlignedSequence] to: aligned-rep-seqs.qza
+```
+
+**Step 2. Mask unconserved and highly gapped positions from an alignment.** These positions are generally considered to add noise to a resulting phylogenetic tree.
 
 ```
 qiime alignment mask \
@@ -349,7 +353,11 @@ qiime alignment mask \
 --o-masked-alignment masked-aligned-rep-seqs.qza
 ```
 
-Step 3: Create the tree using the Fasttree program. This step can take a long time if you have many features; use `--p-n-threads` to speed up the process.
+```
+Saved FeatureData[AlignedSequence] to: masked-aligned-rep-seqs.qza
+```
+
+**Step 3. Create the tree using the Fasttree algorithm.** You can use `--p-n-threads` to speed up the process.
 
 ```
 qiime phylogeny fasttree \
@@ -357,12 +365,20 @@ qiime phylogeny fasttree \
 --o-tree unrooted-tree.qza
 ```
 
-Step 4: Root the tree using the longest root
+```
+Saved Phylogeny[Unrooted] to: unrooted-tree.qza
+```
+
+**Step 4: Root the tree using the longest root.**
 
 ```
 qiime phylogeny midpoint-root \
 --i-tree unrooted-tree.qza \
 --o-rooted-tree rooted-tree.qza
+```
+
+```
+Saved Phylogeny[Rooted] to: rooted-tree.qza
 ```
 
 

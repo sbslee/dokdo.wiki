@@ -410,9 +410,18 @@ Frequency per feature:
 1.00    6576141.0
 ```
 
+
+
+
+
+
+
+
+
+
 # Step 6. Build Phylogenetic Tree <a name="Step-6-Build-Phylogenetic-Tree"></a>
 
-We build a rooted phylogenetic tree from the filtered sequences.
+We build a rooted phylogenetic tree from the representative sequences.
 
 ```
 qiime alignment mafft \
@@ -436,10 +445,19 @@ To give:
 
 ```
 Saved FeatureData[AlignedSequence] to: aligned-rep-seqs.qza
-aved FeatureData[AlignedSequence] to: masked-aligned-rep-seqs.qza
+Saved FeatureData[AlignedSequence] to: masked-aligned-rep-seqs.qza
 Saved Phylogeny[Unrooted] to: unrooted-tree.qza
 Saved Phylogeny[Rooted] to: rooted-tree.qza
 ```
+
+
+
+
+
+
+
+
+
 
 # Step 7. Create Rarefaction Curves <a name="Step-7-Create-Rarefaction-Curves"></a>
 
