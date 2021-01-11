@@ -182,7 +182,7 @@ qiime demux summarize \
 # Step 3. Identify ASVs <a name="Step-3-Identify-ASVs"></a>
 
 ```
-#File: qsubme-denoise-paired-run1.sh
+#File: qsubme-denoise-paired.sh
 #!/bin/bash
 
 export LC_ALL=en_US.utf-8
@@ -201,8 +201,12 @@ qiime dada2 denoise-paired \
 ```
 
 ```
-qsub -S /bin/sh -cwd -l h=$NODE_NAME -V -pe pePAC 45 qsubme-denoise-paired-run1.sh
+qsub -S /bin/sh -cwd -l h=$NODE_NAME -V -pe pePAC 45 qsubme-denoise-paired.sh
 ```
+
+See also:
+
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#identify-asvs
 
 
 
