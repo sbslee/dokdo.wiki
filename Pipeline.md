@@ -504,15 +504,24 @@ Saved Visualization to: core-metrics-results/jaccard_emperor.qzv
 Saved Visualization to: core-metrics-results/bray_curtis_emperor.qzv
 ```
 
+
+
+
+
+
+
+
+
+
 # Step 9. Compute Alpha Diversity <a name="Compute-Alpha-Diversity"></a>
 
-We compute alpha diversity using three different metrics: Faith's phylogenetic diversity (PD), Pielou's evenness index, and the Shannon diversity index.
+We compute alpha diversity using four different metrics: Faith's phylogenetic diversity (PD), Pielou's evenness index, and the Shannon diversity index.
 
 ```
 qiime diversity alpha-group-significance \
-> --i-alpha-diversity core-metrics-results/faith_pd_vector.qza \
-> --m-metadata-file sample-metadata.tsv \
-> --o-visualization core-metrics-results/faith_pd_group-significance.qzv
+--i-alpha-diversity core-metrics-results/faith_pd_vector.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/faith_pd_group-significance.qzv
 
 qiime diversity alpha-group-significance \
 --i-alpha-diversity core-metrics-results/evenness_vector.qza \
@@ -523,6 +532,11 @@ qiime diversity alpha-group-significance \
 --i-alpha-diversity core-metrics-results/shannon_vector.qza \
 --m-metadata-file sample-metadata.tsv \
 --o-visualization core-metrics-results/shannon_group-significance.qzv
+
+qiime diversity alpha-group-significance \
+--i-alpha-diversity core-metrics-results/observed_features_vector.qza \
+--m-metadata-file sample-metadata.tsv \
+--o-visualization core-metrics-results/observed_features_group-significance.qzv
 ```
 
 To give:
@@ -531,7 +545,17 @@ To give:
 Saved Visualization to: core-metrics-results/faith_pd_group-significance.qzv
 Saved Visualization to: core-metrics-results/evenness_group-significance.qzv
 Saved Visualization to: core-metrics-results/shannon_group-significance.qzv
+Saved Visualization to: core-metrics-results/observed_features_group-significance.qzv
 ```
+
+
+
+
+
+
+
+
+
 
 # Step 10. Create Taxonomy Barplot <a name="Create-Taxonomy-Barplot"></a>
 
