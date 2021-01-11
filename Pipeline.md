@@ -173,6 +173,10 @@ qiime demux summarize \
 --o-visualization demux.qzv
 ```
 
+See also:
+
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#import-sequences-to-qiime-2-
+
 
 
 
@@ -207,7 +211,7 @@ qsub -S /bin/sh -cwd -l h=$NODE_NAME -V -pe pePAC 45 qsubme-denoise-paired.sh
 
 See also:
 
-* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#identify-asvs
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#identify-asvs-
 
 
 
@@ -283,7 +287,7 @@ qiime feature-classifier classify-sklearn \
 
 See also:
 
-* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#classify-taxonomy
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#classify-taxonomy-
 
 
 
