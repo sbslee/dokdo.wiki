@@ -275,15 +275,15 @@ export LC_ALL=en_US.utf-8
 export LANG=en_US.utf-8
 
 qiime feature-classifier classify-sklearn \
---i-classifier <path_to_classifier> \
---i-reads rep-seqs-s2-f10.qza \
+--i-classifier $TAXONOMY_CLASSIFIER \
+--i-reads rep-seqs.qza \
 --p-n-jobs 40 \
 --o-classification taxonomy.qza
 ```
 
 See also:
 
-* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#classify-taxonomy
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#Classify-Taxonomy
 
 
 
