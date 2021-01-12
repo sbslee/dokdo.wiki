@@ -89,12 +89,16 @@ qiime tools import \
 
 Note that you can easily create a `manifest-file.tsv` using the `make_manifest` [command in Dokdo](https://github.com/sbslee/dokdo/wiki/Dokdo-CLI#make_manifest).
 
-Once importing is finished, I create a `demux.qzv` file in order to assess the read quality.
+Once importing is finished, we create a `demux.qzv` file in order to assess the read quality.
 
 ```
 qiime demux summarize \
 --i-data paired-end-demux.qza \
 --o-visualization demux.qzv
+```
+
+```
+Saved Visualization to: demux.qzv
 ```
 
 
