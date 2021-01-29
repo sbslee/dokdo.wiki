@@ -312,6 +312,8 @@ output/Useful-Information/output.pdf \
 --format pdf
 ```
 
+[output.pdf](https://drive.google.com/file/d/1j8iPkWjcM6ZxmHDV9xERaxUWZS1uGpJg/view?usp=sharing)
+
 ```
 $ lefse-plot_cladogram.py \
 output/Useful-Information/output.res \
@@ -319,7 +321,7 @@ output/Useful-Information/output.cladogram.pdf \
 --format pdf
 ```
 
-<img src="output/Useful-Information/output.cladogram.pdf" height="50"/>
+[output.cladogram.pdf](https://drive.google.com/file/d/14RK9vKT_yiR17e7IXFH9hywKW3_JVfKJ/view?usp=sharing)
 
 
 
