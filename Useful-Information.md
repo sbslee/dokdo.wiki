@@ -305,7 +305,7 @@ Number of significantly discriminative features: 199 ( 199 ) before internal wil
 Number of discriminative features with abs LDA score > 2.0 : 199
 ```
 
-To list the discriminative features and their LDA scores:
+We can list the discriminative features and their LDA scores:
 
 ```
 $ lefse-plot_res.py \
@@ -314,9 +314,7 @@ output/Useful-Information/output.pdf \
 --format pdf
 ```
 
-Click [here](https://drive.google.com/file/d/1j8iPkWjcM6ZxmHDV9xERaxUWZS1uGpJg/view?usp=sharing) to view the `output.pdf` file.
-
-To visualize the cladogram of the discriminative features:
+Click [here](https://drive.google.com/file/d/1j8iPkWjcM6ZxmHDV9xERaxUWZS1uGpJg/view?usp=sharing) to view the `output.pdf` file. Finally, we can create a cladogram of the discriminative features:
 
 ```
 $ lefse-plot_cladogram.py \
