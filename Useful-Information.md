@@ -259,6 +259,8 @@ ADLEx2 is an unified platform for differential abundance analysis. It involves a
 
 ## LEfSe <a name="LEfSe"></a>
 
+In this section, I will explain how I run the LEfSe (linear discriminant analysis effect size) tool.
+
 Lin and Peddada, 2020 write:
 
 > LEfSe method is more a discriminant analysis method rather than a DA method
@@ -271,7 +273,7 @@ $ conda activate lefse
 $ conda install -c bioconda -c conda-forge lefse
 ```
 
-We need to create an input file for LEfSe. I will use the moving pictures tutorial as an example.
+We can create an input file for LEfSe. I will use the moving pictures tutorial as an example (run below in the QIIME 2 environment).
 
 ```
 $ dokdo prepare-lefse \
@@ -284,7 +286,7 @@ $ dokdo prepare-lefse \
 -w "[body-site] IN ('tongue', 'gut', 'left palm')"
 ```
 
-Next, we need to format the input table:
+Next, we need to format the input table (run below in the LEfSe environment):
 
 ```
 $ lefse-format_input.py \
@@ -296,7 +298,7 @@ output/Useful-Information/formatted_table.in \
 --output_table output/Useful-Information/formatted_table.tsv
 ```
 
-We can run LEfSe with:
+We can run LEfSe with (run below in the LEfSe environment):
 
 ```
 $ run_lefse.py \
@@ -311,7 +313,7 @@ Number of significantly discriminative features: 199 ( 199 ) before internal wil
 Number of discriminative features with abs LDA score > 2.0 : 199
 ```
 
-We can then list the discriminative features and their LDA scores:
+We can then list the discriminative features and their LDA scores (run below in the LEfSe environment):
 
 ```
 $ lefse-plot_res.py \
@@ -320,7 +322,9 @@ output/Useful-Information/output.pdf \
 --format pdf
 ```
 
-Click [here](https://drive.google.com/file/d/1j8iPkWjcM6ZxmHDV9xERaxUWZS1uGpJg/view?usp=sharing) to view the `output.pdf` file. Finally, we can create a cladogram for the discriminative features:
+Click [here](https://drive.google.com/file/d/1j8iPkWjcM6ZxmHDV9xERaxUWZS1uGpJg/view?usp=sharing) to view the `output.pdf` file.
+
+Finally, you can create a cladogram for the discriminative features (run below in the LEfSe environment):
 
 ```
 $ lefse-plot_cladogram.py \
