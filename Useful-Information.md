@@ -271,7 +271,7 @@ $ conda activate lefse
 $ conda install -c bioconda -c conda-forge lefse
 ```
 
-Next, you need to create an input file for LEfSe. I will use the moving pictures tutorial as an example.
+We need to create an input file for LEfSe. I will use the moving pictures tutorial as an example.
 
 ```
 $ dokdo prepare-lefse \
@@ -284,6 +284,8 @@ $ dokdo prepare-lefse \
 -w "[body-site] IN ('tongue', 'gut', 'left palm')"
 ```
 
+Next, we need to format the input table:
+
 ```
 $ lefse-format_input.py \
 output/Useful-Information/input_table.tsv \
@@ -294,18 +296,22 @@ output/Useful-Information/formatted_table.in \
 --output_table output/Useful-Information/formatted_table.tsv
 ```
 
+We can run LEfSe with:
+
 ```
 $ run_lefse.py \
 output/Useful-Information/formatted_table.in \
 output/Useful-Information/output.res
 ```
 
+Which will give:
+
 ```
 Number of significantly discriminative features: 199 ( 199 ) before internal wilcoxon
 Number of discriminative features with abs LDA score > 2.0 : 199
 ```
 
-We can list the discriminative features and their LDA scores:
+We can then list the discriminative features and their LDA scores:
 
 ```
 $ lefse-plot_res.py \
@@ -314,7 +320,7 @@ output/Useful-Information/output.pdf \
 --format pdf
 ```
 
-Click [here](https://drive.google.com/file/d/1j8iPkWjcM6ZxmHDV9xERaxUWZS1uGpJg/view?usp=sharing) to view the `output.pdf` file. Finally, we can create a cladogram of the discriminative features:
+Click [here](https://drive.google.com/file/d/1j8iPkWjcM6ZxmHDV9xERaxUWZS1uGpJg/view?usp=sharing) to view the `output.pdf` file. Finally, we can create a cladogram for the discriminative features:
 
 ```
 $ lefse-plot_cladogram.py \
