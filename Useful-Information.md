@@ -11,6 +11,7 @@
 * [Differential Abundance](#Differential-Abundance)
     * [Paired Testing](#Paired-Testing)
     * [ALDEx2](#ALDEx2)
+    * [LEfSe](#LEfSe)
 * [Common Contaminants and Negative Controls](#Common-Contaminants-and-Negative-Controls)
     * [Index Hopping](#Index-Hopping)
     * [Removing Contaminants](#Removing-Contaminants)
@@ -250,6 +251,75 @@ ADLEx2 is an unified platform for differential abundance analysis. It involves a
 
 
 
+
+
+
+
+
+
+## LEfSe <a name="LEfSe"></a>
+
+Lin and Peddada, 2020 write:
+
+> LEfSe method is more a discriminant analysis method rather than a DA method
+
+In order to run LEfSe, you first need to set up a new conda environment (credit: Mike Robeson from QIIME 2 in this [post](https://forum.qiime2.org/t/qiime2-to-lefse/13132/3)):
+
+```
+$ conda create -n lefse -c conda-forge python=2.7.15
+$ conda activate lefse
+$ conda install -c bioconda -c conda-forge lefse
+```
+
+Next, you need to create an input file for LEfSe. I will use the moving pictures tutorial as an example.
+
+```
+$ dokdo prepare-lefse \
+-t data/moving-pictures-tutorial/table.qza \
+-x data/moving-pictures-tutorial/taxonomy.qza \
+-m data/moving-pictures-tutorial/sample-metadata.tsv \
+-o output/Useful-Information/input_table.tsv \
+-c body-site \
+-u subject \
+-w "[body-site] IN ('tongue', 'gut', 'left palm')"
+```
+
+```
+$ lefse-format_input.py \
+output/Useful-Information/input_table.tsv \
+output/Useful-Information/formatted_table.in \
+-c 1 \
+-u 2 \
+-o 1000000 \
+--output_table output/Useful-Information/formatted_table.tsv
+```
+
+```
+$ run_lefse.py \
+output/Useful-Information/formatted_table.in \
+output/Useful-Information/output.res
+```
+
+```
+Number of significantly discriminative features: 199 ( 199 ) before internal wilcoxon
+Number of discriminative features with abs LDA score > 2.0 : 199
+```
+
+```
+$ lefse-plot_res.py \
+output/Useful-Information/output.res \
+output/Useful-Information/output.pdf \
+--format pdf
+```
+
+```
+$ lefse-plot_cladogram.py \
+output/Useful-Information/output.res \
+output/Useful-Information/output.cladogram.pdf \
+--format pdf
+```
+
+<img src="output/Useful-Information/output.cladogram.pdf" height="50"/>
 
 
 
