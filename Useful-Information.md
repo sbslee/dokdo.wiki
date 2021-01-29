@@ -312,7 +312,7 @@ output/Useful-Information/output.pdf \
 --format pdf
 ```
 
-To view the `output.pdf` file: [click](https://drive.google.com/file/d/1j8iPkWjcM6ZxmHDV9xERaxUWZS1uGpJg/view?usp=sharing)
+Click [here](https://drive.google.com/file/d/1j8iPkWjcM6ZxmHDV9xERaxUWZS1uGpJg/view?usp=sharing) to view the `output.pdf` file.
 
 ```
 $ lefse-plot_cladogram.py \
@@ -321,7 +321,7 @@ output/Useful-Information/output.cladogram.pdf \
 --format pdf
 ```
 
-To view the `output.cladogram.pdf` file: [click](https://drive.google.com/file/d/14RK9vKT_yiR17e7IXFH9hywKW3_JVfKJ/view?usp=sharing)
+Click [here](https://drive.google.com/file/d/14RK9vKT_yiR17e7IXFH9hywKW3_JVfKJ/view?usp=sharing) to view the `output.cladogram.pdf` file.
 
 
 
