@@ -259,11 +259,9 @@ ADLEx2 is an unified platform for differential abundance analysis. It involves a
 
 ## LEfSe <a name="LEfSe"></a>
 
-In this section, I will explain how I run the LEfSe (linear discriminant analysis effect size) tool.
+In this section, I will explain how I run the LEfSe (linear discriminant analysis effect size) tool. But before I do that, it is important to acknowledge this:
 
-Lin and Peddada, 2020 write:
-
-> LEfSe method is more a discriminant analysis method rather than a DA method
+> LEfSe method is more a discriminant analysis method rather than a DA method. (Lin and Peddada, 2020; PMID: 33268781)
 
 In order to run LEfSe, you first need to set up a new conda environment (credit: Mike Robeson from QIIME 2 in this [post](https://forum.qiime2.org/t/qiime2-to-lefse/13132/3)):
 
