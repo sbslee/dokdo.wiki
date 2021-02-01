@@ -259,11 +259,19 @@ ADLEx2 is an unified platform for differential abundance analysis. It involves a
 
 ## LEfSe <a name="LEfSe"></a>
 
-In this section, I will explain how I run the LEfSe (linear discriminant analysis effect size) tool. But before I do that, it is important to acknowledge this:
+In this section, I will walk you through how I run the LEfSe (linear discriminant analysis effect size) tool. But before I do that, it is important for you to acknowledge this:
 
 > LEfSe method is more a discriminant analysis method rather than a DA method. (Lin and Peddada, 2020; PMID: 33268781)
 
-In order to run LEfSe, you first need to set up a new conda environment (credit: Mike Robeson from QIIME 2 in this [post](https://forum.qiime2.org/t/qiime2-to-lefse/13132/3)):
+Now, in order to use LEfSe, you will need to open two Terminal windows: one for your usual QIIME 2 environment and another for running LEfSe. For the latter, you should create a new conda environment for installing LEfSe.
+
+Terminal for running QIIME 2 and Dokdo:
+
+```
+$ conda activate qiime2-2020.8
+```
+
+Terminal for running LEfSe:
 
 ```
 $ conda create -n lefse -c conda-forge python=2.7.15
@@ -271,7 +279,7 @@ $ conda activate lefse
 $ conda install -c bioconda -c conda-forge lefse
 ```
 
-We can create an input file for LEfSe. I will use the moving pictures tutorial as an example (run below in the QIIME 2 environment).
+First, we create an input file for LEfSe from a QIIME 2 feature table. I will use the "Moving Pictures" tutorial as an example (run below in the QIIME 2 terminal).
 
 ```
 $ dokdo prepare-lefse \
@@ -284,7 +292,7 @@ $ dokdo prepare-lefse \
 -w "[body-site] IN ('tongue', 'gut', 'left palm')"
 ```
 
-Next, we need to format the input table (run below in the LEfSe environment):
+Next, we need to format the input table (run below in the LEfSe terminal):
 
 ```
 $ lefse-format_input.py \
@@ -296,7 +304,7 @@ output/Useful-Information/formatted_table.in \
 --output_table output/Useful-Information/formatted_table.tsv
 ```
 
-We can run LEfSe with (run below in the LEfSe environment):
+We can run LEfSe with (run below in the LEfSe terminal):
 
 ```
 $ run_lefse.py \
@@ -311,7 +319,7 @@ Number of significantly discriminative features: 199 ( 199 ) before internal wil
 Number of discriminative features with abs LDA score > 2.0 : 199
 ```
 
-We can then list the discriminative features and their LDA scores (run below in the LEfSe environment):
+We can then list the discriminative features and their LDA scores (run below in the LEfSe terminal):
 
 ```
 $ lefse-plot_res.py \
@@ -322,7 +330,7 @@ output/Useful-Information/output.pdf \
 
 Click [here](https://drive.google.com/file/d/1j8iPkWjcM6ZxmHDV9xERaxUWZS1uGpJg/view?usp=sharing) to view the `output.pdf` file.
 
-Finally, you can create a cladogram for the discriminative features (run below in the LEfSe environment):
+Finally, you can create a cladogram for the discriminative features (run below in the LEfSe terminal):
 
 ```
 $ lefse-plot_cladogram.py \
