@@ -316,6 +316,7 @@ output/Useful-Information/formatted_table.in \
 ```
 
 Click [here](https://drive.google.com/file/d/15mGD3Fh0LMMNRrejkeTOEkw-A6ckCQWp/view?usp=sharing) to view the `formatted_table.in` file.
+
 Click [here](https://drive.google.com/file/d/1XWbx20ZtWbyHyyHzV7AopYM5vNXNAtA6/view?usp=sharing) to view the `formatted_table.tsv` file.
 
 We can run LEfSe with (run below in the LEfSe terminal):
@@ -326,7 +327,7 @@ output/Useful-Information/formatted_table.in \
 output/Useful-Information/output.res
 ```
 
-Click [here](https://drive.google.com/file/d/18-ZRFue0Nar2FTTWpHS2Fvw6lLJJaMN1/view?usp=sharing) to view the `output.pdf` file.
+Click [here](https://drive.google.com/file/d/18-ZRFue0Nar2FTTWpHS2Fvw6lLJJaMN1/view?usp=sharing) to view the `output.res` file.
 
 Which will give:
 
