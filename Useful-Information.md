@@ -263,7 +263,7 @@ In this section, I will walk you through how I run the LEfSe (linear discriminan
 
 > LEfSe method is more a discriminant analysis method rather than a DA method. (Lin and Peddada, 2020; PMID: 33268781)
 
-Now, in order to use LEfSe, you will need to open two Terminal windows: one for your usual QIIME 2 environment and another for running LEfSe. For the latter, you should create a new conda environment to install LEfSe.
+In order to use LEfSe, you will need to open two Terminal windows: one for your usual QIIME 2 environment and another for running LEfSe. For the latter, you should create a new conda environment and install LEfSe as described below.
 
 1. Terminal for running QIIME 2 and Dokdo:
 
@@ -288,7 +288,7 @@ $ conda activate lefse
 $ conda install -c bioconda -c conda-forge lefse
 ```
 
-First, we create an input file for LEfSe from a QIIME 2 feature table. I will use the "Moving Pictures" tutorial as an example (run below in the QIIME 2 terminal).
+After you have both terminals set up, you can create an input file for LEfSe from a QIIME 2 feature table. We will use the "Moving Pictures" tutorial as an example (run below in the QIIME 2 terminal).
 
 ```
 $ dokdo prepare-lefse \
