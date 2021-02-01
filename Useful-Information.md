@@ -271,7 +271,7 @@ In order to use LEfSe, you will need to open two Terminal windows: one for your 
 $ conda activate qiime2-2020.8
 ```
 
-If you do not have the `1.5.0-dev` version of Dokdo not installed in this environment, you can do so by:
+If you do not have the `1.5.0-dev` version of Dokdo installed in this environment, you can do so by:
 
 ```
 $ git clone https://github.com/sbslee/dokdo
