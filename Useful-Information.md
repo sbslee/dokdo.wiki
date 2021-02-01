@@ -301,6 +301,8 @@ $ dokdo prepare-lefse \
 -w "[body-site] IN ('tongue', 'gut', 'left palm')"
 ```
 
+Click [here](https://drive.google.com/file/d/1T1frBGv3EaN5OtVtkGoJDYq1_V6GZy6L/view?usp=sharing) to view the `input_table.tsv` file.
+
 Next, we need to format the input table (run below in the LEfSe terminal):
 
 ```
@@ -313,6 +315,9 @@ output/Useful-Information/formatted_table.in \
 --output_table output/Useful-Information/formatted_table.tsv
 ```
 
+Click [here](https://drive.google.com/file/d/15mGD3Fh0LMMNRrejkeTOEkw-A6ckCQWp/view?usp=sharing) to view the `formatted_table.in` file.
+Click [here](https://drive.google.com/file/d/1XWbx20ZtWbyHyyHzV7AopYM5vNXNAtA6/view?usp=sharing) to view the `formatted_table.tsv` file.
+
 We can run LEfSe with (run below in the LEfSe terminal):
 
 ```
@@ -320,6 +325,8 @@ $ run_lefse.py \
 output/Useful-Information/formatted_table.in \
 output/Useful-Information/output.res
 ```
+
+Click [here](https://drive.google.com/file/d/18-ZRFue0Nar2FTTWpHS2Fvw6lLJJaMN1/view?usp=sharing) to view the `output.pdf` file.
 
 Which will give:
 
