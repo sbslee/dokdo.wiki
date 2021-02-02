@@ -457,7 +457,7 @@ plt.savefig('images/Dokdo-API/Plotting-QIIME-2-Objects-2C.png')
 ## get_mf <a name="get_mf"></a>
 
 ```
-Help on function get_mf in module api:
+Help on function get_mf in module dokdo.api:
 
 get_mf(metadata)
     This method automatically detects the type of input metadata and converts
@@ -477,7 +477,7 @@ get_mf(metadata)
 This is a simple example.
 
 ```
-mf = api.get_mf('data/moving-pictures-tutorial/sample-metadata.tsv')
+mf = dokdo.get_mf('data/moving-pictures-tutorial/sample-metadata.tsv')
 mf.head()
 ```
 
