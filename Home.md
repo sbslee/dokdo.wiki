@@ -28,10 +28,12 @@ Welcome to the Wiki page for Dokdo! Dokdo is a super lightweight Python package 
 
 # Getting Started <a name="Getting-Started"></a>
 
-No installation is necessary. Simply clone the Dokdo repository and off you go!
+To install Dokdo, enter the following in your terminal:
 
 ```
 $ git clone https://github.com/sbslee/dokdo
+$ cd dokdo
+$ pip install .
 ```
 
 Dokdo is built with the QIIME 2 API, so it must be run in an environment where QIIME 2 is already installed. For example, if you use the [Anaconda](https://www.anaconda.com/) distribution, activate your conda environment with QIIME 2 before using Dokdo. This can be done in Terminal with the following:
