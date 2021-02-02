@@ -1,3 +1,5 @@
+**Important note: This page assumes you are using the latest Dokdo version 1.5.0. If you are using an older version, please consider updating.**
+
 # Table of Contents
 
 * [Introduction](#Introduction)
