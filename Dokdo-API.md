@@ -2067,7 +2067,7 @@ from qiime2 import Metadata
 metadata = Metadata.load('data/moving-pictures-tutorial/sample-metadata.tsv')
 sample_names = ['L2S240', 'L3S242', 'L2S155', 'L4S63', 'L2S175', 'L3S313', 'L2S204', 'L4S112', 'L2S222', 'L4S137']
 metadata = metadata.filter_ids(sample_names)
-mf = api.get_mf(metadata)
+mf = dokdo.get_mf(metadata)
 mf
 ```
 
