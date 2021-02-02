@@ -2505,7 +2505,7 @@ plt.savefig('images/Dokdo-API/heatmap-2-20210202.png')
 
 
 
-## heatmap <a name="regplot"></a>
+## regplot <a name="regplot"></a>
 
 ```
 Help on function regplot in module dokdo.api:
@@ -2546,3 +2546,190 @@ regplot(taxon, csv_file, subject, category, group1, group2, label=None, ax=None,
     --------
     taxa_abundance_box_plot
 ```
+
+Below is a simple example where we pretend we only have the samples shown below. We are interested in comparing the relative abundance of Preteobacteria between the left palm and the right palm. We also want to perofrm the comparison in the context of days-since-experiment-start (i.e. paired comparison).
+
+```
+from qiime2 import Metadata
+
+metadata = Metadata.load('data/moving-pictures-tutorial/sample-metadata.tsv')
+sample_names = ['L2S240', 'L3S242', 'L2S155', 'L4S63', 'L2S175', 'L3S313', 'L2S204', 'L4S112', 'L2S222', 'L4S137']
+metadata = metadata.filter_ids(sample_names)
+mf = dokdo.get_mf(metadata)
+mf
+```
+
+<div>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>barcode-sequence</th>
+      <th>body-site</th>
+      <th>year</th>
+      <th>month</th>
+      <th>day</th>
+      <th>subject</th>
+      <th>reported-antibiotic-usage</th>
+      <th>days-since-experiment-start</th>
+    </tr>
+    <tr>
+      <th>sample-id</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>L2S155</th>
+      <td>ACGATGCGACCA</td>
+      <td>left palm</td>
+      <td>2009.0</td>
+      <td>1.0</td>
+      <td>20.0</td>
+      <td>subject-1</td>
+      <td>No</td>
+      <td>84.0</td>
+    </tr>
+    <tr>
+      <th>L2S175</th>
+      <td>AGCTATCCACGA</td>
+      <td>left palm</td>
+      <td>2009.0</td>
+      <td>2.0</td>
+      <td>17.0</td>
+      <td>subject-1</td>
+      <td>No</td>
+      <td>112.0</td>
+    </tr>
+    <tr>
+      <th>L2S204</th>
+      <td>ATGCAGCTCAGT</td>
+      <td>left palm</td>
+      <td>2009.0</td>
+      <td>3.0</td>
+      <td>17.0</td>
+      <td>subject-1</td>
+      <td>No</td>
+      <td>140.0</td>
+    </tr>
+    <tr>
+      <th>L2S222</th>
+      <td>CACGTGACATGT</td>
+      <td>left palm</td>
+      <td>2009.0</td>
+      <td>4.0</td>
+      <td>14.0</td>
+      <td>subject-1</td>
+      <td>No</td>
+      <td>168.0</td>
+    </tr>
+    <tr>
+      <th>L3S242</th>
+      <td>ACAGTTGCGCGA</td>
+      <td>right palm</td>
+      <td>2008.0</td>
+      <td>10.0</td>
+      <td>28.0</td>
+      <td>subject-1</td>
+      <td>Yes</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>L3S313</th>
+      <td>AGTGTCACGGTG</td>
+      <td>right palm</td>
+      <td>2009.0</td>
+      <td>2.0</td>
+      <td>17.0</td>
+      <td>subject-1</td>
+      <td>No</td>
+      <td>112.0</td>
+    </tr>
+    <tr>
+      <th>L2S240</th>
+      <td>CATATCGCAGTT</td>
+      <td>left palm</td>
+      <td>2008.0</td>
+      <td>10.0</td>
+      <td>28.0</td>
+      <td>subject-2</td>
+      <td>Yes</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>L4S63</th>
+      <td>CTCGTGGAGTAG</td>
+      <td>right palm</td>
+      <td>2009.0</td>
+      <td>1.0</td>
+      <td>20.0</td>
+      <td>subject-2</td>
+      <td>No</td>
+      <td>84.0</td>
+    </tr>
+    <tr>
+      <th>L4S112</th>
+      <td>GCGTTACACACA</td>
+      <td>right palm</td>
+      <td>2009.0</td>
+      <td>3.0</td>
+      <td>17.0</td>
+      <td>subject-2</td>
+      <td>No</td>
+      <td>140.0</td>
+    </tr>
+    <tr>
+      <th>L4S137</th>
+      <td>GAACTGTATCTC</td>
+      <td>right palm</td>
+      <td>2009.0</td>
+      <td>4.0</td>
+      <td>14.0</td>
+      <td>subject-2</td>
+      <td>No</td>
+      <td>168.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+Next, we will run the `taxa_abundance_box_plot()` method to create the input file for the `regplot()` method.
+
+```
+qzv_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
+
+dokdo.taxa_abundance_box_plot(qzv_file,
+                              level=2,
+                              hue='body-site',
+                              taxa_names=['k__Bacteria;p__Proteobacteria'],
+                              show_others=False,
+                              figsize=(6, 6),
+                              sample_names=sample_names,
+                              add_datapoints=True,
+                              include_samples={'body-site': ['left palm', 'right palm']},
+                              csv_file='output/Dokdo-API/addpairs.csv',
+                              artist_kwargs=dict(show_legend=True, ymax=70))
+```
+
+Finally, run the `regplot()` method.
+
+```
+dokdo.regplot('k__Bacteria;p__Proteobacteria',
+              'output/Dokdo-API/addpairs.csv',
+              'days-since-experiment-start',
+              'body-site',
+              'left palm',
+              'right palm')
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/regplot-1-20210203.png')
+```
+
+[[images/Dokdo-API/regplot-1-20210203.png]]
