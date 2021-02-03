@@ -87,7 +87,7 @@ qiime tools import \
 --output-path paired-end-demux.qza
 ```
 
-Note that you can easily create a `manifest-file.tsv` using the `make_manifest` [command in Dokdo](https://github.com/sbslee/dokdo/wiki/Dokdo-CLI#make_manifest).
+Note that you can easily create a `manifest-file.tsv` using the `make-manifest` [command in Dokdo](https://github.com/sbslee/dokdo/wiki/Dokdo-CLI#make-manifest).
 
 Once importing is finished, we create a `demux.qzv` file in order to assess the read quality.
 
