@@ -243,10 +243,6 @@ qiime feature-table merge \
 --o-merged-table table-merged.qza
 ```
 
-```
-Saved FeatureTable[Frequency] to: table-merged.qza
-```
-
 We can also merge multiple representative sequences with the following:
 
 ```
@@ -255,10 +251,6 @@ qiime feature-table merge-seqs \
 --i-data rep-seqs-run2.qza \
 --i-data rep-seqs-run3.qza \
 --o-merged-data rep-seqs-merged.qza
-```
-
-```
-Saved FeatureData[Sequence] to: rep-seqs-merged.qza
 ```
 
 

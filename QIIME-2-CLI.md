@@ -191,13 +191,23 @@ qiime feature-table merge \
 --i-tables table-1.qza \
 --i-tables table-2.qza \
 --i-tables table-3.qza \
---o-merged-table table.qza
+--o-merged-table table-merged.qza
+```
 
+```
+Saved FeatureTable[Frequency] to: table-merged.qza
+```
+
+```
 qiime feature-table merge-seqs \
 --i-data rep-seqs-1.qza \
 --i-data rep-seqs-2.qza \
 --i-data rep-seqs-3.qza \
---o-merged-data rep-seqs.qza
+--o-merged-data rep-seqs-merged.qza
+```
+
+```
+Saved FeatureData[Sequence] to: rep-seqs-merged.qza
 ```
 
 
