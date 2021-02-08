@@ -160,6 +160,12 @@ After demultiplexing is finished, the end product should be a directory containi
 # Step 2. Import Sequences to QIIME 2 <a name="Step-2-Import-Sequences-to-QIIME-2"></a>
 
 ```
+dokdo make-manifest \
+-i $FASTA_DIR \
+-o manifest_file.tsv
+```
+
+```
 qiime tools import \
 --type 'SampleData[PairedEndSequencesWithQuality]' \
 --input-path manifest_file.tsv \
