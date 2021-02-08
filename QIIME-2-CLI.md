@@ -188,9 +188,9 @@ qiime metadata tabulate \
 
 ```
 qiime feature-table merge \
---i-tables table-1.qza \
---i-tables table-2.qza \
---i-tables table-3.qza \
+--i-tables table-run1.qza \
+--i-tables table-run2.qza \
+--i-tables table-run3.qza \
 --o-merged-table table-merged.qza
 ```
 
@@ -200,9 +200,9 @@ Saved FeatureTable[Frequency] to: table-merged.qza
 
 ```
 qiime feature-table merge-seqs \
---i-data rep-seqs-1.qza \
---i-data rep-seqs-2.qza \
---i-data rep-seqs-3.qza \
+--i-data rep-seqs-run1.qza \
+--i-data rep-seqs-run2.qza \
+--i-data rep-seqs-run3.qza \
 --o-merged-data rep-seqs-merged.qza
 ```
 
