@@ -308,7 +308,7 @@ At this point, your (merged) feature table will probably contain lots of false p
 We need to find the range of ASV frequency.
 
 ```
-python3 ~/dokdo/cli.py summarize table.qza
+dokdo summarize table.qza
 ```
 
 To give:
@@ -388,7 +388,7 @@ qiime feature-table filter-seqs \
 We need to find the range of ASV frequency.
 
 ```
-python3 ~/dokdo/cli.py summarize filtered-table.qza
+dokdo summarize filtered-table.qza
 ```
 
 To give:
