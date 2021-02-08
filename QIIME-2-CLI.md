@@ -230,6 +230,9 @@ qiime diversity alpha-rarefaction \
 --o-visualization alpha-rarefaction.qzv
 ```
 
+```
+Saved Visualization to: alpha-rarefaction.qzv
+```
 
 
 
@@ -427,6 +430,10 @@ qiime feature-table filter-seqs \
 --o-filtered-data filtered-rep-seqs.qza
 ```
 
+```
+Saved FeatureData[Sequence] to: filtered-rep-seqs.qza
+```
+
 ## Sample-ID-Based Filtering <a name="Sample-ID-Based-Filtering"></a>
 
 The following will retain the samples specified in a metadata file.
@@ -494,6 +501,10 @@ qiime feature-table filter-features \
 --o-filtered-table filtered-table.qza
 ```
 
+```
+Saved FeatureTable[Frequency] to: filtered-table.qza
+```
+
 To filter for samples whose `body-site` is either `left palm` or `right palm`:
 
 ```
@@ -515,6 +526,10 @@ qiime feature-table filter-features \
 --o-filtered-table table-s2-f10.qza
 ```
 
+```
+Saved FeatureTable[Frequency] to: filtered-table.qza
+```
+
 ## Taxonomy-Based Filtering <a name="Taxonomy-Based-Filtering"></a>
 
 Click [here](https://docs.qiime2.org/2020.8/tutorials/filtering/) to see a comprehensive QIIME2 tutorial related to filtering data.
@@ -525,6 +540,10 @@ qiime taxa filter-table \
 --i-taxonomy taxonomy-c0.qza \
 --p-exclude mitochondria,chloroplast \
 --o-filtered-table filtered-table.qza
+```
+
+```
+Saved FeatureTable[Frequency] to: filtered-table.qza
 ```
 
 
@@ -610,6 +629,10 @@ qiime taxa barplot \
 --i-taxonomy taxonomy.qza \
 --m-metadata-file sample-metadata.tsv \
 --o-visualization taxa-bar-plots.qzv
+```
+
+```
+Saved Visualization to: taxa-bar-plots.qzv
 ```
 
 
