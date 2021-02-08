@@ -425,7 +425,7 @@ Frequency per feature:
 We build a rooted phylogenetic tree from the representative sequences.
 
 ```
-qsub -S /bin/sh -cwd -l h=$NODE_NAME -V -pe pePAC 45 qsubme-denoise-paired.sh
+qsub -S /bin/sh -cwd -l h=$NODE_NAME -V -pe pePAC 45 qsubme-build-tree.sh
 ```
 
 ```
