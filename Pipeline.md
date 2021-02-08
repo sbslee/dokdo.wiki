@@ -181,6 +181,7 @@ qiime demux summarize \
 
 See also:
 
+* https://github.com/sbslee/dokdo/wiki/Dokdo-CLI#make-manifest-
 * https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#import-sequences-to-qiime-2-
 
 
