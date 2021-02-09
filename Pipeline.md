@@ -5,7 +5,7 @@
 * [Step 1. Demultiplexing](#Step-1-Demultiplexing)
 * [Step 2. Import Sequences to QIIME 2](#Step-2-Import-Sequences-to-QIIME-2)
 * [Step 3. Identify ASVs](#Step-3-Identify-ASVs)
-* [Step 4. Merge Sequencing Runs](#Step-4-Merge-Sequencing-Runs)
+* [Step 4. Merge Multiple Sequencing Runs](#Step-4-Merge-Multiple-Sequencing-Runs)
 * [Step 5. Classify Taxonomy](#Step-5-Classify-Taxonomy)
 * [Step 6. Summarize and Filter ASV Table](#Step-6-Summarize-and-Filter-ASV-Table)
 * [Step 7. Build Phylogenetic Tree](#Step-7-Build-Phylogenetic-Tree)
@@ -229,7 +229,7 @@ See also:
 
 
 
-# Step 4. Merge Sequencing Runs <a name="Step-4-Merge-Sequencing-Runs"></a>
+# Step 4. Merge Multiple Sequencing Runs <a name="Step-4-Merge-Multiple-Sequencing-Runs"></a>
 
 **Note: This step can be skipped if there was only one sequencing run.**
 
@@ -253,6 +253,9 @@ qiime feature-table merge-seqs \
 --o-merged-data rep-seqs-merged.qza
 ```
 
+See also:
+
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#merge-multiple-sequencing-runs-
 
 
 
@@ -454,6 +457,10 @@ qiime phylogeny midpoint-root \
 --o-rooted-tree rooted-tree.qza
 ```
 
+See also:
+
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#build-phylogenetic-tree-
+
 
 
 
@@ -574,4 +581,6 @@ qiime taxa barplot \
 --o-visualization taxa-bar-plots.qzv
 ```
 
-* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#alpha-diversity-
+See also:
+
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#create-taxonomy-barplot-
