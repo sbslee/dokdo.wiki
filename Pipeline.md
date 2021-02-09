@@ -510,6 +510,10 @@ qiime diversity core-metrics-phylogenetic \
 --output-dir core-metrics-results
 ```
 
+See also:
+
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#compute-core-metrics-
+
 
 
 
@@ -546,6 +550,10 @@ qiime diversity alpha-group-significance \
 --m-metadata-file sample-metadata.tsv \
 --o-visualization core-metrics-results/observed_features_group-significance.qzv
 ```
+
+See also:
+
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#alpha-diversity-
 
 
 
