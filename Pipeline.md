@@ -486,6 +486,19 @@ qiime diversity alpha-rarefaction \
 --o-visualization alpha-rarefaction-max.qzv
 ```
 
+See also:
+
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#alpha-rarefaction-
+
+
+
+
+
+
+
+
+
+
 # Step 9. Compute Core Metrics <a name="Step-9-Compute-Core-Metrics"></a>
 
 ```
