@@ -924,8 +924,6 @@ plt.savefig('images/Dokdo-API/alpha_rarefaction_plot-3-20210109.png')
 ## alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
-Help on function alpha_diversity_plot in module api:
-
 Help on function alpha_diversity_plot in module dokdo.api:
 
 alpha_diversity_plot(alpha_diversity, metadata, where, ax=None, figsize=None, add_swarmplot=False, order=None, artist_kwargs=None)
