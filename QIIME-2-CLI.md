@@ -17,7 +17,6 @@
     * [Total-Frequency-Based Filtering](#Total-Frequency-Based-Filtering)
     * [Taxonomy-Based Filtering](#Taxonomy-Based-Filtering)
 * [Classify Taxonomy](#Classify-Taxonomy)
-* [Taxonomy Classification](#Taxonomy-Classification)
 * [Differential Abundance](#Differential-Abundance)
 * [Taxonomy to Sequence](#Taxonomy-to-Sequence)
 * [Exporting Artifacts](#Exporting-Artifacts)

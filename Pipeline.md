@@ -564,8 +564,6 @@ See also:
 
 
 
-
-
 # Step 11. Create Taxonomy Barplot <a name="Step-11-Create-Taxonomy-Barplot"></a>
 
 ```
