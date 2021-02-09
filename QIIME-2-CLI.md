@@ -17,6 +17,7 @@
     * [Total-Frequency-Based Filtering](#Total-Frequency-Based-Filtering)
     * [Taxonomy-Based Filtering](#Taxonomy-Based-Filtering)
 * [Classify Taxonomy](#Classify-Taxonomy)
+* [Create Taxonomy Barplot](#Create-Taxonomy-Barplot)
 * [Differential Abundance](#Differential-Abundance)
 * [Taxonomy to Sequence](#Taxonomy-to-Sequence)
 * [Exporting Artifacts](#Exporting-Artifacts)
@@ -619,6 +620,17 @@ qiime metadata tabulate \
 --m-input-file taxonomy.qza \
 --o-visualization taxonomy.qzv
 ```
+
+
+
+
+
+
+
+
+
+
+# Create Taxonomy Barplot <a name="Create-Taxonomy-Barplot"></a>
 
 Finally, the famous bar chart can be created as shown below.
 

@@ -573,3 +573,5 @@ qiime taxa barplot \
 --m-metadata-file sample-metadata.tsv \
 --o-visualization taxa-bar-plots.qzv
 ```
+
+* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#alpha-diversity-
