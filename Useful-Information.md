@@ -421,10 +421,11 @@ Reference: Simple statistical identification and removal of contaminant sequence
 
 # Meaning of double underscore in taxa names <a name="Meaning-of-double-underscore-in-taxa-names"></a>
 
-When working with a collapsed feature table, we often encounter taxa names with double underscore like:
+When working with a collapsed feature table (e.g. at the species level), we often encounter taxa names with double underscore like:
 
 ```
-k__Bacteria;p__Actinobacteria;c__Actinobacteria;o__Actinomycetales;f__Geodermatophilaceae;__;__ k__Bacteria;p__Actinobacteria;c__Actinobacteria;o__Actinomycetales;f__Geodermatophilaceae;g__;s__
+k__Bacteria;p__Actinobacteria;c__Actinobacteria;o__Actinomycetales;f__Geodermatophilaceae;__;__
+k__Bacteria;p__Actinobacteria;c__Actinobacteria;o__Actinomycetales;f__Geodermatophilaceae;g__;s__
 ```
 
 One question that gets frequently asked about this is: Should they be treated as the same taxon (i.e. duplicates)? The answer is no.
