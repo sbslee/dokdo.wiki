@@ -7,6 +7,7 @@
 * [Compute Distance Matrix](#Compute-Distance-Matrix)
 * [Visualize Ordination](#Visualize-Ordination)
 * [Alpha Rarefaction](#Alpha-Rarefaction)
+* [Collapse Feature Table](#Collapse-Feature-Table)
 
 
 
@@ -184,3 +185,18 @@ If you do not include the `metadata` option, the visualization will only show sa
 
 
 
+# Collapse Feature Table <a name="Collapse-Feature-Table"><a/>
+
+```
+from qiime2 import Artifact
+from qiime2.plugins import taxa
+
+table_file = 'data/moving-pictures-tutorial/table.qza'
+taxonomy_file = 'data/moving-pictures-tutorial/taxonomy.qza'
+
+collapse_result = taxa.methods.collapse(table=Artifact.load(table_file),
+                                        taxonomy=Artifact.load(taxonomy_file),
+                                        level=6)
+
+collapsed_table = collapse_result.collapsed_table
+```
