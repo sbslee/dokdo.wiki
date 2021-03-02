@@ -11,8 +11,9 @@
 * [Alpha Diversity](#Alpha-Diversity)
 * [Build Phylogenetic Tree](#Build-Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
-    * [Sample-ID-Based Filtering](#Sample-ID-Based-Filtering)
-    * [Feature-ID-Based Filtering](#Feature-ID-Based-Filtering)
+    * [Feature Table-Based Filtering](#Feature-Table-Based-Filtering)
+    * [Sample ID-Based Filtering](#Sample-ID-Based-Filtering)
+    * [Feature ID-Based Filtering](#Feature-ID-Based-Filtering)
     * [Contingency-Based Filtering](#Contingency-Based-Filtering)
     * [Total-Frequency-Based Filtering](#Total-Frequency-Based-Filtering)
     * [Taxonomy-Based Filtering](#Taxonomy-Based-Filtering)
@@ -419,11 +420,13 @@ Saved Phylogeny[Rooted] to: rooted-tree.qza
 
 # Filtering Data <a name="Filtering-Data"></a>
 
-In QIIME 2, we can perform filtering on ASV tables, sequences, and even distance matrices.
+In QIIME 2, we can perform filtering on feature tables, sequences, and even distance matrices.
+
+## Feature Table-Based Filtering <a name="Feature-Table-Based-Filtering"></a>
+
+We can filter representative sequences based on an already filtered feature table.
 
 ```
-# Filter sequences based on an already filtered ASV table.
-
 qiime feature-table filter-seqs \
 --i-data rep-seqs.qza \
 --i-table filtered-table.qza \
@@ -434,7 +437,7 @@ qiime feature-table filter-seqs \
 Saved FeatureData[Sequence] to: filtered-rep-seqs.qza
 ```
 
-## Sample-ID-Based Filtering <a name="Sample-ID-Based-Filtering"></a>
+## Sample ID-Based Filtering <a name="Sample-ID-Based-Filtering"></a>
 
 The following will retain the samples specified in a metadata file.
 
@@ -462,7 +465,7 @@ qiime feature-table filter-samples \
 --o-filtered-table output/QIIME-2-CLI/sample-id-remove-table.qza
 ```
 
-## Feature-ID-Based Filtering <a name="Feature-ID-Based-Filtering"></a>
+## Feature ID-Based Filtering <a name="Feature-ID-Based-Filtering"></a>
 
 The following will retain the features specified in a metadata file.
 
