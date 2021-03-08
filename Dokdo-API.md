@@ -2814,7 +2814,7 @@ dokdo.heatmap(table_file, normalize='clr', metadata=metadata_file, hue1='body-si
 plt.savefig('images/Dokdo-API/heatmap-2-20210307.png')
 ```
 
-[[images/Dokdo-API/heatmap-2-20210202.png]]
+[[images/Dokdo-API/heatmap-2-20210307.png]]
 
 We can add an additional grouping variable `subject`. Note that `xticklabels` and `yticklabels` are extra keyword arguments that are passed to the `seaborn.clustermap()` method.
 
