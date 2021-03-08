@@ -1,4 +1,4 @@
-**Important note: This page assumes you are using the latest Dokdo version 1.5.0. If you are using an older version, please consider updating.**
+**Important note: This page assumes you are using the latest Dokdo version 1.6.0. If you are using an older version, please consider updating.**
 
 # Table of Contents
 
@@ -13,6 +13,10 @@
 * [General Methods](#General-Methods)
     * [get_mf](#get_mf)
     * [ordinate](#ordinate)
+    * [pname](#pname)
+    * [num2sig](#num2sig)
+    * [wilcoxon](#wilcoxon)
+    * [mannwhitneyu](#mannwhitneyu)
 * [Main Plotting Methods](#Main-Plotting-Methods)
     * [read_quality_plot](#read_quality_plot)
     * [denoising_stats_plot](#denoising_stats_plot)
@@ -217,7 +221,7 @@ Each main plotting method takes a dictionary argument called `artist_kwargs` as 
 Note that internally, different plotting methods use a different set of default keyword arguments for `_artist`. For example, by default, the `denoising_stats_plot` method passes `ylabel='Read depth'` to `_artist` whereas the `taxa_abundance_bar_plot` method passes `ylabel='Relative abundance (%)'`. Of course, you can always easily change the y-axis label with `artist_kwargs=dict(ylabel='My new y-axis label')`
 
 ```
-Help on function _artist in module dokdo.api:
+Help on function _artist in module dokdo.api.common:
 
 _artist(ax, title=None, title_fontsize=None, xlabel=None, xlabel_fontsize=None, ylabel=None, ylabel_fontsize=None, zlabel=None, zlabel_fontsize=None, xticks=None, yticks=None, xticklabels=None, xticklabels_fontsize=None, yticklabels=None, yticklabels_fontsize=None, xrot=None, xha=None, xmin=None, xmax=None, ymin=None, ymax=None, xlog=False, ylog=False, hide_xtexts=False, hide_ytexts=False, hide_ztexts=False, hide_xlabel=False, hide_ylabel=False, hide_zlabel=False, hide_xticks=False, hide_yticks=False, hide_zticks=False, hide_xticklabels=False, hide_yticklabels=False, hide_zticklabels=False, show_legend=False, legend_loc='best', legend_ncol=1, legend_labels=None, legend_short=False, remove_duplicates=False, legend_only=False, legend_fontsize=None, legend_markerscale=None, legend_lw=None, legend_title=None, plot_method=None)
     This method controls various properties of a figure.
@@ -457,11 +461,13 @@ plt.savefig('images/Dokdo-API/Plotting-QIIME-2-Objects-2C.png')
 ## get_mf <a name="get_mf"></a>
 
 ```
-Help on function get_mf in module dokdo.api:
+Help on function get_mf in module dokdo.api.get_mf:
 
 get_mf(metadata)
-    This method automatically detects the type of input metadata and converts
-    it to DataFrame object.
+    Convert a file or object from QIIME 2 metadata to a dataframe.
+
+    This method automatically detects the type of input metadata and
+    then converts it to a pandas.DataFrame object.
 
     Parameters
     ----------
@@ -579,9 +585,11 @@ mf.head()
 ## ordinate <a name="ordinate"></a>
 
 ```
-Help on function ordinate in module dokdo.api:
+Help on function ordinate in module dokdo.api.ordinate:
 
 ordinate(table, metadata=None, where=None, metric='jaccard', sampling_depth=-1, phylogeny=None, number_of_dimensions=None, biplot=False)
+    Perform ordination using principal coordinate analysis (PCoA).
+
     This method wraps multiple QIIME 2 methods to perform ordination and
     returns Artifact object containing PCoA results.
 
@@ -674,6 +682,343 @@ plt.savefig('images/Dokdo-API/ordinate-3-20201223.png')
 ```
 
 [[images/Dokdo-API/ordinate-3-20201223.png]]
+
+
+
+
+
+
+
+
+
+
+## pname <a name="pname"></a>
+
+```
+Help on function pname in module dokdo.api.pname:
+
+pname(name)
+    Return a prettified taxon name.
+
+    Parameters
+    ----------
+    name : str
+        Taxon name.
+
+    Returns
+    -------
+    str
+        Prettified name.
+```
+
+Below are some examples.
+
+```
+a = 'd__Bacteria;p__Actinobacteriota;c__Actinobacteria;o__Actinomycetales;f__Actinomycetaceae;g__Actinomyces;s__Schaalia_radingae'
+b = 'Unassigned;__;__;__;__;__;__'
+c = 'd__Bacteria;__;__;__;__;__;__'
+d = 'd__Bacteria;p__Acidobacteriota;c__Acidobacteriae;o__Bryobacterales;f__Bryobacteraceae;g__Bryobacter;__'
+
+print(dokdo.pname(a))
+print(dokdo.pname(b))
+print(dokdo.pname(c))
+print(dokdo.pname(d))
+```
+
+```
+s__Schaalia_radingae
+Unassigned
+d__Bacteria
+g__Bryobacter
+```
+
+
+
+
+
+
+
+
+
+
+## num2sig <a name="num2sig"></a>
+
+```
+Help on function num2sig in module dokdo.api.num2sig:
+
+num2sig(num)
+    Convert a p-avalue to a signifiacne annotation.
+
+    Significance annotations are defined as follows:
+
+    | P-value              | Signifiacne |
+    | -------------------- | ----------- |
+    |   0.05 < P           | ns          |
+    |   0.01 < P <= 0.05   | *           |
+    |  0.001 < P <= 0.01   | **          |
+    | 0.0001 < P <= 0.001  | ***         |
+    |          P <= 0.0001 | ****        |
+
+    Parameters
+    ----------
+    num : float
+        P-value to be converted.
+
+    Returns
+    -------
+    str
+        Signifiance annotation.
+```
+
+Below are some examples.
+
+```
+print(dokdo.num2sig(0.06))
+print(dokdo.num2sig(0.03))
+print(dokdo.num2sig(0.009))
+print(dokdo.num2sig(0.0005))
+print(dokdo.num2sig(1E-9))
+```
+
+```
+ns
+*
+**
+***
+****
+```
+
+
+
+
+
+
+
+
+
+
+## wilcoxon <a name="wilcoxon"></a>
+
+```
+Help on function wilcoxon in module dokdo.api.wilcoxon:
+
+wilcoxon(taxon, csv_file, subject, category, group1, group2, ann=False)
+    Compute the p-value from the Wilcoxon Signed-rank test.
+
+    This method tests the null hypothesis that two related paired
+    samples come from the same distribution for a given taxon
+    using the `scipy.stats.wilcoxon()` method.
+
+    Note that one of the inputs for this method is a .csv file
+    from the `dokdo.taxa_abundance_box_plot()` method which
+    contains the relvant data (e.g. relative abundance).
+
+    Parameters
+    ----------
+    taxon : str
+        Target taxon name.
+    csv_file : str
+        Path to the .csv file.
+    subject : str
+        Column name to indicate pair information.
+    category : str
+        Column name to be tested.
+    group1 : str
+        First group in the category column.
+    group2 : str
+        Second group in the category column.
+    ann : bool, default: False
+        If True, return a signifiacne annotation instead of a p-value.
+        See `dokdo.num2sig` for how signifiacne levels are defined.
+
+    Returns
+    -------
+    float or str
+        P-value or signifiance annotatiom.
+```
+
+Below is a simple example where we pretend we only have the samples shown below and they are from a single subject. We are interested in comparing the relative abundance of the phylum *Preteobacteria* between the left palm and right palm. We also want to perofrm the comparison in the context of `days-since-experiment-start` (i.e. paired comparison).
+
+```
+from qiime2 import Metadata
+
+metadata = Metadata.load('data/moving-pictures-tutorial/sample-metadata.tsv')
+sample_names = ['L2S240', 'L3S242', 'L2S155', 'L4S63', 'L2S175', 'L3S313', 'L2S204', 'L4S112', 'L2S222', 'L4S137']
+metadata = metadata.filter_ids(sample_names)
+mf = dokdo.get_mf(metadata)
+mf = mf[['body-site', 'days-since-experiment-start']]
+mf.sort_values(['days-since-experiment-start', 'body-site'])
+```
+
+<div>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>body-site</th>
+      <th>days-since-experiment-start</th>
+    </tr>
+    <tr>
+      <th>sample-id</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>L2S240</th>
+      <td>left palm</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>L3S242</th>
+      <td>right palm</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>L2S155</th>
+      <td>left palm</td>
+      <td>84.0</td>
+    </tr>
+    <tr>
+      <th>L4S63</th>
+      <td>right palm</td>
+      <td>84.0</td>
+    </tr>
+    <tr>
+      <th>L2S175</th>
+      <td>left palm</td>
+      <td>112.0</td>
+    </tr>
+    <tr>
+      <th>L3S313</th>
+      <td>right palm</td>
+      <td>112.0</td>
+    </tr>
+    <tr>
+      <th>L2S204</th>
+      <td>left palm</td>
+      <td>140.0</td>
+    </tr>
+    <tr>
+      <th>L4S112</th>
+      <td>right palm</td>
+      <td>140.0</td>
+    </tr>
+    <tr>
+      <th>L2S222</th>
+      <td>left palm</td>
+      <td>168.0</td>
+    </tr>
+    <tr>
+      <th>L4S137</th>
+      <td>right palm</td>
+      <td>168.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+```
+taxon = 'k__Bacteria;p__Proteobacteria'
+csv_file = 'output/Dokdo-API/wilcoxon.csv'
+barplot_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
+
+ax = dokdo.taxa_abundance_box_plot(barplot_file, level=2, hue='body-site', taxa_names=[taxon],
+                                   show_others=False, figsize=(6, 6), sample_names=sample_names,
+                                   include_samples={'body-site': ['left palm', 'right palm']},
+                                   csv_file=csv_file, artist_kwargs=dict(show_legend=True, ymax=70))
+
+dokdo.addpairs(taxon, csv_file, 'days-since-experiment-start', 'body-site', ['left palm', 'right palm'], ax=ax)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/wilcoxon-1-20210308.png')
+```
+
+[[images/Dokdo-API/wilcoxon-1-20210308.png]]
+
+```
+p_value = dokdo.wilcoxon(taxon, csv_file, 'days-since-experiment-start', 'body-site', 'left palm', 'right palm')
+print(f'The p-value is {p_value:.6f}')
+```
+
+```
+The p-value is 0.062500
+```
+
+
+
+
+
+
+
+
+
+
+## mannwhitneyu <a name="mannwhitneyu"></a>
+
+```
+Help on function mannwhitneyu in module dokdo.api.mannwhitneyu:
+
+mannwhitneyu(taxon, csv_file, category, group1, group2, ann=False)
+    Compute the p-value from the Mann–Whitney U test.
+
+    This method tests the null hypothesis that two independent
+    samples come from the same distribution for a given taxon
+    using the `scipy.stats.mannwhitneyu()` method.
+
+    Note that one of the inputs for this method is a .csv file
+    from the `dokdo.taxa_abundance_box_plot()` method which
+    contains the relvant data (e.g. relative abundance).
+
+    Parameters
+    ----------
+    taxon : str
+        Target taxon name.
+    csv_file : str
+        Path to the .csv file.
+    category : str
+        Column name to be tested.
+    group1 : str
+        First group in the category column.
+    group2 : str
+        Second group in the category column.
+    ann : bool, default: False
+        If True, return a signifiacne annotation instead of a p-value.
+        See `dokdo.num2sig` for how signifiacne levels are defined.
+
+    Returns
+    -------
+    float or str
+        P-value or signifiance annotation.
+```
+
+Below is a sample example where we compare the relative abundance of the phylum *Proteobacteria* between the left palm and right palm. Before we can calculate the p-value for this comparison, we first need to create a .csv file containing the relevant data using the `taxa_abundance_box_plot()` method.
+
+```
+taxon = 'k__Bacteria;p__Proteobacteria'
+csv_file = 'output/Dokdo-API/mannwhitneyu.csv'
+barplot_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
+
+ax = dokdo.taxa_abundance_box_plot(barplot_file, level=2, hue='body-site', taxa_names=[taxon],
+                                   show_others=False, figsize=(6, 6), add_datapoints=True,
+                                   include_samples={'body-site': ['left palm', 'right palm']},
+                                   csv_file=csv_file, artist_kwargs=dict(show_legend=True, ymax=70))
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/mannwhitneyu-1-20210308.png')
+```
+
+[[images/Dokdo-API/mannwhitneyu-1-20210308.png]]
+
+```
+p_value = dokdo.mannwhitneyu(taxon, csv_file, 'body-site', 'left palm', 'right palm')
+print(f'The p-value is {p_value:.6f}')
+```
+
+```
+The p-value is 0.235243
+```
 
 
 
