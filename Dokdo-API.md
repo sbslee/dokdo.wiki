@@ -2824,7 +2824,7 @@ metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
 dokdo.heatmap(table_file, normalize='clr', metadata=metadata_file, hue1='body-site',
               hue2='subject', xticklabels=False, yticklabels=False)
 
-plt.savefig('images/Dokdo-API/heatmap-3-20210307.png')
+plt.savefig('images/Dokdo-API/heatmap-3-20210307.png', bbox_inches='tight')
 ```
 
 [[images/Dokdo-API/heatmap-3-20210307.png]]
