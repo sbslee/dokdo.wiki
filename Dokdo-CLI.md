@@ -1,4 +1,4 @@
-**Important note: This page assumes you are using the latest Dokdo version 1.5.0. If you are using an older version, please consider updating.**
+**Important note: This page assumes you are using the latest Dokdo version 1.6.0. If you are using an older version, please consider updating.**
 
 # Table of Contents
 
@@ -129,7 +129,7 @@ Add new metadata columns to an existing metadata file (.tsv). The files
 '-i/--metadata-file' and '-c/--columns-file' must have at least one
 overlapping column.
 
-optional arguments:
+Arguments:
   -i PATH, --metadata-file PATH
                         Path to the metadata file. [required]
   -c PATH, --columns-file PATH
@@ -158,7 +158,9 @@ usage: dokdo summarize [-i PATH] [-v] [-h]
 
 Extract summary or verbose data from an Artifact file. This command
 automatically detects the input file's semantic type and then extracts summary
-or verbose data from it.
+or verbose data from it. Currently, the command supports the following
+semantic types: FeatureTable[Frequency], FeatureTable[RelativeFrequency],
+FeatureData[Sequence], FeatureData[AlignedSequence].
 
 Arguments:
   -i PATH, --input-file PATH
