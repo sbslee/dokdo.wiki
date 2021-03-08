@@ -1034,10 +1034,10 @@ The p-value is 0.235243
 ## read_quality_plot <a name="read_quality_plot"></a>
 
 ```
-Help on function read_quality_plot in module dokdo.api:
+Help on function read_quality_plot in module dokdo.api.read_quality_plot:
 
 read_quality_plot(demux, strand='forward', ax=None, figsize=None, artist_kwargs=None)
-    This method creates a read quality plot.
+    Create a read quality plot.
 
     Parameters
     ----------
@@ -1096,11 +1096,10 @@ plt.savefig('images/Dokdo-API/read_quality_plot-1C.png')
 ## denoising_stats_plot <a name="denoising_stats_plot"></a>
 
 ```
-Help on function denoising_stats_plot in module dokdo.api:
+Help on function denoising_stats_plot in module dokdo.api.denoising_stats_plot:
 
 denoising_stats_plot(stats, metadata, where, ax=None, figsize=None, pseudocount=False, order=None, hide_nsizes=False, artist_kwargs=None)
-    This method creates a grouped box chart using denoising statistics from
-    the DADA 2 algorithm.
+    Create a grouped box chart for denoising statistics from DADA 2.
 
     Parameters
     ----------
@@ -1161,10 +1160,10 @@ plt.savefig('images/Dokdo-API/denoising_stats_plot-1C.png')
 ## alpha_rarefaction_plot <a name="alpha_rarefaction_plot"></a>
 
 ```
-Help on function alpha_rarefaction_plot in module dokdo.api:
+Help on function alpha_rarefaction_plot in module dokdo.api.alpha_rarefaction_plot:
 
 alpha_rarefaction_plot(rarefaction, hue='sample-id', metric='shannon', ax=None, figsize=None, hue_order=None, units=None, estimator='mean', seed=1, artist_kwargs=None)
-    This method creates an alpha rarefaction plot.
+    Create an alpha rarefaction plot.
 
     Parameters
     ----------
@@ -1269,9 +1268,9 @@ plt.savefig('images/Dokdo-API/alpha_rarefaction_plot-3-20210109.png')
 ## alpha_diversity_plot <a name="alpha_diversity_plot"></a>
 
 ```
-Help on function alpha_diversity_plot in module dokdo.api:
+Help on function alpha_diversity_plot in module dokdo.api.alpha_diversity_plot:
 
-alpha_diversity_plot(alpha_diversity, metadata, where, ax=None, figsize=None, add_swarmplot=False, order=None, artist_kwargs=None)
+alpha_diversity_plot(alpha_diversity, metadata, where, ax=None, figsize=None, add_swarmplot=False, order=None, hide_nsizes=False, artist_kwargs=None)
     Create an alpha diversity plot.
 
     Parameters
@@ -1291,6 +1290,8 @@ alpha_diversity_plot(alpha_diversity, metadata, where, ax=None, figsize=None, ad
         Add a swarm plot on top of the box plot.
     order : list, optional
         Order to plot the categorical levels in.
+    hide_nsizes : bool, default: False
+        Hide sample size from x-axis labels.
     artist_kwargs : dict, optional
         Keyword arguments passed down to the _artist() method.
 
@@ -1309,10 +1310,10 @@ metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
 dokdo.alpha_diversity_plot(qzv_file, metadata_file, 'body-site')
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/alpha_diversity_plot-1-20210203.png')
+plt.savefig('images/Dokdo-API/alpha_diversity_plot-1-20210307.png')
 ```
 
-[[images/Dokdo-API/alpha_diversity_plot-1-20210203.png]]
+[[images/Dokdo-API/alpha_diversity_plot-1-20210307.png]]
 
 
 
@@ -1326,10 +1327,10 @@ plt.savefig('images/Dokdo-API/alpha_diversity_plot-1-20210203.png')
 ## beta_2d_plot <a name="beta_2d_plot"></a>
 
 ```
-Help on function beta_2d_plot in module dokdo.api:
+Help on function beta_2d_plot in module dokdo.api.beta_2d_plot:
 
 beta_2d_plot(pcoa_results, metadata=None, hue=None, size=None, style=None, s=80, alpha=None, ax=None, figsize=None, hue_order=None, style_order=None, legend_type='brief', artist_kwargs=None)
-    This method creates a 2D scatter plot from PCoA results.
+    Create a 2D scatter plot from PCoA results.
 
     Parameters
     ----------
@@ -1429,10 +1430,10 @@ plt.savefig('images/Dokdo-API/beta_2d_plot-2C.png')
 ## beta_3d_plot <a name="beta_3d_plot"></a>
 
 ```
-Help on function beta_3d_plot in module dokdo.api:
+Help on function beta_3d_plot in module dokdo.api.beta_3d_plot:
 
 beta_3d_plot(pcoa_results, metadata=None, hue=None, azim=-60, elev=30, s=80, ax=None, figsize=None, hue_order=None, artist_kwargs=None)
-    This method creates a 3D scatter plot from PCoA results.
+    Create a 3D scatter plot from PCoA results.
 
     Parameters
     ----------
@@ -1525,10 +1526,10 @@ plt.savefig('images/Dokdo-API/beta_3d_plot-2-20210203.png')
 ## beta_scree_plot <a name="beta_scree_plot"></a>
 
 ```
-Help on function beta_scree_plot in module dokdo.api:
+Help on function beta_scree_plot in module dokdo.api.beta_scree_plot:
 
 beta_scree_plot(pcoa_results, count=5, ax=None, figsize=None, color='blue', artist_kwargs=None)
-    This method creates a scree plot from PCoA results.
+    Create a scree plot from PCoA results.
 
     Parameters
     ----------
@@ -1589,10 +1590,10 @@ plt.savefig('images/Dokdo-API/beta_scree_plot-1-20201217.png')
 ## beta_parallel_plot <a name="beta_parallel_plot"></a>
 
 ```
-Help on function beta_parallel_plot in module dokdo.api:
+Help on function beta_parallel_plot in module dokdo.api.beta_parallel_plot:
 
 beta_parallel_plot(pcoa_results, hue=None, hue_order=None, metadata=None, count=5, ax=None, figsize=None, artist_kwargs=None)
-    This method creates a parallel plot from PCoA results.
+    Create a parallel plot from PCoA results.
 
     Parameters
     ----------
@@ -1670,10 +1671,10 @@ plt.savefig('images/Dokdo-API/beta_parallel_plot-2-20210202.png')
 ## distance_matrix_plot <a name="distance_matrix_plot"></a>
 
 ```
-Help on function distance_matrix_plot in module dokdo.api:
+Help on function distance_matrix_plot in module dokdo.api.distance_matrix_plot:
 
 distance_matrix_plot(distance_matrix, bins=100, pairs=None, ax=None, figsize=None, artist_kwargs=None)
-    This method creates a histogram from a distance matrix.
+    Create a histogram from a distance matrix.
 
     Parameters
     ----------
@@ -1738,10 +1739,10 @@ plt.savefig('images/Dokdo-API/distance_matrix_plot-2C.png')
 ## taxa_abundance_bar_plot <a name="taxa_abundance_bar_plot"></a>
 
 ```
-Help on function taxa_abundance_bar_plot in module dokdo.api:
+Help on function taxa_abundance_bar_plot in module dokdo.api.taxa_abundance_bar_plot:
 
 taxa_abundance_bar_plot(taxa, metadata=None, level=1, by=None, ax=None, figsize=None, width=0.8, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, colors=None, label_columns=None, orders=None, sample_names=None, csv_file=None, taxa_names=None, sort_by_mean1=True, sort_by_mean2=True, sort_by_mean3=True, show_others=True, cmap_name='Accent', artist_kwargs=None)
-    This method creates a taxa abundance plot.
+    Create a taxa abundance plot.
 
     Although the input visualization file should contain medatadata already,
     you can replace it with new metadata by using the 'metadata' option.
@@ -2086,8 +2087,10 @@ plt.savefig('images/Dokdo-API/taxa_abundance_bar_plot-10-20210109.png')
 ## taxa_abundance_box_plot <a name="taxa_abundance_box_plot"></a>
 
 ```
+Help on function taxa_abundance_box_plot in module dokdo.api.taxa_abundance_box_plot:
+
 taxa_abundance_box_plot(taxa, metadata=None, hue=None, hue_order=None, add_datapoints=False, level=1, by=None, ax=None, figsize=None, count=0, exclude_samples=None, include_samples=None, exclude_taxa=None, sort_by_names=False, sample_names=None, csv_file=None, size=5, pseudocount=False, taxa_names=None, brief_xlabels=False, show_means=False, meanprops=None, show_others=True, sort_by_mean=True, jitter=1, alpha=None, artist_kwargs=None)
-    This method creates a taxa abundance box plot.
+    Create a taxa abundance box plot.
 
     Parameters
     ----------
@@ -2237,10 +2240,10 @@ plt.savefig('images/Dokdo-API/taxa_abundance_box_plot-3-20210202.png')
 ## ancom_volcano_plot <a name="ancom_volcano_plot"></a>
 
 ```
-Help on function ancom_volcano_plot in module dokdo.api:
+Help on function ancom_volcano_plot in module dokdo.api.ancom_volcano_plot:
 
 ancom_volcano_plot(ancom, ax=None, figsize=None, s=80, artist_kwargs=None)
-    This method creates an ANCOM volcano plot.
+    Create an ANCOM volcano plot.
 
     Parameters
     ----------
@@ -2292,10 +2295,10 @@ plt.savefig('images/Dokdo-API/ancom_volcano_plot-1C.png')
 ## addsig <a name="addsig"></a>
 
 ```
-Help on function addsig in module dokdo.api:
+Help on function addsig in module dokdo.api.addsig:
 
 addsig(x1, x2, y, t='', h=1.0, lw=1.0, lc='black', tc='black', ax=None, figsize=None, fontsize=None)
-    This method adds signifiance annotation between two groups in a box plot.
+    Add signifiance annotation between two groups in a box plot.
 
     Parameters
     ----------
@@ -2361,13 +2364,10 @@ plt.savefig('images/Dokdo-API/addsig-1-20210203.png')
 ## addpairs <a name="addpairs"></a>
 
 ```
-Help on function addpairs in module dokdo.api:
+Help on function addpairs in module dokdo.api.addpairs:
 
-addpairs(taxon, csv_file, subject, category, group1, group2, p1=-0.2, p2=0.2, ax=None, figsize=None)
-    This method adds lines between two groups in a plot generated by the
-    taxa_abundance_box_plot() method.
-
-    This method also prints the p-value for Wilcoxon signed-rank test.
+addpairs(taxon, csv_file, subject, category, groups, ax=None, figsize=None, width=0.8, **kwargs)
+    Add paired lines in a plot created by `dokdo.taxa_abundance_box_plot`.
 
     Parameters
     ----------
@@ -2379,18 +2379,16 @@ addpairs(taxon, csv_file, subject, category, group1, group2, p1=-0.2, p2=0.2, ax
         Column name to indicate pair information.
     category : str
         Column name to be studied.
-    group1 : str
-        First group in the category column.
-    group2 : str
-        Second group in the category column.
-    p1 : float, default: -0.2
-        Start position of the lines.
-    p2 : float, default: 0.2
-        End position of the lines.
+    groups : list
+        Groups in the category column.
     ax : matplotlib.axes.Axes, optional
         Axes object to draw the plot onto, otherwise uses the current Axes.
     figsize : tuple, optional
         Width, height in inches. Format: (float, float).
+    width : float, default: 0.8
+        Width of all the elements for one level of the grouping variable.
+    kwargs : other keyword arguments
+        All other keyword arguments are passed to `seaborn.lineplot`.
 
     Returns
     -------
@@ -2402,7 +2400,7 @@ addpairs(taxon, csv_file, subject, category, group1, group2, p1=-0.2, p2=0.2, ax
     taxa_abundance_box_plot
 ```
 
-Below is a simple example where we pretend we only have the samples shown below. We are interested in comparing the relative abundance of Preteobacteria between the left palm and the right palm. We also want to perofrm the comparison in the context of days-since-experiment-start (i.e. paired comparison).
+Below is a simple example where we pretend we only have the samples shown below and they are from a single subject. We are interested in comparing the relative abundance of the phylum *Preteobacteria* between the left palm and right palm. We also want to perofrm the comparison in the context of `days-since-experiment-start` (i.e. paired comparison).
 
 ```
 from qiime2 import Metadata
@@ -2411,7 +2409,8 @@ metadata = Metadata.load('data/moving-pictures-tutorial/sample-metadata.tsv')
 sample_names = ['L2S240', 'L3S242', 'L2S155', 'L4S63', 'L2S175', 'L3S313', 'L2S204', 'L4S112', 'L2S222', 'L4S137']
 metadata = metadata.filter_ids(sample_names)
 mf = dokdo.get_mf(metadata)
-mf
+mf = mf[['body-site', 'days-since-experiment-start']]
+mf.sort_values(['days-since-experiment-start', 'body-site'])
 ```
 
 <div>
@@ -2419,136 +2418,64 @@ mf
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>barcode-sequence</th>
       <th>body-site</th>
-      <th>year</th>
-      <th>month</th>
-      <th>day</th>
-      <th>subject</th>
-      <th>reported-antibiotic-usage</th>
       <th>days-since-experiment-start</th>
     </tr>
     <tr>
       <th>sample-id</th>
       <th></th>
       <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>L2S155</th>
-      <td>ACGATGCGACCA</td>
+      <th>L2S240</th>
       <td>left palm</td>
-      <td>2009.0</td>
-      <td>1.0</td>
-      <td>20.0</td>
-      <td>subject-1</td>
-      <td>No</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>L3S242</th>
+      <td>right palm</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>L2S155</th>
+      <td>left palm</td>
+      <td>84.0</td>
+    </tr>
+    <tr>
+      <th>L4S63</th>
+      <td>right palm</td>
       <td>84.0</td>
     </tr>
     <tr>
       <th>L2S175</th>
-      <td>AGCTATCCACGA</td>
       <td>left palm</td>
-      <td>2009.0</td>
-      <td>2.0</td>
-      <td>17.0</td>
-      <td>subject-1</td>
-      <td>No</td>
+      <td>112.0</td>
+    </tr>
+    <tr>
+      <th>L3S313</th>
+      <td>right palm</td>
       <td>112.0</td>
     </tr>
     <tr>
       <th>L2S204</th>
-      <td>ATGCAGCTCAGT</td>
       <td>left palm</td>
-      <td>2009.0</td>
-      <td>3.0</td>
-      <td>17.0</td>
-      <td>subject-1</td>
-      <td>No</td>
+      <td>140.0</td>
+    </tr>
+    <tr>
+      <th>L4S112</th>
+      <td>right palm</td>
       <td>140.0</td>
     </tr>
     <tr>
       <th>L2S222</th>
-      <td>CACGTGACATGT</td>
       <td>left palm</td>
-      <td>2009.0</td>
-      <td>4.0</td>
-      <td>14.0</td>
-      <td>subject-1</td>
-      <td>No</td>
       <td>168.0</td>
     </tr>
     <tr>
-      <th>L3S242</th>
-      <td>ACAGTTGCGCGA</td>
-      <td>right palm</td>
-      <td>2008.0</td>
-      <td>10.0</td>
-      <td>28.0</td>
-      <td>subject-1</td>
-      <td>Yes</td>
-      <td>0.0</td>
-    </tr>
-    <tr>
-      <th>L3S313</th>
-      <td>AGTGTCACGGTG</td>
-      <td>right palm</td>
-      <td>2009.0</td>
-      <td>2.0</td>
-      <td>17.0</td>
-      <td>subject-1</td>
-      <td>No</td>
-      <td>112.0</td>
-    </tr>
-    <tr>
-      <th>L2S240</th>
-      <td>CATATCGCAGTT</td>
-      <td>left palm</td>
-      <td>2008.0</td>
-      <td>10.0</td>
-      <td>28.0</td>
-      <td>subject-2</td>
-      <td>Yes</td>
-      <td>0.0</td>
-    </tr>
-    <tr>
-      <th>L4S63</th>
-      <td>CTCGTGGAGTAG</td>
-      <td>right palm</td>
-      <td>2009.0</td>
-      <td>1.0</td>
-      <td>20.0</td>
-      <td>subject-2</td>
-      <td>No</td>
-      <td>84.0</td>
-    </tr>
-    <tr>
-      <th>L4S112</th>
-      <td>GCGTTACACACA</td>
-      <td>right palm</td>
-      <td>2009.0</td>
-      <td>3.0</td>
-      <td>17.0</td>
-      <td>subject-2</td>
-      <td>No</td>
-      <td>140.0</td>
-    </tr>
-    <tr>
       <th>L4S137</th>
-      <td>GAACTGTATCTC</td>
       <td>right palm</td>
-      <td>2009.0</td>
-      <td>4.0</td>
-      <td>14.0</td>
-      <td>subject-2</td>
-      <td>No</td>
       <td>168.0</td>
     </tr>
   </tbody>
@@ -2566,18 +2493,48 @@ ax = dokdo.taxa_abundance_box_plot(qzv_file,
                                    show_others=False,
                                    figsize=(6, 6),
                                    sample_names=sample_names,
-                                   add_datapoints=True,
                                    include_samples={'body-site': ['left palm', 'right palm']},
                                    csv_file='output/Dokdo-API/addpairs.csv',
                                    artist_kwargs=dict(show_legend=True, ymax=70))
 
 plt.tight_layout()
-dokdo.addpairs('k__Bacteria;p__Proteobacteria', 'output/Dokdo-API/addpairs.csv', 'days-since-experiment-start', 'body-site', 'left palm', 'right palm', ax=ax)
-dokdo.addsig(-0.2, 0.2, 65, t='p-value = 0.0625', ax=ax)
-plt.savefig('images/Dokdo-API/addpairs-1-20210203.png')
+dokdo.addpairs('k__Bacteria;p__Proteobacteria', 'output/Dokdo-API/addpairs.csv', 'days-since-experiment-start', 'body-site', ['left palm', 'right palm'], ax=ax)
+p_value = dokdo.wilcoxon('k__Bacteria;p__Proteobacteria', 'output/Dokdo-API/addpairs.csv', 'days-since-experiment-start', 'body-site', 'left palm', 'right palm')
+dokdo.addsig(-0.2, 0.2, 65, t=f'p-value = {p_value}', ax=ax)
+plt.savefig('images/Dokdo-API/addpairs-1-20210308.png')
 ```
 
-[[images/Dokdo-API/addpairs-1-20210203.png]]
+[[images/Dokdo-API/addpairs-1-20210308.png]]
+
+Note that the method suppors more than two groups.
+
+```
+from qiime2 import Metadata
+
+metadata = Metadata.load('data/moving-pictures-tutorial/sample-metadata.tsv')
+mf = dokdo.get_mf(metadata)
+mf = mf[mf['subject'] == 'subject-1']
+mf = mf[['body-site', 'days-since-experiment-start']]
+mf = mf.drop_duplicates()
+
+qzv_file = 'data/moving-pictures-tutorial/taxa-bar-plots.qzv'
+
+ax = dokdo.taxa_abundance_box_plot(qzv_file,
+                                   metadata=Metadata(mf),
+                                   level=2,
+                                   hue='body-site',
+                                   taxa_names=['k__Bacteria;p__Proteobacteria'],
+                                   show_others=False,
+                                   figsize=(6, 6),
+                                   add_datapoints=True,
+                                   csv_file='output/Dokdo-API/addpairs.csv',
+                                   artist_kwargs=dict(show_legend=True, ymax=70))
+
+dokdo.addpairs('k__Bacteria;p__Proteobacteria', 'output/Dokdo-API/addpairs.csv', 'days-since-experiment-start', 'body-site', ['gut', 'left palm', 'right palm', 'tongue'], ax=ax)
+plt.savefig('images/Dokdo-API/addpairs-2-20210308.png')
+```
+
+[[images/Dokdo-API/addpairs-2-20210308.png]]
 
 
 
@@ -2591,11 +2548,12 @@ plt.savefig('images/Dokdo-API/addpairs-1-20210203.png')
 ## addbiplot <a name="addbiplot"></a>
 
 ```
-Help on function addbiplot in module dokdo.api:
+Help on function addbiplot in module dokdo.api.addbiplot:
 
 addbiplot(pcoa_results, taxonomy=None, dim=2, scale=1.0, count=5, fontsize=None, name_type='feature', level=None, ax=None, figsize=None)
-    This methods adds arrows (i.e. features) to a PCoA scatter plot (both 2D
-    and 3D).
+    Adds arrows (i.e. features) to a PCoA scatter plot.
+
+    This method can handle both 2D and 3D plots.
 
     Parameters
     ----------
@@ -2693,10 +2651,10 @@ plt.savefig('images/Dokdo-API/addbiplot-3-20210203.png')
 ## barplot <a name="barplot"></a>
 
 ```
-Help on function barplot in module dokdo.api:
+Help on function barplot in module dokdo.api.barplot:
 
 barplot(barplot_file, group, axis=0, figsize=(10, 10), level=1, count=0, items=None, by=None, label_columns=None, metadata=None, artist_kwargs=None, ylabel_fontsize=None, xaxis_repeated=False, cmap_name='Accent')
-    This method creates a grouped abundance bar plot.
+    Create a grouped abundance bar plot.
 
     Under the hood, this method essentially wraps the
     `taxa_abundance_bar_plot` method.
@@ -2776,10 +2734,13 @@ plt.savefig('images/Dokdo-API/barplot-2-20201217.png')
 ## heatmap <a name="heatmap"></a>
 
 ```
-Help on function heatmap in module dokdo.api:
+Help on function heatmap in module dokdo.api.heatmap:
 
-heatmap(table, metadata=None, hue=None, hue_order=None, normalize=True, method='average', metric='euclidean', figsize=(10, 10), row_cluster=True, col_cluster=True, cmap_name='tab10')
-    This method creates a heatmap representation of a feature table.
+heatmap(table, metadata=None, hue1=None, hue_order1=None, hue1_cmap='tab10', hue1_loc='upper right', hue2=None, hue_order2=None, hue2_cmap='Pastel1', hue2_loc='upper left', normalize=None, method='average', metric='euclidean', figsize=(10, 10), row_cluster=True, col_cluster=True, **kwargs)
+    Create a hierarchically clustered heatmap of a feature table.
+
+    Internally, this method uses the `seaborn.clustermap()` method to
+    create a heatmap.
 
     Parameters
     ----------
@@ -2787,16 +2748,32 @@ heatmap(table, metadata=None, hue=None, hue_order=None, normalize=True, method='
         Artifact file or object corresponding to FeatureTable[Frequency].
     metadata : str or qiime2.Metadata, optional
         Metadata file or object.
-    hue : str, optional
-        Grouping variable that will produce labels with different colors.
-    hue_order : list, optional
-        Specify the order of categorical levels of the 'hue' semantic.
-    normalize : bool, default: True
+    hue1 : str, optional
+        First grouping variable that will produce labels with different
+        colors.
+    hue_order1 : list, optional
+        Specify the order of categorical levels of the 'hue1' semantic.
+    hue1_cmap : str, default: 'tab10'
+        Name of the colormap passed to `matplotlib.cm.get_cmap()` for `hue1`.
+    hue1_loc : str, default: 'upper right'
+        Location of the legend for `hue1`.
+    hue2 : str, optional
+        Second grouping variable that will produce labels with different
+        colors.
+    hue_order2 : list, optional
+        Specify the order of categorical levels of the 'hue2' semantic.
+    hue2_cmap : str, default: 'Pastel1'
+        Name of the colormap passed to `matplotlib.cm.get_cmap()` for `hue2`.
+    hue2_loc : str, default: 'upper left'
+        Location of the legend for `hue2`.
+    normalize : str, optional
         Normalize the feature table by adding a psuedocount of 1 and then
-        taking the log10 of the table.
+        taking the log10 of the table or performing centre log ratio
+        transformation. Choices: {'log10', 'clr'}.
     method : str, default: 'average'
         Linkage method to use for calculating clusters. See
-        `scipy.cluster.hierarchy.linkage()` documentation for more information.
+        `scipy.cluster.hierarchy.linkage()` documentation for more
+        information.
     metric : str, default: 'euclidean'
         Distance metric to use for the data. See
         `scipy.spatial.distance.pdist()` documentation for more options.
@@ -2806,8 +2783,8 @@ heatmap(table, metadata=None, hue=None, hue_order=None, normalize=True, method='
         If True, cluster the rows.
     col_cluster : bool, default: True
         If True, cluster the columns.
-    cmap_name : str, default: 'tab10'
-        Name of the colormap passed to `matplotlib.cm.get_cmap()`.
+    kwargs : other keyword arguments
+        All other keyword arguments are passed to `seaborn.clustermap()`.
 
     Returns
     -------
@@ -2820,24 +2797,37 @@ Below is a simple example.
 ```
 table_file = 'data/moving-pictures-tutorial/table.qza'
 
-dokdo.heatmap(table_file)
+dokdo.heatmap(table_file, normalize='log10')
 
-plt.savefig('images/Dokdo-API/heatmap-1-20210202.png')
+plt.savefig('images/Dokdo-API/heatmap-1-20210307.png')
 ```
 
-[[images/Dokdo-API/heatmap-1-20210202.png]]
+[[images/Dokdo-API/heatmap-1-20210307.png]]
 
-We can color the samples by body-site.
+We can color the samples by `body-site`. For this example, we will use the centered log-ratio transformation.
 
 ```
 metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
 
-dokdo.heatmap(table_file, metadata=metadata_file, hue='body-site')
+dokdo.heatmap(table_file, normalize='clr', metadata=metadata_file, hue1='body-site')
 
-plt.savefig('images/Dokdo-API/heatmap-2-20210202.png')
+plt.savefig('images/Dokdo-API/heatmap-2-20210307.png')
 ```
 
 [[images/Dokdo-API/heatmap-2-20210202.png]]
+
+We can add an additional grouping variable `subject`. Note that `xticklabels` and `yticklabels` are extra keyword arguments that are passed to the `seaborn.clustermap()` method.
+
+```
+metadata_file = 'data/moving-pictures-tutorial/sample-metadata.tsv'
+
+dokdo.heatmap(table_file, normalize='clr', metadata=metadata_file, hue1='body-site',
+              hue2='subject', xticklabels=False, yticklabels=False)
+
+plt.savefig('images/Dokdo-API/heatmap-3-20210307.png')
+```
+
+[[images/Dokdo-API/heatmap-3-20210307.png]]
 
 
 
@@ -2851,7 +2841,7 @@ plt.savefig('images/Dokdo-API/heatmap-2-20210202.png')
 ## regplot <a name="regplot"></a>
 
 ```
-Help on function regplot in module dokdo.api:
+Help on function regplot in module dokdo.api.regplot:
 
 regplot(taxon, csv_file, subject, category, group1, group2, label=None, ax=None, figsize=None, artist_kwargs=None)
     Plot relative abundance data and a linear regression model fit from
@@ -2890,7 +2880,7 @@ regplot(taxon, csv_file, subject, category, group1, group2, label=None, ax=None,
     taxa_abundance_box_plot
 ```
 
-Below is a simple example where we pretend we only have the samples shown below. We are interested in comparing the relative abundance of Preteobacteria between the left palm and the right palm. We also want to perofrm the comparison in the context of days-since-experiment-start (i.e. paired comparison).
+Below is a simple example where we pretend we only have the samples shown below and they are from a single subject. We are interested in comparing the relative abundance of the phylum *Preteobacteria* between the left palm and right palm. We also want to perofrm the comparison in the context of `days-since-experiment-start` (i.e. paired comparison).
 
 ```
 from qiime2 import Metadata
@@ -2899,7 +2889,8 @@ metadata = Metadata.load('data/moving-pictures-tutorial/sample-metadata.tsv')
 sample_names = ['L2S240', 'L3S242', 'L2S155', 'L4S63', 'L2S175', 'L3S313', 'L2S204', 'L4S112', 'L2S222', 'L4S137']
 metadata = metadata.filter_ids(sample_names)
 mf = dokdo.get_mf(metadata)
-mf
+mf = mf[['body-site', 'days-since-experiment-start']]
+mf.sort_values(['days-since-experiment-start', 'body-site'])
 ```
 
 <div>
@@ -2907,136 +2898,64 @@ mf
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>barcode-sequence</th>
       <th>body-site</th>
-      <th>year</th>
-      <th>month</th>
-      <th>day</th>
-      <th>subject</th>
-      <th>reported-antibiotic-usage</th>
       <th>days-since-experiment-start</th>
     </tr>
     <tr>
       <th>sample-id</th>
       <th></th>
       <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>L2S155</th>
-      <td>ACGATGCGACCA</td>
+      <th>L2S240</th>
       <td>left palm</td>
-      <td>2009.0</td>
-      <td>1.0</td>
-      <td>20.0</td>
-      <td>subject-1</td>
-      <td>No</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>L3S242</th>
+      <td>right palm</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>L2S155</th>
+      <td>left palm</td>
+      <td>84.0</td>
+    </tr>
+    <tr>
+      <th>L4S63</th>
+      <td>right palm</td>
       <td>84.0</td>
     </tr>
     <tr>
       <th>L2S175</th>
-      <td>AGCTATCCACGA</td>
       <td>left palm</td>
-      <td>2009.0</td>
-      <td>2.0</td>
-      <td>17.0</td>
-      <td>subject-1</td>
-      <td>No</td>
+      <td>112.0</td>
+    </tr>
+    <tr>
+      <th>L3S313</th>
+      <td>right palm</td>
       <td>112.0</td>
     </tr>
     <tr>
       <th>L2S204</th>
-      <td>ATGCAGCTCAGT</td>
       <td>left palm</td>
-      <td>2009.0</td>
-      <td>3.0</td>
-      <td>17.0</td>
-      <td>subject-1</td>
-      <td>No</td>
+      <td>140.0</td>
+    </tr>
+    <tr>
+      <th>L4S112</th>
+      <td>right palm</td>
       <td>140.0</td>
     </tr>
     <tr>
       <th>L2S222</th>
-      <td>CACGTGACATGT</td>
       <td>left palm</td>
-      <td>2009.0</td>
-      <td>4.0</td>
-      <td>14.0</td>
-      <td>subject-1</td>
-      <td>No</td>
       <td>168.0</td>
     </tr>
     <tr>
-      <th>L3S242</th>
-      <td>ACAGTTGCGCGA</td>
-      <td>right palm</td>
-      <td>2008.0</td>
-      <td>10.0</td>
-      <td>28.0</td>
-      <td>subject-1</td>
-      <td>Yes</td>
-      <td>0.0</td>
-    </tr>
-    <tr>
-      <th>L3S313</th>
-      <td>AGTGTCACGGTG</td>
-      <td>right palm</td>
-      <td>2009.0</td>
-      <td>2.0</td>
-      <td>17.0</td>
-      <td>subject-1</td>
-      <td>No</td>
-      <td>112.0</td>
-    </tr>
-    <tr>
-      <th>L2S240</th>
-      <td>CATATCGCAGTT</td>
-      <td>left palm</td>
-      <td>2008.0</td>
-      <td>10.0</td>
-      <td>28.0</td>
-      <td>subject-2</td>
-      <td>Yes</td>
-      <td>0.0</td>
-    </tr>
-    <tr>
-      <th>L4S63</th>
-      <td>CTCGTGGAGTAG</td>
-      <td>right palm</td>
-      <td>2009.0</td>
-      <td>1.0</td>
-      <td>20.0</td>
-      <td>subject-2</td>
-      <td>No</td>
-      <td>84.0</td>
-    </tr>
-    <tr>
-      <th>L4S112</th>
-      <td>GCGTTACACACA</td>
-      <td>right palm</td>
-      <td>2009.0</td>
-      <td>3.0</td>
-      <td>17.0</td>
-      <td>subject-2</td>
-      <td>No</td>
-      <td>140.0</td>
-    </tr>
-    <tr>
       <th>L4S137</th>
-      <td>GAACTGTATCTC</td>
       <td>right palm</td>
-      <td>2009.0</td>
-      <td>4.0</td>
-      <td>14.0</td>
-      <td>subject-2</td>
-      <td>No</td>
       <td>168.0</td>
     </tr>
   </tbody>
@@ -3059,7 +2978,12 @@ dokdo.taxa_abundance_box_plot(qzv_file,
                               include_samples={'body-site': ['left palm', 'right palm']},
                               csv_file='output/Dokdo-API/addpairs.csv',
                               artist_kwargs=dict(show_legend=True, ymax=70))
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/regplot-1-20210308.png')
 ```
+
+[[images/Dokdo-API/regplot-1-20210308.png]]
 
 Finally, run the `regplot()` method.
 
@@ -3072,7 +2996,7 @@ dokdo.regplot('k__Bacteria;p__Proteobacteria',
               'right palm')
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/regplot-1-20210203.png')
+plt.savefig('images/Dokdo-API/regplot-2-20210308.png')
 ```
 
-[[images/Dokdo-API/regplot-1-20210203.png]]
+[[images/Dokdo-API/regplot-2-20210308.png]]
