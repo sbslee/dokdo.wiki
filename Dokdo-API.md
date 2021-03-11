@@ -8,6 +8,7 @@
         * [Aesthetics](#Aesthetics)
         * [Plot Size](#Plot-Size)
         * [Title, Axis, Legend, Font Size](#_artist)
+        * [Sample Filtering](#Sample-Filtering)
     * [Plotting Legend Separately](#Plotting-Legend-Separately)
     * [Plotting QIIME 2 Files vs. Objects](#Plotting-QIIME-2-Files-vs-Objects)
 * [General Methods](#General-Methods)
@@ -101,7 +102,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/Setting-Figure-Properties-1C.png')
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-1C.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-1-20210311.png]]
 
 ### Aesthetics <a name="Aesthetics"></a>
 
@@ -117,7 +118,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/Setting-Figure-Properties-2C.png')
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-2C.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-2-20210311.png]]
 
 If you're coming from the world of R software, you may find the `ggplot` style more soothing for your eyes.
 
@@ -131,7 +132,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/Setting-Figure-Properties-3C.png')
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-3C.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-3-20210311.png]]
 
 Note that in both cases, the styling is set locally. If you plan to make many plots and want to set the style for all of them (i.e. globally), use the following.
 
@@ -160,7 +161,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/Setting-Figure-Properties-4C.png')
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-4C.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-4-20210311.png]]
 
 If you plan to draw more than one plot in the same figure (i.e. multiple "subplots"), you can specify size for the entire figure in the following way.
 
@@ -174,7 +175,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/Setting-Figure-Properties-5C.png')
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-5C.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-5-20210311.png]]
 
 You can also set the width and/or height of individual subplots using `width_ratios` and `height_ratios` from `gridspec_kw`.
 
@@ -188,7 +189,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/Setting-Figure-Properties-6C.png')
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-6C.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-6-20210311.png]]
 
 Alternatively, you can combine empty subplots to create a bigger subplot using `gridspec`.
 
@@ -212,7 +213,7 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/Setting-Figure-Properties-7C.png')
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-7C.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-7-20210311.png]]
 
 ### Title, Axis, Legend, Font Size <a name="_artist"></a>
 
@@ -352,7 +353,26 @@ plt.tight_layout()
 plt.savefig('images/Dokdo-API/Setting-Figure-Properties-8D.png')
 ```
 
-[[images/Dokdo-API/Setting-Figure-Properties-8D.png]]
+[[images/Dokdo-API/Setting-Figure-Properties-8-20210311.png]]
+
+### Sample Filtering <a name="Sample-Filtering"></a>
+
+Sometimes, you may want to plot only a subset of the samples. This can be easily done by providing filtered metadata to the plotting method.
+
+```
+from qiime2 import Metadata
+
+mf = dokdo.get_mf(metadata_file)
+mf = mf[mf['transect-name'] == 'Yungay']
+metadata = Metadata(mf)
+
+dokdo.denoising_stats_plot(qza_file, metadata=metadata, where=where)
+
+plt.tight_layout()
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-9-20210311.png')
+```
+
+[[images/Dokdo-API/Setting-Figure-Properties-9-20210311.png]]
 
 ## Plotting Legend Separately <a name="Plotting-Legend-Separately"></a>
 
