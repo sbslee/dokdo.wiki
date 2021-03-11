@@ -99,7 +99,7 @@ args = [qza_file, metadata_file, where]
 dokdo.denoising_stats_plot(*args)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/Setting-Figure-Properties-1C.png')
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-1-20210311.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-1-20210311.png]]
@@ -115,7 +115,7 @@ with sns.axes_style('darkgrid'):
     dokdo.denoising_stats_plot(*args)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/Setting-Figure-Properties-2C.png')
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-2-20210311.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-2-20210311.png]]
@@ -129,7 +129,7 @@ with plt.style.context('ggplot'):
     dokdo.denoising_stats_plot(*args)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/Setting-Figure-Properties-3C.png')
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-3-20210311.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-3-20210311.png]]
@@ -158,7 +158,7 @@ There are various ways you can control the figure size. The easiest way is to us
 dokdo.denoising_stats_plot(*args, figsize=(9, 3))
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/Setting-Figure-Properties-4C.png')
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-4-20210311.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-4-20210311.png]]
@@ -172,7 +172,7 @@ dokdo.denoising_stats_plot(*args, ax=ax1)
 dokdo.denoising_stats_plot(*args, ax=ax2)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/Setting-Figure-Properties-5C.png')
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-5-20210311.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-5-20210311.png]]
@@ -186,7 +186,7 @@ dokdo.denoising_stats_plot(*args, ax=ax1)
 dokdo.denoising_stats_plot(*args, ax=ax2)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/Setting-Figure-Properties-6C.png')
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-6-20210311.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-6-20210311.png]]
@@ -210,7 +210,7 @@ axbig = fig.add_subplot(gs[0:2, 1])
 dokdo.denoising_stats_plot(*args, ax=axbig)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/Setting-Figure-Properties-7C.png')
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-7-20210311.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-7-20210311.png]]
@@ -350,7 +350,7 @@ dokdo.denoising_stats_plot(*args, ax=ax5, artist_kwargs=artist_kwargs5)
 dokdo.denoising_stats_plot(*args, ax=ax6, artist_kwargs=artist_kwargs6)
 
 plt.tight_layout()
-plt.savefig('images/Dokdo-API/Setting-Figure-Properties-8D.png')
+plt.savefig('images/Dokdo-API/Setting-Figure-Properties-8-20210311.png')
 ```
 
 [[images/Dokdo-API/Setting-Figure-Properties-8-20210311.png]]
