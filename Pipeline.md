@@ -11,8 +11,7 @@
 * [Step 7. Build Phylogenetic Tree](#Step-7-Build-Phylogenetic-Tree)
 * [Step 8. Create Rarefaction Curves](#Step-8-Create-Rarefaction-Curves)
 * [Step 9. Compute Core Metrics](#Step-9-Compute-Core-Metrics)
-* [Step 10. Compute Alpha Diversity](#Step-10-Compute-Alpha-Diversity)
-* [Step 11. Create Taxonomy Barplot](#Step-11-Create-Taxonomy-Barplot)
+* [Step 10. Create Taxonomy Barplot](#Step-10-Create-Taxonomy-Barplot)
 
 
 
@@ -530,48 +529,7 @@ See also:
 
 
 
-
-
-# Step 10. Compute Alpha Diversity <a name="Step-10-Compute-Alpha-Diversity"></a>
-
-We compute alpha diversity using various metrics.
-
-```
-qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results/faith_pd_vector.qza \
---m-metadata-file sample-metadata.tsv \
---o-visualization core-metrics-results/faith_pd_group-significance.qzv
-
-qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results/evenness_vector.qza \
---m-metadata-file sample-metadata.tsv \
---o-visualization core-metrics-results/evenness_group-significance.qzv
-
-qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results/shannon_vector.qza \
---m-metadata-file sample-metadata.tsv \
---o-visualization core-metrics-results/shannon_group-significance.qzv
-
-qiime diversity alpha-group-significance \
---i-alpha-diversity core-metrics-results/observed_features_vector.qza \
---m-metadata-file sample-metadata.tsv \
---o-visualization core-metrics-results/observed_features_group-significance.qzv
-```
-
-See also:
-
-* https://github.com/sbslee/dokdo/wiki/QIIME-2-CLI#alpha-diversity-
-
-
-
-
-
-
-
-
-
-
-# Step 11. Create Taxonomy Barplot <a name="Step-11-Create-Taxonomy-Barplot"></a>
+# Step 10. Create Taxonomy Barplot <a name="Step-10-Create-Taxonomy-Barplot"></a>
 
 ```
 qiime taxa barplot \
