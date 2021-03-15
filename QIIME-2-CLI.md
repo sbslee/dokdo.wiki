@@ -9,6 +9,7 @@
 * [Beta Rarefaction](#Beta-Rarefaction)
 * [Compute Core Metrics](#Compute-Core-Metrics)
 * [Alpha Diversity Significance](#Alpha-Diversity-Significance)
+* [Beta Diversity Significance](#Beta-Diversity-Significance)
 * [Build Phylogenetic Tree](#Build-Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
     * [Feature Table-Based Filtering](#Feature-Table-Based-Filtering)
@@ -347,6 +348,29 @@ Saved Visualization to: core-metrics-results/observed_features_group-significanc
 Each visualization comes with p-values and q-values (p-values adjusted by the Benjamini-Hochberg correction) from Kruskal-Wallis testing. Kruskal-Wallis is a non-parametric version of the one-way ANOVA test. Just as ANOVA can be applied to 2+ groups and is a generalization of the t-test (which works with 2 groups only), Kruskal-Wallis can be applied to 2+ groups and is a generalization of the Mann-Whitney U test.
 
 q-value = adjusted p-value = p-value * (total number of hypotheses tested) / (rank of the p-value)
+
+
+
+
+
+
+
+
+
+
+# Beta Diversity Significance <a name="Beta-Diversity-Significance"></a>
+
+When you compute the core metrics as shown above, you will have already produced beta diversity measurements. All you need to do is create the visualization file.
+
+```
+qiime diversity beta-group-significance \
+--i-distance-matrix core-metrics-results/weighted_unifrac_distance_matrix.qza \
+--m-metadata-file sample-metadata.tsv \
+--m-metadata-column body-site \
+--o-visualization weighted_unifrac_body-site_significance.qzv
+```
+
+The visualization file comes with a p-value from a permutation-based statistical test (e.g. PERMANOVA).
 
 
 
