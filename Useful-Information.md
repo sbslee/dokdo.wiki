@@ -7,7 +7,6 @@
     * [UniFrac Distance](#UniFrac-Distance)
     * [Does PCoA Generate Loadings?](#Does-PCoA-Generate-Loadings?)
 * [ASV Identification by DADA 2](#ASV-Identification-by-DADA-2)
-* [RuntimeError by Click in Non-US Server](#RuntimeError-by-Click-in-Non-US-Server)
 * [Differential Abundance](#Differential-Abundance)
     * [Paired Testing](#Paired-Testing)
     * [ALDEx2](#ALDEx2)
@@ -17,6 +16,7 @@
     * [Removing Contaminants](#Removing-Contaminants)
     * [Decontam](#Decontam)
 * [Meaning of Double Underscore in Taxa Names](#Meaning-of-Double-Underscore-in-Taxa-Names)
+* [RuntimeError by Click in Non-US Server](#RuntimeError-by-Click-in-Non-US-Server)
 
 
 
@@ -173,30 +173,6 @@ Above equation was taken from Callahan et al. 2016 (PMID: 27214047).
 First, amplicon reads are dereplicated, only leaving unique sequences. Next, all unique sequences are put into a single partition, with the most abundant sequence assigned as the center of that partition. All unique sequences are then compared to the center of their partition, error rates are calculated and stored, and the abundance p-value is calculated for each unique sequence.
 
 The net result is that each read is denoised by replacing it with the central sequence of its partition.
-
-
-
-
-
-
-
-
-
-
-# RuntimeError by Click in Non-US Server <a name="RuntimeError-by-Click-in-Non-US-Server"></a>
-
-If you are running QIIME 2 in a non-US server -- like I do in South Korea -- there is a high chance you will encounter `RuntimeError` by the [Click](https://click.palletsprojects.com/en/7.x/) package when you try to submit a job to the Sun Grid Engine (SGE) with `qsub`. QIIME 2 uses the package to create its CLI, and the error is usually caused because the non-US server's locale environment is not compatible with Click (i.e. language issues). Note that this error only appears if you are running QIIME 2 commands in SGE instead of the interactive shell. The error can be avoided by adding `export LC_ALL=en_US.utf-8` and `export LANG=en_US.utf-8` in your script. Here's an example template (`qsubme.sh`):
-
-```
-#!/bin/bash
-
-export LC_ALL=en_US.utf-8
-export LANG=en_US.utf-8
-
-Your QIIME 2 command...
-```
-
-Click [here](https://forum.qiime2.org/t/runtimeerror-click-will-abort-further-execution-because-python-3-was-configured-to-use-ascii-as-encoding-for-the-environment/7460) to see a relevant post in the QIIME 2 Forum.
 
 
 
@@ -431,3 +407,27 @@ k__Bacteria;p__Actinobacteria;c__Actinobacteria;o__Actinomycetales;f__Geodermato
 One question that gets frequently asked about this is: Should they be treated as the same taxon (i.e. duplicates)? The answer is no. Below I will provide an explanation for why, based on this [post](https://forum.qiime2.org/t/follow-up-on-unique-taxonomy-strings-that-seem-to-be-shared/1961/2?) from the QIIME 2 Forum.
 
 > The distinction is that the first row (ending in __;__) cannot be confidently classified beyond family level (probably because a close match does not exist in the reference database). So sequences receiving that classification can be any taxon in f__Geodermatophilaceae. The second row (ending in g__;s__) DOES have a close match in the reference database and hence is confidently classified at species level — unfortunately, that close match does not have genus or species-level annotations. This does not in any way imply that these two different taxonomic affiliations are related beyond the family level, so it would probably be inappropriate (or at least presumptuous) to collapse these at species level.
+
+
+
+
+
+
+
+
+
+
+# RuntimeError by Click in Non-US Server <a name="RuntimeError-by-Click-in-Non-US-Server"></a>
+
+If you are running QIIME 2 in a non-US server -- like I do in South Korea -- there is a high chance you will encounter `RuntimeError` by the [Click](https://click.palletsprojects.com/en/7.x/) package when you try to submit a job to the Sun Grid Engine (SGE) with `qsub`. QIIME 2 uses the package to create its CLI, and the error is usually caused because the non-US server's locale environment is not compatible with Click (i.e. language issues). Note that this error only appears if you are running QIIME 2 commands in SGE instead of the interactive shell. The error can be avoided by adding `export LC_ALL=en_US.utf-8` and `export LANG=en_US.utf-8` in your script. Here's an example template (`qsubme.sh`):
+
+```
+#!/bin/bash
+
+export LC_ALL=en_US.utf-8
+export LANG=en_US.utf-8
+
+Your QIIME 2 command...
+```
+
+Click [here](https://forum.qiime2.org/t/runtimeerror-click-will-abort-further-execution-because-python-3-was-configured-to-use-ascii-as-encoding-for-the-environment/7460) to see a relevant post in the QIIME 2 Forum.
