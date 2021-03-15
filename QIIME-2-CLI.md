@@ -8,7 +8,7 @@
 * [Alpha Rarefaction](#Alpha-Rarefaction)
 * [Beta Rarefaction](#Beta-Rarefaction)
 * [Compute Core Metrics](#Compute-Core-Metrics)
-* [Alpha Diversity](#Alpha-Diversity)
+* [Alpha Diversity Significance](#Alpha-Diversity-Significance)
 * [Build Phylogenetic Tree](#Build-Phylogenetic-Tree)
 * [Filtering Data](#Filtering-Data)
     * [Feature Table-Based Filtering](#Feature-Table-Based-Filtering)
@@ -309,7 +309,7 @@ Saved Visualization to: core-metrics-results/bray_curtis_emperor.qzv
 
 
 
-# Alpha Diversity <a name="Alpha-Diversity"></a>
+# Alpha Diversity Significance <a name="Alpha-Diversity-Significance"></a>
 
 When you compute the core metrics as shown above, you will have already produced alpha diversity measurements. All you need to do is create the visualization files.
 
