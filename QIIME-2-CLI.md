@@ -267,7 +267,7 @@ qiime diversity beta-rarefaction \
 
 # Compute Core Metrics <a name="Compute-Core-Metrics"></a>
 
-The `qiime diversity core-metrics-phylogenetic` command is essentially a convenience command which automatically runs multiple QIIME commands for you. I use this command to perform alpha and beta diversity analyses.
+The QIIME 2 team has kindly created a convenience command so that users can run a single command to execute multiple QIIME 2 actions simultaneously. This command is called `core-metrics-phylogenetic`, and it outputs many essential metrics such as alpha diversity and beta diversity.
 
 ```
 qiime diversity core-metrics-phylogenetic \
