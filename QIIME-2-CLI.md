@@ -370,7 +370,25 @@ qiime diversity beta-group-significance \
 --o-visualization weighted_unifrac_body-site_significance.qzv
 ```
 
+```
+Saved Visualization to: adonis.qzv
+```
+
 The visualization file comes with a p-value from a permutation-based statistical test (e.g. PERMANOVA).
+
+If you want to see the effect of more than one grouping variable, use the following:
+
+```
+qiime diversity adonis \
+--i-distance-matrix core-metrics-results/weighted_unifrac_distance_matrix.qza \
+--m-metadata-file sample-metadata.tsv \
+--p-formula "subject+year" \
+--o-visualization adonis.qzv
+```
+
+```
+Saved Visualization to: adonis.qzv
+```
 
 
 
