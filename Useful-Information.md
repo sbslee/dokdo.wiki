@@ -418,9 +418,9 @@ One question that gets frequently asked about this is: Should they be treated as
 
 
 
-# Beta-Significance-Test <a name="Beta-Significance-Test"></a>
+# Beta Significance Test <a name="Beta-Significance-Test"></a>
 
-There are at least two QIIME 2 commands for performing a beta group signifiance test: `beta-group-significance` and `adonis`.
+There are at least two QIIME 2 commands for performing a beta group signifiance test: `beta-group-significance` and `adonis`. The former accepts a single grouping variable while the latter can accept multiple grouping variables.
 
 
 
