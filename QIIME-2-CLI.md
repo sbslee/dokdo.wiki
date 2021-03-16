@@ -371,7 +371,7 @@ qiime diversity beta-group-significance \
 ```
 
 ```
-Saved Visualization to: adonis.qzv
+Saved Visualization to: weighted_unifrac_body-site_significance.qzv
 ```
 
 The visualization file comes with a p-value from a permutation-based statistical test (e.g. PERMANOVA).
