@@ -420,7 +420,7 @@ One question that gets frequently asked about this is: Should they be treated as
 
 # Beta Significance Test <a name="Beta-Significance-Test"></a>
 
-There are at least two QIIME 2 commands for performing a beta group signifiance test: `beta-group-significance` and `adonis`. The former accepts a single grouping variable while the latter can accept multiple grouping variables.
+There are at least two QIIME 2 commands for performing a beta group signifiance test: `beta-group-significance` and `adonis`. The former accepts only a single grouping variable (i.e. one-way tests) while the latter can accept multiple grouping variables (i.e. multi-way tests).
 
 
 
