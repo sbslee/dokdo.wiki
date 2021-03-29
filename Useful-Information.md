@@ -185,6 +185,10 @@ This [issue](https://github.com/benjjneb/dada2/issues/274) also provides a good 
 
 This [issue](https://forum.qiime2.org/t/dada2-trimming-question/907) illustrates the importance of removing the primer sequences.
 
+According to this [paper](https://pubmed.ncbi.nlm.nih.gov/21212162/):
+
+> Formation of chimeric sequences during PCR. An aborted extension product from an earlier cycle of PCR can function as a primer in a subsequent PCR cycle. If this aborted extension product anneals to and primes DNA synthesis from an improper template, a chimeric molecule is formed.
+
 
 
 
