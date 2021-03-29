@@ -94,7 +94,7 @@ The measure was originally proposed by Claude Shannon to quantify the entropy (u
 
 where *p<sub>i</sub>* is the proportion of characters belonging to the ith type of letter in the string of interest. In ecology, *p<sub>i</sub>* is often the proportion of individuals belonging to the ith species in the dataset of interest. Then the Shannon entropy quantifies the uncertainty in predicting the species identity of an individual that is taken at random from the dataset.
 
-
+Both the Shannon and Simpson indices include the measurement of community heterogeneity. However, in my opinion, Shannon is a better index as it shows both richness and abundance.
 
 
 
