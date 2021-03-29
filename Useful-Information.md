@@ -189,6 +189,34 @@ According to this [paper](https://pubmed.ncbi.nlm.nih.gov/21212162/):
 
 > Formation of chimeric sequences during PCR. An aborted extension product from an earlier cycle of PCR can function as a primer in a subsequent PCR cycle. If this aborted extension product anneals to and primes DNA synthesis from an improper template, a chimeric molecule is formed.
 
+This [website](https://benjjneb.github.io/dada2/index.html) gives a very thorough tutorial. There are multiple steps required to set up the DADA2 environment. This website saved the day for me ([ref](http://www.metagenomics.wiki/tools/16s/dada2/conda)). Also, install Jupyter Notebook for R ([ref](https://izoda.github.io/site/anaconda/r-jupyter-notebook/)).
+
+```
+# Create a new environment.
+$ conda create -n dada2-v1.14 -c conda-forge -c bioconda -c defaults --override-channels bioconductor-dada2=1.14
+
+# Activate the environment.
+$ conda activate dada2-v1.14
+
+# Confirm the dada2 installation.
+$ R
+> library(dada2); packageVersion("dada2")
+Loading required package: Rcpp
+[1] ‘1.14.0’
+
+# Install Jupyter Notebook.
+$ conda install -c conda-forge notebook
+
+# Install the R-kernel.
+$ conda install r-recommended r-irkernel
+
+# Add the R-kernel to Jupyter by installing a kernel spec.
+$ R -e 'IRkernel::installspec()'
+```
+
+filterAndTrim
+
+This function from DADA2 filters and trims an input fastq file(s) (can be compressed) based on several user-definable criteria, and outputs fastq file(s) (compressed by default) containing those trimmed reads which passed the filters ([ref](https://rdrr.io/bioc/dada2/man/filterAndTrim.html)).
 
 
 
