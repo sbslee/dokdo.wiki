@@ -162,7 +162,8 @@ Extract summary or verbose data from an Artifact file. This command
 automatically detects the input file's semantic type and then extracts summary
 or verbose data from it. Currently, the command supports the following
 semantic types: FeatureTable[Frequency], FeatureTable[RelativeFrequency],
-FeatureData[Sequence], FeatureData[AlignedSequence].
+FeatureData[Sequence], FeatureData[AlignedSequence], FeatureData[Taxonomy],
+DistanceMatrix.
 
 Arguments:
   -i PATH, --input-file PATH
