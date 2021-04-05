@@ -1,4 +1,4 @@
-**Important note: This page assumes you are using the latest Dokdo version 1.6.0. If you are using an older version, please consider updating.**
+**Important note: This page assumes you are using the latest Dokdo version 1.7.0. If you are using an older version, please consider updating.**
 
 # Table of Contents
 
@@ -9,6 +9,7 @@
     * [add-metadata](#add-metadata)
     * [summarize](#summarize)
     * [prepare-lefse](#prepare-lefse)
+    * [count-reads](#count-reads)
 
 
 
@@ -42,6 +43,7 @@ positional arguments:
     prepare-lefse
                  Create a TSV file which can be used as input for the LEfSe
                  tool.
+    count-reads  Count the number of sequence reads from FASTQ.
 
 optional arguments:
   -v, --version  Show the version and exit.
@@ -181,6 +183,7 @@ Arguments:
 ## prepare-lefse <a name="prepare-lefse"></a>
 
 ```
+$ dokdo prepare-lefse -h
 usage: dokdo prepare-lefse -t PATH -x PATH -m PATH -o PATH -c TEXT [-s TEXT]
                            [-u TEXT] [-w TEXT] [-h]
 
@@ -211,5 +214,33 @@ Arguments:
   -w TEXT, --where TEXT
                         SQLite 'WHERE' clause specifying sample metadata
                         criteria.
+  -h, --help            Show this help message and exit.
+```
+
+
+
+
+
+
+
+
+
+
+## count-reads <a name="count-reads"></a>
+
+```
+$ dokdo count-reads -h
+usage: dokdo count-reads -i PATH [-d TEXT] [-h]
+
+Count the number of sequence reads from FASTQ. This command outputs two
+columns corresponding to the file name and read count, respectively.
+
+Arguments:
+  -i PATH, --fastq-path PATH
+                        Path to the input FASTQ file or to the input directory
+                        containing FASTQ files. [required]
+  -d TEXT, --delimiter TEXT
+                        Delimiter used to separate the file name and read
+                        count. [default: '\t']
   -h, --help            Show this help message and exit.
 ```
