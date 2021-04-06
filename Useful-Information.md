@@ -19,6 +19,7 @@
 * [Beta Significance Test](#Beta-Significance-Test)
 * [RuntimeError by Click in Non-US Server](#RuntimeError-by-Click-in-Non-US-Server)
 * [phyloseq](#phyloseq)
+* [decontam](#decontam)
 
 
 
@@ -522,4 +523,29 @@ To filter out taxa whose combined read count is less than 10:
 
 ```
 ps <- filter_taxa(ps, sum(x) >= 10, TRUE)
+```
+
+
+
+
+
+
+
+
+
+
+# decontam <a name="decontam"></a>
+
+Before running the `decontam` program, we first need to set up the working environment. As a starter, create a fresh conda environment:
+
+```
+conda create -n decontam -c bioconda bioconductor-phyloseq bioconductor-decontam -c r rstudio
+```
+
+Next, install `qiime2R` in the same environment:
+
+```
+# This should be run in a R script.
+if (!requireNamespace("devtools", quietly = TRUE)){install.packages("devtools")}
+devtools::install_github("jbisanz/qiime2R")
 ```
