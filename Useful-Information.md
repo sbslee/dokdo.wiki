@@ -14,7 +14,6 @@
 * [Common Contaminants and Negative Controls](#Common-Contaminants-and-Negative-Controls)
     * [Index Hopping](#Index-Hopping)
     * [Removing Contaminants](#Removing-Contaminants)
-    * [Decontam](#Decontam)
 * [Meaning of Double Underscore in Taxa Names](#Meaning-of-Double-Underscore-in-Taxa-Names)
 * [Beta Significance Test](#Beta-Significance-Test)
 * [RuntimeError by Click in Non-US Server](#RuntimeError-by-Click-in-Non-US-Server)
@@ -401,34 +400,6 @@ According to Karstens et al. (PMID: 31164452):
 
 5. Use a Bayesian approach implemented in SourceTracker (21) to predict the proportion of an experimental sample that arose from a defined contaminant source.
 
-## Decontam <a name="Decontam"></a>
-
-Decontam provides two methods for contaminant identification: 1) frequency-based and 2) prevalence-based.
-
-The frequency-based method assumes in the limit S >> C,
-
-Fc = C/(C + S) ~ 1/T
-
-Fs = S/(C + S) ~ 1
-
-> For each sequence feature, two models are compared: a contaminant model, in which expected frequency varies inversely with total DNA concentration, and a non-contaminant model, in which expected frequency is independent of total DNA concentration.
-
-Important note from the authors of decontam:
-
-> Frequency-based contaminant identification is not recommended for extremely low-biomass samples (C~S or C > S) because the simple approximations we are making for the dependence of contaminant frequency on total DNA concentration break down when contaminants comprise a large fraction of sequencing reads.
-
-The prevalence-based method works in the following way:
-
-> For each sequence feature, a chi-square statistic on the 2 × 2 presence-absence table in true samples and negative controls is computed, and a score statistic P is defined as the tail probability of the chi-square distribution at that value.
-
-|          | Sample | Control |     |
-| -------- | ------ | ------- | --- |
-| Presence | 100    | 100     | 200 |
-| Absence  | 100    | 100     | 200 |
-|          | 200    | 200     | 400 |
-
-Reference: Simple statistical identification and removal of contaminant sequences in marker-gene and metagenomics data (PMID: 30558668)
-
 
 
 
@@ -535,6 +506,36 @@ ps <- filter_taxa(ps, sum(x) >= 10, TRUE)
 
 
 # decontam <a name="decontam"></a>
+
+## Background
+
+Decontam provides two methods for contaminant identification: 1) frequency-based and 2) prevalence-based.
+
+The frequency-based method assumes in the limit S >> C,
+
+Fc = C/(C + S) ~ 1/T
+
+Fs = S/(C + S) ~ 1
+
+> For each sequence feature, two models are compared: a contaminant model, in which expected frequency varies inversely with total DNA concentration, and a non-contaminant model, in which expected frequency is independent of total DNA concentration.
+
+Important note from the authors of decontam:
+
+> Frequency-based contaminant identification is not recommended for extremely low-biomass samples (C~S or C > S) because the simple approximations we are making for the dependence of contaminant frequency on total DNA concentration break down when contaminants comprise a large fraction of sequencing reads.
+
+The prevalence-based method works in the following way:
+
+> For each sequence feature, a chi-square statistic on the 2 × 2 presence-absence table in true samples and negative controls is computed, and a score statistic P is defined as the tail probability of the chi-square distribution at that value.
+
+|          | Sample | Control |     |
+| -------- | ------ | ------- | --- |
+| Presence | 100    | 100     | 200 |
+| Absence  | 100    | 100     | 200 |
+|          | 200    | 200     | 400 |
+
+Reference: Simple statistical identification and removal of contaminant sequences in marker-gene and metagenomics data (PMID: 30558668)
+
+## Running decontam
 
 Before running the `decontam` program, we first need to set up the working environment. As a starter, create a fresh conda environment:
 
