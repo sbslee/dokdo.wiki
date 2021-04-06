@@ -18,6 +18,7 @@
 * [Meaning of Double Underscore in Taxa Names](#Meaning-of-Double-Underscore-in-Taxa-Names)
 * [Beta Significance Test](#Beta-Significance-Test)
 * [RuntimeError by Click in Non-US Server](#RuntimeError-by-Click-in-Non-US-Server)
+* [phyloseq](#phyloseq)
 
 
 
@@ -488,3 +489,37 @@ Your QIIME 2 command...
 ```
 
 Click [here](https://forum.qiime2.org/t/runtimeerror-click-will-abort-further-execution-because-python-3-was-configured-to-use-ascii-as-encoding-for-the-environment/7460) to see a relevant post in the QIIME 2 Forum.
+
+
+
+
+
+
+
+
+
+
+# phyloseq <a name="phyloseq"></a>
+
+To create a phyloseq object from a .qza file:
+
+```
+ps <- qza_to_phyloseq(
+  features=features_file,
+  tree=tree_file,
+  taxonomy=taxonomy_file,
+  metadata=metadata_file
+)
+```
+
+To subset some samples that meet certain criteria:
+
+```
+ps <- subset_samples(ps, subset_exp)
+```
+
+To filter out taxa whose combined read count is less than 10:
+
+```
+ps <- filter_taxa(ps, sum(x) >= 10, TRUE)
+```
