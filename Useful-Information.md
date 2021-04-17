@@ -540,7 +540,9 @@ Reference: Simple statistical identification and removal of contaminant sequence
 Before running the `decontam` program, we first need to set up the working environment. As a starter, create a fresh conda environment:
 
 ```
-conda create -n decontam -c bioconda bioconductor-phyloseq bioconductor-decontam -c r rstudio
+conda create -n decontam -c bioconda bioconductor-phyloseq bioconductor-decontam
+conda activate decontam
+conda install -c r rstudio
 ```
 
 Next, install `qiime2R` in the same environment:
